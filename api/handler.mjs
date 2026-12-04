@@ -13,7 +13,11 @@ const FALLBACK_IMAGE_WIDTH = 1200;
 const FALLBACK_IMAGE_HEIGHT = 630;
 const DEFAULT_DESCRIPTION = 'Discover recipes, home ideas, style inspiration and other ideas to try.';
 const SESSION_COOKIE = 'pinterest_vercel_session';
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update(ROOT).digest('hex');
+const ACCOUNTS_COOKIE = 'pinterest_vercel_accounts';
+const LIBRARY_COOKIE = 'pinterest_vercel_library';
+const SESSION_SECRET =
+  process.env.SESSION_SECRET ||
+  crypto.createHash('sha256').update(process.env.VERCEL_PROJECT_ID || 'pinterest-vercel-auth-v1').digest('hex');
 const BACKEND_URL = (process.env.BACKEND_URL || '').replace(/\/+$/, '');
 
 function readJson(name) {
@@ -68,13 +72,24 @@ function toAbsoluteUrl(origin, raw) {
   return `${origin}${raw.startsWith('/') ? '' : '/'}${raw}`;
 }
 
-function resolveImage(origin, rawUrl, width, height) {
-  const abs = toAbsoluteUrl(origin, rawUrl);
+function resolveImage(origin, rawUrl, width, height, preferThumb = false) {
+  let targetUrl = rawUrl;
+  let targetW = width;
+  let targetH = height;
+  if (preferThumb && rawUrl && /^\/media\/([\w.-]+)$/.test(rawUrl) && width > 474) {
+    const file = rawUrl.slice('/media/'.length);
+    if (!file.startsWith('avatar-') && !file.startsWith('cover-')) {
+      targetUrl = `/media/474/${file}`;
+      targetW = 474;
+      targetH = Math.round((height / width) * 474);
+    }
+  }
+  const abs = toAbsoluteUrl(origin, targetUrl);
   if (abs) {
     return {
       image: abs,
-      imageWidth: width > 0 ? width : FALLBACK_IMAGE_WIDTH,
-      imageHeight: height > 0 ? height : FALLBACK_IMAGE_HEIGHT,
+      imageWidth: targetW > 0 ? targetW : FALLBACK_IMAGE_WIDTH,
+      imageHeight: targetH > 0 ? targetH : FALLBACK_IMAGE_HEIGHT,
     };
   }
   return {
@@ -301,24 +316,34 @@ function verifyPassword(pw, stored) {
   return crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(expected, 'hex'));
 }
 
-function signSession(userId, maxAgeSec = 60 * 60 * 24 * 30) {
-  const payload = Buffer.from(JSON.stringify({ uid: userId, exp: Date.now() + maxAgeSec * 1000 })).toString('base64url');
+function signToken(dataObj, maxAgeSec = 60 * 60 * 24 * 30) {
+  const payload = Buffer.from(JSON.stringify({ ...dataObj, exp: Date.now() + maxAgeSec * 1000 })).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
 
-function verifySession(token) {
+function verifyToken(token) {
   if (!token || !token.includes('.')) return null;
   const [payload, sig] = token.split('.');
   const expected = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-    if (!parsed?.uid || parsed.exp < Date.now()) return null;
-    return String(parsed.uid);
+    if (!parsed || parsed.exp < Date.now()) return null;
+    return parsed;
   } catch {
     return null;
   }
+}
+
+function makeCookie(name, value, maxAgeSec, isHttps) {
+  return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}${isHttps ? '; Secure' : ''}`;
+}
+
+function isHttpsReq(req) {
+  const proto = req.headers['x-forwarded-proto'];
+  const val = (Array.isArray(proto) ? proto[0] : proto || '').split(',')[0].trim();
+  return val === 'https';
 }
 
 function parseCookies(req) {
@@ -331,10 +356,86 @@ function parseCookies(req) {
   return out;
 }
 
-function currentViewer(req) {
+function hydrateFromCookies(req) {
   const cookies = parseCookies(req);
-  const uid = verifySession(cookies[SESSION_COOKIE]);
-  return uid ? store.userById(uid) : null;
+  const accToken = verifyToken(cookies[ACCOUNTS_COOKIE]);
+  if (Array.isArray(accToken?.users)) {
+    for (const u of accToken.users) {
+      if (!u?.id || !u?.email || !u?.username) continue;
+      const idx = store.users.findIndex((x) => x.id === u.id || x.email.toLowerCase() === String(u.email).toLowerCase());
+      if (idx >= 0) {
+        store.users[idx] = { ...store.users[idx], ...u };
+      } else {
+        store.users.push(u);
+      }
+    }
+  }
+
+  const sess = verifyToken(cookies[SESSION_COOKIE]);
+  const viewer = sess?.uid ? store.userById(String(sess.uid)) : null;
+
+  const libToken = verifyToken(cookies[LIBRARY_COOKIE]);
+  if (viewer && libToken?.uid === viewer.id) {
+    if (Array.isArray(libToken.savedIds)) {
+      store.savesByUser.set(viewer.id, new Set(libToken.savedIds));
+    }
+    if (Array.isArray(libToken.likedIds)) {
+      store.likesByUser.set(viewer.id, new Set(libToken.likedIds));
+    }
+    if (Array.isArray(libToken.boards)) {
+      for (const b of libToken.boards) {
+        if (!b?.id) continue;
+        const idx = store.collections.findIndex((x) => x.id === b.id);
+        const hydrated = { ...b, userId: viewer.id, creator: store.toCreator(viewer) };
+        if (idx >= 0) store.collections[idx] = hydrated;
+        else store.collections.unshift(hydrated);
+      }
+    }
+  }
+  return { cookies, viewer };
+}
+
+function buildAccountsCookie(req, user) {
+  const cookies = parseCookies(req);
+  const prev = verifyToken(cookies[ACCOUNTS_COOKIE]);
+  const list = Array.isArray(prev?.users) ? [...prev.users] : [];
+  const cleanUser = { ...user };
+  const idx = list.findIndex((x) => x.id === cleanUser.id || x.email.toLowerCase() === cleanUser.email.toLowerCase());
+  if (idx >= 0) list[idx] = cleanUser;
+  else list.push(cleanUser);
+  // Keep latest 5 accounts to stay well within 4KB cookie limit
+  const trimmed = list.slice(-5);
+  return makeCookie(ACCOUNTS_COOKIE, signToken({ users: trimmed }, 60 * 60 * 24 * 365), 60 * 60 * 24 * 365, isHttpsReq(req));
+}
+
+function buildLibraryCookie(req, userId) {
+  const savedIds = [...(store.savesByUser.get(userId) ?? [])].slice(0, 80);
+  const likedIds = [...(store.likesByUser.get(userId) ?? [])].slice(0, 80);
+  const boards = store.collections
+    .filter((b) => b.userId === userId)
+    .slice(0, 20)
+    .map(({ id, name, description, isPrivate, coverUrl, projectIds, createdAt, updatedAt }) => ({
+      id,
+      name,
+      description,
+      isPrivate,
+      coverUrl,
+      projectIds: projectIds.slice(0, 40),
+      createdAt,
+      updatedAt,
+    }));
+  return makeCookie(
+    LIBRARY_COOKIE,
+    signToken({ uid: userId, savedIds, likedIds, boards }, 60 * 60 * 24 * 365),
+    60 * 60 * 24 * 365,
+    isHttpsReq(req),
+  );
+}
+
+function publicUserView(u) {
+  if (!u) return null;
+  const { passwordHash: _pw, ...safe } = u;
+  return safe;
 }
 
 function sendJson(res, status, payload, extraHeaders = {}) {
@@ -389,7 +490,7 @@ async function resolveOgFromLocal(pathname, origin) {
     const pricePrefix = pin.price ? `${pin.price} · ` : '';
     const rawDescription = pin.description?.trim() || `Discover ${pin.title}${creator} on Pinterest.`;
     const description = clampText(`${pricePrefix}${rawDescription}`);
-    const media = resolveImage(origin, pin.image?.url, pin.image?.width, pin.image?.height);
+    const media = resolveImage(origin, pin.image?.url, pin.image?.width, pin.image?.height, true);
     return {
       title: `${pin.title}${pin.price ? ` (${pin.price})` : ''} | Pinterest`,
       ogTitle: pin.price ? `${pin.title} · ${pin.price}` : pin.title,
@@ -421,7 +522,7 @@ async function resolveOgFromLocal(pathname, origin) {
     const countLabel = `${board.projectIds.length} ${board.projectIds.length === 1 ? 'Pin' : 'Pins'}`;
     const byline = board.creator ? ` by ${board.creator.name}` : '';
     const description = clampText(board.description || `${countLabel}${byline} on Pinterest.`);
-    const media = resolveImage(origin, coverUrl, width, height);
+    const media = resolveImage(origin, coverUrl, width, height, true);
     return {
       title: `${board.name} | Pinterest`,
       ogTitle: `${board.name} · Pinterest Board`,
@@ -527,7 +628,7 @@ async function handlePreviewHtml(req, res, pathname) {
   const etag = buildEtag(meta, pathname);
   const headers = {
     'Content-Type': 'text/html; charset=utf-8',
-    'Cache-Control': meta ? 'public, max-age=0, must-revalidate' : 'no-store',
+    'Cache-Control': meta ? 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' : 'no-store',
     ETag: etag,
   };
   if (meta && req.headers['if-none-match'] === etag) {
@@ -590,7 +691,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const viewer = currentViewer(req);
+  const { viewer } = hydrateFromCookies(req);
   const viewerId = viewer?.id ?? null;
 
   // --- Health ---
@@ -599,8 +700,16 @@ export default async function handler(req, res) {
   }
 
   // --- Auth ---
+  if (pathname === '/api/auth/providers' && req.method === 'GET') {
+    return ok(res, { googleClientId: '' });
+  }
+
   if (pathname === '/api/auth/me' && req.method === 'GET') {
-    return ok(res, { user: viewer });
+    const safeUser = publicUserView(viewer);
+    return ok(res, {
+      user: safeUser,
+      admin: safeUser?.role === 'admin' ? { id: safeUser.id, username: safeUser.username } : null,
+    });
   }
 
   if (pathname === '/api/auth/register' && req.method === 'POST') {
@@ -634,24 +743,61 @@ export default async function handler(req, res) {
       createdAt: new Date().toISOString(),
     };
     store.users.push(user);
-    const cookie = `${SESSION_COOKIE}=${encodeURIComponent(signSession(user.id))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000`;
-    return ok(res, { user }, undefined, 201, { 'Set-Cookie': cookie });
+    const https = isHttpsReq(req);
+    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, 60 * 60 * 24 * 30), 60 * 60 * 24 * 30, https);
+    const accountsCookie = buildAccountsCookie(req, user);
+    return ok(res, { user: publicUserView(user), admin: null }, undefined, 201, {
+      'Set-Cookie': [sessionCookie, accountsCookie],
+    });
   }
 
   if (pathname === '/api/auth/login' && req.method === 'POST') {
     const body = await readJsonBody(req);
     const ident = String(body.identifier || body.username || body.email || '').trim().toLowerCase();
     const password = String(body.password || '');
+    const rememberMe = body.rememberMe !== false;
     const user = store.users.find((u) => u.email.toLowerCase() === ident || u.username.toLowerCase() === ident);
     if (!user || !user.passwordHash || !verifyPassword(password, user.passwordHash)) {
-      return fail(res, 401, 'UNAUTHORIZED', 'Invalid credentials');
+      return fail(res, 401, 'UNAUTHORIZED', 'Invalid email/username or password');
     }
-    const cookie = `${SESSION_COOKIE}=${encodeURIComponent(signSession(user.id))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000`;
-    return ok(res, { user }, undefined, 200, { 'Set-Cookie': cookie });
+    const maxAge = rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24;
+    const https = isHttpsReq(req);
+    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, maxAge), maxAge, https);
+    const accountsCookie = buildAccountsCookie(req, user);
+    return ok(res, { user: publicUserView(user), admin: null }, undefined, 200, {
+      'Set-Cookie': [sessionCookie, accountsCookie],
+    });
   }
 
   if (pathname === '/api/auth/logout' && req.method === 'POST') {
-    return ok(res, { ok: true }, undefined, 200, { 'Set-Cookie': `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0` });
+    return ok(res, { ok: true }, undefined, 200, {
+      'Set-Cookie': makeCookie(SESSION_COOKIE, '', 0, isHttpsReq(req)),
+    });
+  }
+
+  if (pathname === '/api/auth/forgot-password' && req.method === 'POST') {
+    const body = await readJsonBody(req);
+    const email = String(body.email || '').trim().toLowerCase();
+    const user = store.users.find((u) => u.email.toLowerCase() === email);
+    const resetToken = user ? signToken({ resetUid: user.id }, 60 * 15) : undefined;
+    return ok(res, { sent: true, ...(resetToken ? { resetToken } : {}) });
+  }
+
+  if (pathname === '/api/auth/reset-password' && req.method === 'POST') {
+    const body = await readJsonBody(req);
+    const parsedReset = verifyToken(String(body.token || ''));
+    const password = String(body.password || '');
+    const user = parsedReset?.resetUid ? store.userById(String(parsedReset.resetUid)) : null;
+    if (!user || password.length < 8) {
+      return fail(res, 400, 'BAD_REQUEST', 'Invalid or expired reset token');
+    }
+    user.passwordHash = hashPassword(password);
+    const https = isHttpsReq(req);
+    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, 60 * 60 * 24 * 30), 60 * 60 * 24 * 30, https);
+    const accountsCookie = buildAccountsCookie(req, user);
+    return ok(res, { user: publicUserView(user), admin: null }, undefined, 200, {
+      'Set-Cookie': [sessionCookie, accountsCookie],
+    });
   }
 
   // --- Categories & Tags ---
@@ -939,14 +1085,14 @@ export default async function handler(req, res) {
         const board = store.collections.find((b) => b.id === body.boardId && b.userId === viewer.id);
         if (board && !board.projectIds.includes(pin.id)) board.projectIds.unshift(pin.id);
       }
-      return ok(res, { saved: true });
+      return ok(res, { saved: true }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
     if (req.method === 'DELETE') {
       if (set.delete(pin.id)) pin.savesCount = Math.max(0, pin.savesCount - 1);
       for (const b of store.collections) {
         if (b.userId === viewer.id) b.projectIds = b.projectIds.filter((x) => x !== pin.id);
       }
-      return ok(res, { saved: false });
+      return ok(res, { saved: false }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
   }
 
@@ -965,11 +1111,11 @@ export default async function handler(req, res) {
         set.add(pin.id);
         pin.likesCount += 1;
       }
-      return ok(res, { liked: true, likesCount: pin.likesCount });
+      return ok(res, { liked: true, likesCount: pin.likesCount }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
     if (req.method === 'DELETE') {
       if (set.delete(pin.id)) pin.likesCount = Math.max(0, pin.likesCount - 1);
-      return ok(res, { liked: false, likesCount: pin.likesCount });
+      return ok(res, { liked: false, likesCount: pin.likesCount }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
   }
 
@@ -1005,7 +1151,7 @@ export default async function handler(req, res) {
       updatedAt: now,
     };
     store.collections.unshift(board);
-    return ok(res, board, undefined, 201);
+    return ok(res, board, undefined, 201, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
   }
 
   const colMatch = pathname.match(/^\/api\/collections\/([^/]+)$/);
@@ -1022,19 +1168,37 @@ export default async function handler(req, res) {
       if (body.coverUrl !== undefined) board.coverUrl = body.coverUrl;
       if (Array.isArray(body.projectIds)) board.projectIds = body.projectIds;
       board.updatedAt = new Date().toISOString();
-      return ok(res, board);
+      return ok(res, board, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
     if (req.method === 'DELETE') {
       if (!viewer || board.userId !== viewer.id) return fail(res, 403, 'FORBIDDEN', 'Forbidden');
       store.collections = store.collections.filter((b) => b.id !== board.id);
-      return ok(res, { id: board.id });
+      return ok(res, { id: board.id }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
   }
 
   // --- Profile & Users ---
-  if (pathname === '/api/profile' && req.method === 'GET') {
-    if (viewer) return ok(res, viewer);
-    return ok(res, { ...store.profile, id: 'user-saurav', followers: store.profile.followers ?? 1284, following: store.profile.following ?? 96 });
+  if (pathname === '/api/profile') {
+    if (req.method === 'GET') {
+      if (viewer) return ok(res, publicUserView(viewer));
+      return ok(res, { ...store.profile, id: 'user-saurav', followers: store.profile.followers ?? 1284, following: store.profile.following ?? 96 });
+    }
+    if (req.method === 'PUT') {
+      if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
+      const body = await readJsonBody(req);
+      if (body.name !== undefined) viewer.name = String(body.name).trim() || viewer.name;
+      if (body.username !== undefined) viewer.username = String(body.username).trim() || viewer.username;
+      if (body.bio !== undefined) viewer.bio = String(body.bio).trim();
+      if (body.website !== undefined) viewer.website = body.website || null;
+      if (body.avatarUrl !== undefined) viewer.avatarUrl = body.avatarUrl;
+      if (body.coverUrl !== undefined) viewer.coverUrl = body.coverUrl;
+      if (Array.isArray(body.socials)) viewer.socials = body.socials;
+      if (Array.isArray(body.interests)) viewer.interests = body.interests;
+      if (body.requireFollowApproval !== undefined) viewer.requireFollowApproval = Boolean(body.requireFollowApproval);
+      return ok(res, publicUserView(viewer), undefined, 200, {
+        'Set-Cookie': buildAccountsCookie(req, viewer),
+      });
+    }
   }
 
   if (pathname === '/api/users/recommended' && req.method === 'GET') {
