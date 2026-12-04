@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "coverProjectId": "fashion-autumn-trench-lookbook"
+  },
+  {
+    "slug": "beauty",
+    "name": "Beauty",
+    "coverProjectId": "beauty-glass-skin-ritual"
+  },
+  {
+    "slug": "home-decor",
+    "name": "Home Decor",
+    "coverProjectId": "decor-minimal-living-room"
+  },
+  {
+    "slug": "food",
+    "name": "Food",
+    "coverProjectId": "food-artisan-burrata-pasta"
+  },
+  {
+    "slug": "travel",
+    "name": "Travel",
+    "coverProjectId": "travel-amalfi-coast-cliffs"
+  },
+  {
+    "slug": "photography",
+    "name": "Photography",
+    "coverProjectId": "photo-35mm-street-nocturne"
+  },
+  {
+    "slug": "art",
+    "name": "Art",
+    "coverProjectId": "art-gouache-process-video"
+  },
+  {
+    "slug": "technology",
+    "name": "Technology",
+    "coverProjectId": "tech-field-synthesizer-ui"
+  },
+  {
+    "slug": "architecture",
+    "name": "Architecture",
+    "coverProjectId": "arch-light-walkthrough-video"
+  },
+  {
+    "slug": "fitness",
+    "name": "Fitness",
+    "coverProjectId": "fitness-mobility-stretch-video"
+  },
+  {
+    "slug": "diy",
+    "name": "DIY",
+    "coverProjectId": "diy-ceramic-pottery-video"
+  },
+  {
+    "slug": "wedding",
+    "name": "Wedding",
+    "coverProjectId": "wedding-garden-floral-arch"
+  },
+  {
+    "slug": "lifestyle",
+    "name": "Lifestyle",
+    "coverProjectId": "decor-apartment-tour-video"
+  },
+  {
+    "slug": "design",
+    "name": "Design",
+    "coverProjectId": "design-swiss-grid-poster"
+  },
+  {
+    "slug": "web-development",
+    "name": "Web Development",
+    "coverProjectId": "atlas-journal"
+  },
+  {
+    "slug": "saas",
+    "name": "SaaS",
+    "coverProjectId": "pulseboard"
+  },
+  {
+    "slug": "mobile-apps",
+    "name": "Mobile Apps",
+    "coverProjectId": "stride"
+  },
+  {
+    "slug": "ai-projects",
+    "name": "AI Projects",
+    "coverProjectId": "lumen-notes"
+  },
+  {
+    "slug": "games",
+    "name": "Games",
+    "coverProjectId": "orbit-hop"
+  },
+  {
+    "slug": "ui-ux",
+    "name": "UI/UX",
+    "coverProjectId": "haven"
+  },
+  {
+    "slug": "tools",
+    "name": "Tools",
+    "coverProjectId": "pixelpress"
+  },
+  {
+    "slug": "experiments",
+    "name": "Experiments",
+    "coverProjectId": "flowfield"
+  }
+]

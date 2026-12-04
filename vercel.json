@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build -w frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/handler.mjs": {
+      "includeFiles": "{backend/seed/**,frontend/dist/index.html}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/handler?__path=/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "/api/handler?__path=/uploads/$1" },
+    { "source": "/pin/(.*)", "destination": "/api/handler?__path=/pin/$1" },
+    { "source": "/board/(.*)", "destination": "/api/handler?__path=/board/$1" },
+    { "source": "/user/(.*)", "destination": "/api/handler?__path=/user/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Saurav",
+  "username": "saurav",
+  "bio": "Full-stack developer and interface designer. I build small, careful products and pin the results here.",
+  "avatarUrl": "/media/avatar.jpg",
+  "website": "https://example.com",
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com"
+    }
+  ],
+  "followers": 1284,
+  "following": 96
+}

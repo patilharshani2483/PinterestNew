@@ -1,0 +1,25 @@
+{
+  "name": "pinterest",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "backend-json"
+  ],
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "concurrently -k -n api,web -c red,blue \"npm run dev -w backend\" \"node scripts/wait-api.mjs && npm run dev -w frontend\"",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "typecheck": "npm run typecheck -w frontend && npm run typecheck -w backend",
+    "test": "npm run build -w frontend && npm test -w backend",
+    "test:json": "npm test -w backend-json",
+    "db:setup": "npm run db:setup -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

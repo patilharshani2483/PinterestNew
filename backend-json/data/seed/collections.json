@@ -1,0 +1,43 @@
+[
+  {
+    "id": "best-of-interface",
+    "name": "Best of interface",
+    "description": "Screens I keep coming back to.",
+    "projectIds": [
+      "kite-ds",
+      "sona",
+      "haven",
+      "pulseboard",
+      "hueflow"
+    ],
+    "createdAt": "2026-11-20T09:00:00.000Z",
+    "updatedAt": "2026-11-20T09:00:00.000Z"
+  },
+  {
+    "id": "made-with-code-and-noise",
+    "name": "Made with code and noise",
+    "description": "Generative pieces and shader sketches.",
+    "projectIds": [
+      "flowfield",
+      "shader-tides",
+      "isocity",
+      "night-drive"
+    ],
+    "createdAt": "2026-11-20T09:00:00.000Z",
+    "updatedAt": "2026-11-20T09:00:00.000Z"
+  },
+  {
+    "id": "pocket-sized",
+    "name": "Pocket sized",
+    "description": "Apps built for one hand.",
+    "projectIds": [
+      "stride",
+      "nimbus",
+      "sprout",
+      "penny",
+      "potluck"
+    ],
+    "createdAt": "2026-11-20T09:00:00.000Z",
+    "updatedAt": "2026-11-20T09:00:00.000Z"
+  }
+]

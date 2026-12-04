@@ -1,0 +1,9 @@
+# Copied to .dev.vars by `npm run db:setup`, which also fills in SESSION_SECRET.
+ENVIRONMENT="development"
+CORS_ORIGINS="http://localhost:5180"
+# At least 32 random characters. In production: wrangler secret put SESSION_SECRET
+SESSION_SECRET=""
+# Optional: max video upload size in MB (default 25, max 50)
+MAX_VIDEO_MB="25"
+# Optional: Google OAuth Client ID for Google Sign-In
+GOOGLE_CLIENT_ID=""

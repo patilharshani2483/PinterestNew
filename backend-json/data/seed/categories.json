@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "web-development",
+    "name": "Web Development",
+    "coverProjectId": "atlas-journal"
+  },
+  {
+    "slug": "saas",
+    "name": "SaaS",
+    "coverProjectId": "pulseboard"
+  },
+  {
+    "slug": "mobile-apps",
+    "name": "Mobile Apps",
+    "coverProjectId": "stride"
+  },
+  {
+    "slug": "ai-projects",
+    "name": "AI Projects",
+    "coverProjectId": "lumen-notes"
+  },
+  {
+    "slug": "games",
+    "name": "Games",
+    "coverProjectId": "orbit-hop"
+  },
+  {
+    "slug": "ui-ux",
+    "name": "UI/UX",
+    "coverProjectId": "haven"
+  },
+  {
+    "slug": "tools",
+    "name": "Tools",
+    "coverProjectId": "pixelpress"
+  },
+  {
+    "slug": "experiments",
+    "name": "Experiments",
+    "coverProjectId": "flowfield"
+  }
+]

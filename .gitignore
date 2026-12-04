@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+backend/data/runtime/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend-json/data/runtime/
+backend-json/uploads/*
+.wrangler/
+backups/
+# Holds a real Cloudflare API token. Must never be committed.
+.env.cloudflare
+.env.github
+.claude/settings.local.json

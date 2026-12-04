@@ -1,0 +1,660 @@
+[
+  {
+    "id": "fashion-autumn-trench-lookbook",
+    "userId": "user-elena",
+    "title": "Camel Trench Coat Autumn Street Style Outfits",
+    "description": "Effortless autumn fashion inspiration pairing an oversized camel trench coat with cream knitwear and leather boots on sunlit cobblestone streets.",
+    "image": {
+      "url": "/media/fashion-autumn-trench.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#a8815f"
+    },
+    "category": "fashion",
+    "tags": [
+      "Fashion",
+      "Fashion outfits",
+      "Street style fashion",
+      "Winter fashion",
+      "Fashion inspiration"
+    ],
+    "featured": true,
+    "popularity": 998,
+    "createdAt": "2026-12-02T08:00:00.000Z"
+  },
+  {
+    "id": "fashion-korean-street-look",
+    "userId": "user-elena",
+    "title": "Korean Fashion Monochrome Tailored Blazer Outfit",
+    "description": "Seoul street style inspiration featuring a relaxed dark tailored blazer, crisp white tee, wide-leg trousers, and minimal loafers.",
+    "image": {
+      "url": "/media/fashion-korean-street.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#45423e"
+    },
+    "category": "fashion",
+    "tags": [
+      "Fashion",
+      "Korean fashion",
+      "Casual fashion",
+      "Street style fashion",
+      "Fashion outfits"
+    ],
+    "featured": true,
+    "popularity": 985,
+    "createdAt": "2026-12-02T07:55:00.000Z"
+  },
+  {
+    "id": "fashion-winter-layering-guide",
+    "userId": "user-elena",
+    "title": "Winter Fashion Wool Coat & Cashmere Layering",
+    "description": "Warm neutral winter fashion outfits built with ribbed cashmere knits, structured wool coats, and tonal scarves.",
+    "image": {
+      "url": "/media/fashion-winter-layers.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#b58d6b"
+    },
+    "category": "fashion",
+    "tags": [
+      "Fashion",
+      "Winter fashion",
+      "Fashion inspiration",
+      "Fashion outfits"
+    ],
+    "featured": true,
+    "popularity": 968,
+    "createdAt": "2026-12-02T07:50:00.000Z"
+  },
+  {
+    "id": "fashion-party-wear-silk",
+    "userId": "user-elena",
+    "title": "Party Wear Fashion Velvet & Silk Evening Look",
+    "description": "Modern party wear fashion silhouette in deep burgundy velvet and satin drape with sculptural earrings.",
+    "image": {
+      "url": "/media/fashion-party-evening.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#7c2946"
+    },
+    "category": "fashion",
+    "tags": [
+      "Fashion",
+      "Party wear fashion",
+      "Fashion inspiration",
+      "Fashion photography"
+    ],
+    "featured": true,
+    "popularity": 972,
+    "createdAt": "2026-12-02T07:45:00.000Z"
+  },
+  {
+    "id": "fashion-street-editorial-video",
+    "userId": "user-elena",
+    "title": "Autumn Trench Fashion Photography Motion Reel",
+    "description": "Behind-the-scenes fashion photography lookbook reel showcasing warm wool textures and movement.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-fashion-runway.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-fashion-runway.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#b38664"
+    },
+    "category": "fashion",
+    "tags": [
+      "Fashion",
+      "Fashion photography",
+      "Fashion inspiration",
+      "Street style fashion"
+    ],
+    "featured": true,
+    "popularity": 970,
+    "createdAt": "2026-12-02T07:35:00.000Z"
+  },
+  {
+    "id": "wedding-garden-floral-arch",
+    "userId": "user-flora",
+    "title": "Romantic Garden Wedding Decoration Floral Arch",
+    "description": "Outdoor golden-hour wedding decoration featuring asymmetric white garden roses, eucalyptus, and flowing ivory silk drapery.",
+    "image": {
+      "url": "/media/wedding-garden-arch.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#8b9478"
+    },
+    "category": "wedding",
+    "tags": [
+      "Wedding",
+      "Wedding decoration",
+      "Wedding inspiration",
+      "Wedding photography"
+    ],
+    "featured": true,
+    "popularity": 994,
+    "createdAt": "2026-12-02T07:25:00.000Z"
+  },
+  {
+    "id": "wedding-bridal-peony-bouquet",
+    "userId": "user-flora",
+    "title": "Ivory Lace Wedding Dresses & Peony Bouquet",
+    "description": "Timeless bridal bouquet of white peonies and ranunculus paired with delicate lace wedding dresses and trailing silk ribbon.",
+    "image": {
+      "url": "/media/wedding-bridal-bouquet.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#d9cfc4"
+    },
+    "category": "wedding",
+    "tags": [
+      "Wedding",
+      "Wedding dresses",
+      "Wedding inspiration",
+      "Wedding photography"
+    ],
+    "featured": true,
+    "popularity": 980,
+    "createdAt": "2026-12-02T07:20:00.000Z"
+  },
+  {
+    "id": "wedding-soft-bridal-makeup",
+    "userId": "user-flora",
+    "title": "Luminous Bridal Makeup & Soft Rose Glow",
+    "description": "Natural dewy bridal makeup inspiration with champagne shimmer, flushed rose cheeks, and feathered brows.",
+    "image": {
+      "url": "/media/wedding-bridal-makeup.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#d8a39d"
+    },
+    "category": "wedding",
+    "tags": [
+      "Wedding",
+      "Bridal makeup",
+      "Beauty",
+      "Wedding inspiration"
+    ],
+    "featured": true,
+    "popularity": 965,
+    "createdAt": "2026-12-02T07:15:00.000Z"
+  },
+  {
+    "id": "wedding-ceremony-video-reel",
+    "userId": "user-flora",
+    "title": "Golden Hour Garden Wedding Ceremony Video",
+    "description": "Romantic outdoor ceremony motion clip with sunlit florals and floating silk aisle drapery.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-wedding-ceremony.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-wedding-ceremony.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#3b4738"
+    },
+    "category": "wedding",
+    "tags": [
+      "Wedding",
+      "Wedding photography",
+      "Wedding decoration",
+      "Wedding inspiration"
+    ],
+    "featured": false,
+    "popularity": 945,
+    "createdAt": "2026-12-02T07:00:00.000Z"
+  },
+  {
+    "id": "beauty-glass-skin-ritual",
+    "userId": "user-elena",
+    "title": "Glass Skin Skincare & Rose Quartz Routine",
+    "description": "Minimalist aesthetic beauty flat-lay with hydrating hyaluronic serums, rose quartz roller, and sunlit linen textures.",
+    "image": {
+      "url": "/media/beauty-glass-skin.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#c9a89c"
+    },
+    "category": "beauty",
+    "tags": [
+      "Beauty",
+      "Skincare",
+      "Glass skin",
+      "Self care"
+    ],
+    "featured": true,
+    "popularity": 960,
+    "createdAt": "2026-12-02T06:55:00.000Z"
+  },
+  {
+    "id": "beauty-glow-prep-video",
+    "userId": "user-elena",
+    "title": "60-Second Morning Dewy Skin Prep Video",
+    "description": "Step-by-step morning hydration and SPF layering routine for a luminous, non-greasy glow.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-beauty-glow.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-beauty-glow.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#cf6e7e"
+    },
+    "category": "beauty",
+    "tags": [
+      "Beauty",
+      "Skincare",
+      "Routine",
+      "Video"
+    ],
+    "featured": false,
+    "popularity": 895,
+    "createdAt": "2026-12-02T06:45:00.000Z"
+  },
+  {
+    "id": "decor-minimal-living-room",
+    "userId": "user-studio",
+    "title": "Warm Scandinavian Living Room & Travertine Table",
+    "description": "Sunlit minimalist home decor with a sculptural travertine coffee table, cream bouclé sofa, oak shelving, and stoneware ceramics.",
+    "image": {
+      "url": "/media/decor-minimal-living.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#cbbca9"
+    },
+    "category": "home-decor",
+    "tags": [
+      "Home Decor",
+      "Interior design",
+      "Minimalist",
+      "Scandinavian"
+    ],
+    "featured": true,
+    "popularity": 988,
+    "createdAt": "2026-12-02T06:40:00.000Z"
+  },
+  {
+    "id": "decor-apartment-tour-video",
+    "userId": "user-studio",
+    "title": "Warm Minimalist Studio Apartment Walkthrough Video",
+    "description": "Quick room tour showing morning shadow play, oak built-ins, and neutral home decor styling.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-decor-tour.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-decor-tour.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#b59d84"
+    },
+    "category": "lifestyle",
+    "tags": [
+      "Home Decor",
+      "Apartment tour",
+      "Interior design",
+      "Minimalist"
+    ],
+    "featured": false,
+    "popularity": 920,
+    "createdAt": "2026-12-02T06:30:00.000Z"
+  },
+  {
+    "id": "food-artisan-burrata-pasta",
+    "userId": "user-aria",
+    "title": "Creamy Burrata & Blistered Cherry Tomato Pasta",
+    "description": "Handmade summer pasta tossed with blistered heirloom tomatoes, torn fresh basil, creamy burrata, and extra-virgin olive oil.",
+    "image": {
+      "url": "/media/food-artisan-pasta.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#c96c45"
+    },
+    "category": "food",
+    "tags": [
+      "Food",
+      "Pasta recipes",
+      "Dinner ideas",
+      "Italian food"
+    ],
+    "featured": true,
+    "popularity": 976,
+    "createdAt": "2026-12-02T06:25:00.000Z"
+  },
+  {
+    "id": "food-iced-matcha-pour-video",
+    "userId": "user-aria",
+    "title": "Slow-Motion Iced Matcha Espresso Pour Video",
+    "description": "Watch rich ceremonial matcha cascade over ice and cold milk for the ultimate afternoon pick-me-up.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-food-pour.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-food-pour.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#78a56a"
+    },
+    "category": "food",
+    "tags": [
+      "Food",
+      "Matcha",
+      "Drink recipes",
+      "Video"
+    ],
+    "featured": false,
+    "popularity": 930,
+    "createdAt": "2026-12-02T06:15:00.000Z"
+  },
+  {
+    "id": "travel-amalfi-coast-cliffs",
+    "userId": "user-marcus",
+    "title": "Amalfi Coast Cliffside Village & Lemon Groves",
+    "description": "Golden afternoon view over Positano and the turquoise Mediterranean framed by fragrant coastal lemon trees.",
+    "image": {
+      "url": "/media/travel-amalfi-coast.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#5d8ba8"
+    },
+    "category": "travel",
+    "tags": [
+      "Travel",
+      "Italy travel",
+      "Summer vacation",
+      "Coastal"
+    ],
+    "featured": true,
+    "popularity": 982,
+    "createdAt": "2026-12-02T06:10:00.000Z"
+  },
+  {
+    "id": "travel-amalfi-sunset-video",
+    "userId": "user-marcus",
+    "title": "Amalfi Coast Sunset Horizon Travel Reel",
+    "description": "Warm golden hour coastal motion diary overlooking southern Italy cliffs and gentle waves.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-travel-sunset.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-travel-sunset.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#e07a5f"
+    },
+    "category": "travel",
+    "tags": [
+      "Travel",
+      "Travel diary",
+      "Sunset",
+      "Italy travel"
+    ],
+    "featured": false,
+    "popularity": 918,
+    "createdAt": "2026-12-02T06:00:00.000Z"
+  },
+  {
+    "id": "photo-35mm-street-nocturne",
+    "userId": "user-marcus",
+    "title": "35mm Film Street Photography in Rainy Tokyo",
+    "description": "Moody Cinestill 800T night street photography capturing wet asphalt reflections and warm lantern light.",
+    "image": {
+      "url": "/media/photo-35mm-street.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#5a6d82"
+    },
+    "category": "photography",
+    "tags": [
+      "Photography",
+      "35mm film",
+      "Street photography",
+      "Night"
+    ],
+    "featured": true,
+    "popularity": 962,
+    "createdAt": "2026-12-02T05:55:00.000Z"
+  },
+  {
+    "id": "art-gouache-process-video",
+    "userId": "user-studio",
+    "title": "Ultramarine Gouache Color Field Painting Video",
+    "description": "Studio timelapse showing layered cobalt gouache strokes and matte pigment texture.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-art-brush.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-art-brush.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#4576cc"
+    },
+    "category": "art",
+    "tags": [
+      "Art",
+      "Gouache",
+      "Painting process",
+      "Studio"
+    ],
+    "featured": false,
+    "popularity": 860,
+    "createdAt": "2026-12-02T05:40:00.000Z"
+  },
+  {
+    "id": "tech-field-synthesizer-ui",
+    "userId": "user-saurav",
+    "title": "Tactile Field Synthesizer & Minimal Hardware Design",
+    "description": "Anodized aluminum portable synthesizer combining crisp OLED waveform feedback with rotary encoders.",
+    "image": {
+      "url": "/media/tech-synth-hardware.jpg",
+      "width": 896,
+      "height": 1200,
+      "color": "#e0602d"
+    },
+    "category": "technology",
+    "tags": [
+      "Technology",
+      "Hardware",
+      "Synthesizer",
+      "Industrial design"
+    ],
+    "featured": true,
+    "popularity": 960,
+    "createdAt": "2026-12-02T05:35:00.000Z"
+  },
+  {
+    "id": "tech-audio-visualizer-video",
+    "userId": "user-saurav",
+    "title": "Real-Time WebGL Audio Spectrum Visualizer Video",
+    "description": "Interactive 60fps shader waveform reactive to live synthesizer frequencies in the browser.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-tech-synth.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-tech-synth.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#38bdf8"
+    },
+    "category": "technology",
+    "tags": [
+      "Technology",
+      "WebGL",
+      "Audio",
+      "Shader"
+    ],
+    "featured": false,
+    "popularity": 902,
+    "createdAt": "2026-12-02T05:30:00.000Z"
+  },
+  {
+    "id": "arch-light-walkthrough-video",
+    "userId": "user-studio",
+    "title": "Architectural Daylight & Shadow Study Video",
+    "description": "Time-lapse motion study tracking crisp geometric sunlight sweeping across raw concrete walls.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-arch-walk.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-arch-walk.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#8a8f99"
+    },
+    "category": "architecture",
+    "tags": [
+      "Architecture",
+      "Minimalist architecture",
+      "Light study",
+      "Video"
+    ],
+    "featured": false,
+    "popularity": 880,
+    "createdAt": "2026-12-02T05:15:00.000Z"
+  },
+  {
+    "id": "fitness-mobility-stretch-video",
+    "userId": "user-marcus",
+    "title": "10-Minute Daily Hip & Shoulder Mobility Video",
+    "description": "Follow-along guided stretch routine to undo desk posture and prepare for running or strength training.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-fitness-flow.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-fitness-flow.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#5e8b7e"
+    },
+    "category": "fitness",
+    "tags": [
+      "Fitness",
+      "Mobility",
+      "Stretching",
+      "Home workout"
+    ],
+    "featured": false,
+    "popularity": 910,
+    "createdAt": "2026-12-02T05:05:00.000Z"
+  },
+  {
+    "id": "diy-ceramic-pottery-video",
+    "userId": "user-aria",
+    "title": "Beginner Ceramic Vase Wheel Throwing DIY Video",
+    "description": "Calming studio clip demonstrating centering clay and shaping a speckled stoneware bud vase.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-diy-pottery.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-diy-pottery.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#c48f6c"
+    },
+    "category": "diy",
+    "tags": [
+      "DIY",
+      "Pottery",
+      "Ceramics",
+      "Handmade"
+    ],
+    "featured": false,
+    "popularity": 888,
+    "createdAt": "2026-12-02T04:55:00.000Z"
+  },
+  {
+    "id": "design-swiss-grid-poster",
+    "userId": "user-saurav",
+    "title": "Swiss International Style Typographic Grid Poster",
+    "description": "Asymmetric modular grid composition with crisp grotesk typography, strong contrast, and vibrant vermilion accents.",
+    "image": {
+      "url": "/media/design-swiss-poster.jpg",
+      "width": 800,
+      "height": 1120,
+      "color": "#e60023"
+    },
+    "category": "design",
+    "tags": [
+      "Design",
+      "Graphic design",
+      "Typography",
+      "Poster"
+    ],
+    "featured": true,
+    "popularity": 958,
+    "createdAt": "2026-12-02T04:40:00.000Z"
+  },
+  {
+    "id": "design-kinetic-type-video",
+    "userId": "user-saurav",
+    "title": "Kinetic Typography Poster Animation Reel",
+    "description": "Motion design experiment animating bold editorial headlines inside a responsive modular grid.",
+    "mediaType": "video",
+    "video": {
+      "url": "/media/video-design-motion.webm",
+      "width": 420,
+      "height": 560,
+      "duration": 3
+    },
+    "image": {
+      "url": "/media/video-design-motion.jpg",
+      "width": 720,
+      "height": 960,
+      "color": "#e60023"
+    },
+    "category": "design",
+    "tags": [
+      "Design",
+      "Motion design",
+      "Typography",
+      "Video"
+    ],
+    "featured": false,
+    "popularity": 912,
+    "createdAt": "2026-12-02T04:35:00.000Z"
+  }
+]

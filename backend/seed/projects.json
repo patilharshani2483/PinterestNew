@@ -1,0 +1,6116 @@
+[
+ {
+  "id": "zixogames",
+  "title": "Zixo Games: free browser games",
+  "description": "My gaming site, with more than 1,400 games that load instantly in the browser. Nothing to download.",
+  "image": {
+   "url": "/media/zixogames.jpg",
+   "width": 900,
+   "height": 1200,
+   "color": "#683436"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/",
+  "githubUrl": null,
+  "demoUrl": "https://zixogames.com/",
+  "featured": true,
+  "popularity": 995,
+  "createdAt": "2026-12-02T09:59:00.000Z",
+  "updatedAt": "2026-12-02T09:59:00.000Z"
+ },
+ {
+  "id": "zixotools",
+  "title": "ZixoTools: 200+ free online tools",
+  "description": "My collection of more than 200 free calculators, converters and developer utilities. Everything runs in the browser, with no sign-up.",
+  "image": {
+   "url": "/media/zixotools.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#aad3c2"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Calculators",
+   "Converters"
+  ],
+  "websiteUrl": "https://zixotools.com/",
+  "githubUrl": null,
+  "demoUrl": "https://zixotools.com/",
+  "featured": true,
+  "popularity": 990,
+  "createdAt": "2026-12-02T09:54:00.000Z",
+  "updatedAt": "2026-12-02T09:54:00.000Z"
+ },
+ {
+  "id": "zixo-zombie-highway",
+  "title": "Zombie Highway Rampage on Zixo Games",
+  "description": "Drive a truck down an endless highway, smash zombies and stay alive. Playable free in the browser.",
+  "image": {
+   "url": "/media/zixo-zombie-highway.jpg",
+   "width": 1200,
+   "height": 900,
+   "color": "#53303d"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Racing"
+  ],
+  "websiteUrl": "https://zixogames.com/games/zombie-highway-rampage",
+  "githubUrl": null,
+  "demoUrl": "https://zixogames.com/games/zombie-highway-rampage",
+  "featured": true,
+  "popularity": 900,
+  "createdAt": "2026-12-02T09:49:00.000Z",
+  "updatedAt": "2026-12-02T09:49:00.000Z"
+ },
+ {
+  "id": "zixo-mortgage",
+  "title": "ZixoTools mortgage calculator",
+  "description": "Adjust the price, deposit, rate and term, and see the monthly payment with tax and insurance straight away.",
+  "image": {
+   "url": "/media/zixo-mortgage.jpg",
+   "width": 900,
+   "height": 1200,
+   "color": "#c9a277"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Calculators",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/mortgage-calculator",
+  "githubUrl": null,
+  "demoUrl": "https://zixotools.com/tools/finance/mortgage-calculator",
+  "featured": false,
+  "popularity": 720,
+  "createdAt": "2026-12-02T09:44:00.000Z",
+  "updatedAt": "2026-12-02T09:44:00.000Z"
+ },
+ {
+  "id": "zixo-battalion-commander",
+  "title": "Battalion Commander 1917 on Zixo Games",
+  "description": "Rescue soldiers, upgrade weapons and push through First World War battles in this browser shooter.",
+  "image": {
+   "url": "/media/zixo-battalion-commander.jpg",
+   "width": 900,
+   "height": 1200,
+   "color": "#a4813d"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Shooter"
+  ],
+  "websiteUrl": "https://zixogames.com/games/battalion-commander-1917",
+  "githubUrl": null,
+  "demoUrl": "https://zixogames.com/games/battalion-commander-1917",
+  "featured": false,
+  "popularity": 880,
+  "createdAt": "2026-12-02T09:39:00.000Z",
+  "updatedAt": "2026-12-02T09:39:00.000Z"
+ },
+ {
+  "id": "zixo-pdf-to-word",
+  "title": "ZixoTools PDF to Word",
+  "description": "Turns a PDF into an editable Word document inside the browser. The file is never uploaded.",
+  "image": {
+   "url": "/media/zixo-pdf-to-word.jpg",
+   "width": 800,
+   "height": 800,
+   "color": "#d7ccdd"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Converters",
+   "PDF"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/documents/pdf-to-word",
+  "githubUrl": null,
+  "demoUrl": "https://zixotools.com/tools/documents/pdf-to-word",
+  "featured": true,
+  "popularity": 860,
+  "createdAt": "2026-12-02T09:34:00.000Z",
+  "updatedAt": "2026-12-02T09:34:00.000Z"
+ },
+ {
+  "id": "zixo-trending",
+  "title": "Zixo Games trending now",
+  "description": "A ranked page of what players are opening most on Zixo right now.",
+  "image": {
+   "url": "/media/zixo-trending.jpg",
+   "width": 800,
+   "height": 800,
+   "color": "#713f3f"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/trending",
+  "githubUrl": null,
+  "demoUrl": "https://zixogames.com/trending",
+  "featured": false,
+  "popularity": 680,
+  "createdAt": "2026-12-02T09:29:00.000Z",
+  "updatedAt": "2026-12-02T09:29:00.000Z"
+ },
+ {
+  "id": "zixo-meta-tags",
+  "title": "ZixoTools meta tag generator",
+  "description": "Fill in a title and description, and copy ready-made meta tags, including Open Graph and Twitter Cards.",
+  "image": {
+   "url": "/media/zixo-meta-tags.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#9175c5"
+  },
+  "category": "web-development",
+  "tags": [
+   "Tools",
+   "SEO",
+   "HTML"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/seo/meta-tag-generator",
+  "githubUrl": null,
+  "demoUrl": "https://zixotools.com/tools/seo/meta-tag-generator",
+  "featured": false,
+  "popularity": 640,
+  "createdAt": "2026-12-02T09:24:00.000Z",
+  "updatedAt": "2026-12-02T09:24:00.000Z"
+ },
+ {
+  "id": "zixo-all-games",
+  "title": "Zixo Games full library",
+  "description": "Every game on Zixo in one place, from action and shooters to puzzles and adventure.",
+  "image": {
+   "url": "/media/zixo-all-games.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#694e56"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/all-games",
+  "githubUrl": null,
+  "demoUrl": "https://zixogames.com/all-games",
+  "featured": false,
+  "popularity": 700,
+  "createdAt": "2026-12-02T09:19:00.000Z",
+  "updatedAt": "2026-12-02T09:19:00.000Z"
+ },
+ {
+  "id": "zixo-json-formatter",
+  "title": "ZixoTools JSON formatter",
+  "description": "Paste messy JSON and get it formatted, or see exactly where the syntax breaks.",
+  "image": {
+   "url": "/media/zixo-json-formatter.jpg",
+   "width": 1200,
+   "height": 900,
+   "color": "#142931"
+  },
+  "category": "web-development",
+  "tags": [
+   "Tools",
+   "JSON",
+   "Developer"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/developer/json-formatter",
+  "githubUrl": null,
+  "demoUrl": "https://zixotools.com/tools/developer/json-formatter",
+  "featured": false,
+  "popularity": 610,
+  "createdAt": "2026-12-02T09:14:00.000Z",
+  "updatedAt": "2026-12-02T09:14:00.000Z"
+ },
+ {
+  "id": "atlas-journal",
+  "title": "Atlas: a travel journal CMS",
+  "description": "A publishing tool for slow travel writing. Entries are plain Markdown files with GPS tags, and Atlas turns them into illustrated, map-linked stories that load fast on weak hotel wifi.",
+  "image": {
+   "url": "/media/atlas-journal.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#b07f6f"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "TypeScript",
+   "Markdown",
+   "MapLibre"
+  ],
+  "websiteUrl": "https://example.com/atlas-journal",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/atlas-journal/demo",
+  "featured": true,
+  "popularity": 940,
+  "createdAt": "2026-11-28T09:00:00.000Z",
+  "updatedAt": "2026-11-28T09:00:00.000Z"
+ },
+ {
+  "id": "stride",
+  "title": "Stride running companion",
+  "description": "A running tracker that stays out of the way. One large number, one large button, offline route recording, and audio cues you can actually hear over traffic.",
+  "image": {
+   "url": "/media/stride.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#708328"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "Expo",
+   "MapLibre",
+   "SQLite"
+  ],
+  "websiteUrl": "https://example.com/stride",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/stride/demo",
+  "featured": true,
+  "popularity": 980,
+  "createdAt": "2026-11-21T23:24:00.000Z",
+  "updatedAt": "2026-11-21T23:24:00.000Z"
+ },
+ {
+  "id": "bramble-coffee",
+  "title": "Bramble Coffee storefront",
+  "description": "Headless storefront for an independent roaster, with subscriptions, brew guides and a three-step checkout. Average page weight is under 180 KB.",
+  "image": {
+   "url": "/media/bramble-coffee.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#b0a085"
+  },
+  "category": "web-development",
+  "tags": [
+   "Next.js",
+   "Stripe",
+   "Tailwind CSS"
+  ],
+  "websiteUrl": "https://example.com/bramble-coffee",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/bramble-coffee/demo",
+  "featured": false,
+  "popularity": 870,
+  "createdAt": "2026-11-15T13:48:00.000Z",
+  "updatedAt": "2026-11-15T13:48:00.000Z"
+ },
+ {
+  "id": "pulseboard",
+  "title": "Pulseboard product analytics",
+  "description": "A dark, dense dashboard for product teams. Funnels, cohorts and event streams share one timeline, so you can compare a release against any metric in two clicks.",
+  "image": {
+   "url": "/media/pulseboard.jpg",
+   "width": 1280,
+   "height": 720,
+   "color": "#162334"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "D3",
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": "https://example.com/pulseboard",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/pulseboard/demo",
+  "featured": true,
+  "popularity": 905,
+  "createdAt": "2026-11-09T04:12:00.000Z",
+  "updatedAt": "2026-11-09T04:12:00.000Z"
+ },
+ {
+  "id": "lumen-notes",
+  "title": "Lumen: voice notes that organise themselves",
+  "description": "Record a thought, get a summary, action items and a searchable transcript. Runs transcription locally, so recordings never leave the laptop.",
+  "image": {
+   "url": "/media/lumen-notes.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#372347"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "Whisper",
+   "FastAPI",
+   "React"
+  ],
+  "websiteUrl": "https://example.com/lumen-notes",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 965,
+  "createdAt": "2026-11-02T18:36:00.000Z",
+  "updatedAt": "2026-11-02T18:36:00.000Z"
+ },
+ {
+  "id": "kite-ds",
+  "title": "Kite design system",
+  "description": "Forty accessible components, one set of tokens, and a Figma library generated from the same source. Used across three products without a fork.",
+  "image": {
+   "url": "/media/kite-ds.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#cbcdd3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "React",
+   "Storybook",
+   "TypeScript"
+  ],
+  "websiteUrl": "https://example.com/kite-ds",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/kite-ds/demo",
+  "featured": true,
+  "popularity": 890,
+  "createdAt": "2026-10-27T09:00:00.000Z",
+  "updatedAt": "2026-10-27T09:00:00.000Z"
+ },
+ {
+  "id": "night-drive",
+  "title": "Night Drive",
+  "description": "An endless synthwave driving game in the browser. The road, skyline and soundtrack are all generated as you go, from a single 90 KB bundle.",
+  "image": {
+   "url": "/media/night-drive.jpg",
+   "width": 1280,
+   "height": 720,
+   "color": "#59214a"
+  },
+  "category": "games",
+  "tags": [
+   "Three.js",
+   "WebGL",
+   "TypeScript"
+  ],
+  "websiteUrl": "https://example.com/night-drive",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/night-drive/demo",
+  "featured": false,
+  "popularity": 850,
+  "createdAt": "2026-10-20T23:24:00.000Z",
+  "updatedAt": "2026-10-20T23:24:00.000Z"
+ },
+ {
+  "id": "sprout",
+  "title": "Sprout plant care",
+  "description": "Point your camera at a plant and get a watering schedule that adjusts for season, light and the pot it lives in.",
+  "image": {
+   "url": "/media/sprout.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#b3c2a0"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Swift",
+   "SwiftUI",
+   "Core ML"
+  ],
+  "websiteUrl": "https://example.com/sprout",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/sprout/demo",
+  "featured": false,
+  "popularity": 830,
+  "createdAt": "2026-10-14T13:48:00.000Z",
+  "updatedAt": "2026-10-14T13:48:00.000Z"
+ },
+ {
+  "id": "flowfield",
+  "title": "Flow field studies",
+  "description": "Six hundred particles follow a noise field until they leave the page. A plotter-friendly series, with an SVG export for each print.",
+  "image": {
+   "url": "/media/flowfield.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#d1c8bb"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "JavaScript",
+   "Generative Art"
+  ],
+  "websiteUrl": "https://example.com/flowfield",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/flowfield/demo",
+  "featured": false,
+  "popularity": 790,
+  "createdAt": "2026-10-08T04:12:00.000Z",
+  "updatedAt": "2026-10-08T04:12:00.000Z"
+ },
+ {
+  "id": "regexly",
+  "title": "Regexly playground",
+  "description": "Write a pattern and watch it match as you type. Runs in a worker with a timeout, so a runaway expression never freezes the tab.",
+  "image": {
+   "url": "/media/regexly.jpg",
+   "width": 1280,
+   "height": 720,
+   "color": "#181e28"
+  },
+  "category": "tools",
+  "tags": [
+   "TypeScript",
+   "React",
+   "Web Workers"
+  ],
+  "websiteUrl": "https://example.com/regexly",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 760,
+  "createdAt": "2026-10-01T18:36:00.000Z",
+  "updatedAt": "2026-10-01T18:36:00.000Z"
+ },
+ {
+  "id": "studio-nord",
+  "title": "Studio Nord architecture site",
+  "description": "A portfolio site for a small architecture practice. Full-bleed drawings, careful typography, and a project index that reads like a catalogue.",
+  "image": {
+   "url": "/media/studio-nord.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#797978"
+  },
+  "category": "web-development",
+  "tags": [
+   "Astro",
+   "GSAP",
+   "Sanity"
+  ],
+  "websiteUrl": "https://example.com/studio-nord",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/studio-nord/demo",
+  "featured": false,
+  "popularity": 720,
+  "createdAt": "2026-09-25T09:00:00.000Z",
+  "updatedAt": "2026-09-25T09:00:00.000Z"
+ },
+ {
+  "id": "sona",
+  "title": "Sona: a player that feels like vinyl",
+  "description": "An interaction study on tactile playback. Drag the arm to seek, flick the record to skip, and lift it to pause.",
+  "image": {
+   "url": "/media/sona.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#ac5c26"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Framer Motion",
+   "React"
+  ],
+  "websiteUrl": "https://example.com/sona",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/sona/demo",
+  "featured": false,
+  "popularity": 815,
+  "createdAt": "2026-09-18T23:24:00.000Z",
+  "updatedAt": "2026-09-18T23:24:00.000Z"
+ },
+ {
+  "id": "docent",
+  "title": "Docent: ask your documents",
+  "description": "Upload contracts or papers and ask questions in plain language. Every answer cites the page it came from, with the passage highlighted.",
+  "image": {
+   "url": "/media/docent.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#989aa7"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "RAG",
+   "pgvector",
+   "Next.js"
+  ],
+  "websiteUrl": "https://example.com/docent",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/docent/demo",
+  "featured": true,
+  "popularity": 930,
+  "createdAt": "2026-09-12T13:48:00.000Z",
+  "updatedAt": "2026-09-12T13:48:00.000Z"
+ },
+ {
+  "id": "potluck",
+  "title": "Potluck dinner planner",
+  "description": "Plan a shared meal without the group-chat chaos. Guests claim dishes, allergies are flagged, and shopping splits itself.",
+  "image": {
+   "url": "/media/potluck.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#f0c6c6"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Flutter",
+   "Firebase",
+   "Dart"
+  ],
+  "websiteUrl": "https://example.com/potluck",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/potluck/demo",
+  "featured": false,
+  "popularity": 700,
+  "createdAt": "2026-09-06T04:12:00.000Z",
+  "updatedAt": "2026-09-06T04:12:00.000Z"
+ },
+ {
+  "id": "tile-garden",
+  "title": "Tile Garden",
+  "description": "A quiet matching puzzle about growing a garden. No timers and no lives, just a new plot every morning.",
+  "image": {
+   "url": "/media/tile-garden.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#d8e1bb"
+  },
+  "category": "games",
+  "tags": [
+   "Godot",
+   "GDScript"
+  ],
+  "websiteUrl": "https://example.com/tile-garden",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 680,
+  "createdAt": "2026-08-30T18:36:00.000Z",
+  "updatedAt": "2026-08-30T18:36:00.000Z"
+ },
+ {
+  "id": "ledgerly",
+  "title": "Ledgerly invoicing",
+  "description": "Invoicing for freelancers who dislike invoicing. Draft from tracked time, send a payable link, and let reminders go out on their own.",
+  "image": {
+   "url": "/media/ledgerly.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#b5b4eb"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Node.js",
+   "Stripe",
+   "PostgreSQL"
+  ],
+  "websiteUrl": "https://example.com/ledgerly",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/ledgerly/demo",
+  "featured": false,
+  "popularity": 745,
+  "createdAt": "2026-08-24T09:00:00.000Z",
+  "updatedAt": "2026-08-24T09:00:00.000Z"
+ },
+ {
+  "id": "shader-tides",
+  "title": "Shader Tides",
+  "description": "Layered sine waves pretending to be an ocean at dawn. An exercise in getting depth out of forty-six lines of shader code.",
+  "image": {
+   "url": "/media/shader-tides.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#539932"
+  },
+  "category": "experiments",
+  "tags": [
+   "GLSL",
+   "WebGL",
+   "Generative Art"
+  ],
+  "websiteUrl": "https://example.com/shader-tides",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/shader-tides/demo",
+  "featured": false,
+  "popularity": 655,
+  "createdAt": "2026-08-17T23:24:00.000Z",
+  "updatedAt": "2026-08-17T23:24:00.000Z"
+ },
+ {
+  "id": "hueflow",
+  "title": "Hueflow palette generator",
+  "description": "Describe a mood and get an accessible five-colour palette. Contrast is checked in OKLCH before anything reaches the screen.",
+  "image": {
+   "url": "/media/hueflow.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#a8a082"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Svelte",
+   "Python",
+   "Color Science"
+  ],
+  "websiteUrl": "https://example.com/hueflow",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/hueflow/demo",
+  "featured": false,
+  "popularity": 860,
+  "createdAt": "2026-08-11T13:48:00.000Z",
+  "updatedAt": "2026-08-11T13:48:00.000Z"
+ },
+ {
+  "id": "nimbus",
+  "title": "Nimbus weather",
+  "description": "A calm weather app where the sky is the interface. Gradients come from real sun position and cloud cover.",
+  "image": {
+   "url": "/media/nimbus.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#99b2da"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Swift",
+   "SwiftUI",
+   "WidgetKit"
+  ],
+  "websiteUrl": "https://example.com/nimbus",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/nimbus/demo",
+  "featured": false,
+  "popularity": 775,
+  "createdAt": "2026-08-05T04:12:00.000Z",
+  "updatedAt": "2026-08-05T04:12:00.000Z"
+ },
+ {
+  "id": "jsonic",
+  "title": "JSONic visual explorer",
+  "description": "Paste JSON and explore it as a graph. Collapse branches, copy paths, and compare two payloads side by side.",
+  "image": {
+   "url": "/media/jsonic.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#efe7ae"
+  },
+  "category": "tools",
+  "tags": [
+   "React",
+   "TypeScript",
+   "Canvas"
+  ],
+  "websiteUrl": "https://example.com/jsonic",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 640,
+  "createdAt": "2026-07-29T18:36:00.000Z",
+  "updatedAt": "2026-07-29T18:36:00.000Z"
+ },
+ {
+  "id": "relay-inbox",
+  "title": "Relay shared inbox",
+  "description": "A shared inbox where you can see who is typing a reply before you start your own. Built for support teams under ten people.",
+  "image": {
+   "url": "/media/relay-inbox.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#df7c6e"
+  },
+  "category": "saas",
+  "tags": [
+   "Vue",
+   "Node.js",
+   "WebSockets"
+  ],
+  "websiteUrl": "https://example.com/relay-inbox",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/relay-inbox/demo",
+  "featured": false,
+  "popularity": 620,
+  "createdAt": "2026-07-23T09:00:00.000Z",
+  "updatedAt": "2026-07-23T09:00:00.000Z"
+ },
+ {
+  "id": "orbit-hop",
+  "title": "Orbit Hop",
+  "description": "Slingshot between planets using gravity alone. A one-button arcade game made in a weekend jam, then polished for a month.",
+  "image": {
+   "url": "/media/orbit-hop.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#2e1f3b"
+  },
+  "category": "games",
+  "tags": [
+   "Phaser",
+   "JavaScript"
+  ],
+  "websiteUrl": "https://example.com/orbit-hop",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/orbit-hop/demo",
+  "featured": false,
+  "popularity": 710,
+  "createdAt": "2026-07-16T23:24:00.000Z",
+  "updatedAt": "2026-07-16T23:24:00.000Z"
+ },
+ {
+  "id": "checkout-study",
+  "title": "Five fields to one: checkout study",
+  "description": "A case study in removing things. Three rounds of testing with 24 shoppers took a five-field checkout down to one.",
+  "image": {
+   "url": "/media/checkout-study.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#ece7fa"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "User Research",
+   "Prototyping"
+  ],
+  "websiteUrl": "https://example.com/checkout-study",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/checkout-study/demo",
+  "featured": false,
+  "popularity": 735,
+  "createdAt": "2026-07-10T13:48:00.000Z",
+  "updatedAt": "2026-07-10T13:48:00.000Z"
+ },
+ {
+  "id": "portkey",
+  "title": "Portkey CLI",
+  "description": "Find out what is holding a port and free it with one command. Cross-platform, no runtime, 1.2 MB.",
+  "image": {
+   "url": "/media/portkey.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#445128"
+  },
+  "category": "tools",
+  "tags": [
+   "Rust",
+   "CLI"
+  ],
+  "websiteUrl": "https://example.com/portkey",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/portkey/demo",
+  "featured": false,
+  "popularity": 590,
+  "createdAt": "2026-07-04T04:12:00.000Z",
+  "updatedAt": "2026-07-04T04:12:00.000Z"
+ },
+ {
+  "id": "haven",
+  "title": "Haven smart home",
+  "description": "A home dashboard designed for the person who did not set it up. Big tiles, plain language, and no device jargon.",
+  "image": {
+   "url": "/media/haven.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#757a76"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "React Native",
+   "MQTT",
+   "Figma"
+  ],
+  "websiteUrl": "https://example.com/haven",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 800,
+  "createdAt": "2026-06-27T18:36:00.000Z",
+  "updatedAt": "2026-06-27T18:36:00.000Z"
+ },
+ {
+  "id": "pressroom",
+  "title": "Pressroom magazine engine",
+  "description": "An editorial engine with real typographic control: hanging punctuation, proper columns, and layouts editors can change themselves.",
+  "image": {
+   "url": "/media/pressroom.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#ddc0ad"
+  },
+  "category": "web-development",
+  "tags": [
+   "Next.js",
+   "TypeScript",
+   "Sanity"
+  ],
+  "websiteUrl": "https://example.com/pressroom",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/pressroom/demo",
+  "featured": false,
+  "popularity": 665,
+  "createdAt": "2026-06-21T09:00:00.000Z",
+  "updatedAt": "2026-06-21T09:00:00.000Z"
+ },
+ {
+  "id": "penny",
+  "title": "Penny budget",
+  "description": "A budget you can check in ten seconds. One ring, three categories, and a single number that says what is left.",
+  "image": {
+   "url": "/media/penny.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#80988e"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Kotlin",
+   "Jetpack Compose",
+   "SQLite"
+  ],
+  "websiteUrl": "https://example.com/penny",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/penny/demo",
+  "featured": false,
+  "popularity": 610,
+  "createdAt": "2026-06-14T23:24:00.000Z",
+  "updatedAt": "2026-06-14T23:24:00.000Z"
+ },
+ {
+  "id": "type-lab",
+  "title": "Type Lab",
+  "description": "A playground for variable font axes driven by scroll, mouse and microphone. Also a decent poster generator.",
+  "image": {
+   "url": "/media/type-lab.jpg",
+   "width": 810,
+   "height": 1080,
+   "color": "#e74930"
+  },
+  "category": "experiments",
+  "tags": [
+   "Variable Fonts",
+   "CSS",
+   "JavaScript"
+  ],
+  "websiteUrl": "https://example.com/type-lab",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/type-lab/demo",
+  "featured": false,
+  "popularity": 575,
+  "createdAt": "2026-06-08T13:48:00.000Z",
+  "updatedAt": "2026-06-08T13:48:00.000Z"
+ },
+ {
+  "id": "sketch2ui",
+  "title": "Sketch2UI",
+  "description": "Photograph a whiteboard wireframe and get editable components back. Trained on 4,000 hand-drawn screens.",
+  "image": {
+   "url": "/media/sketch2ui.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#d8e7e6"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "PyTorch",
+   "React"
+  ],
+  "websiteUrl": "https://example.com/sketch2ui",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/sketch2ui/demo",
+  "featured": false,
+  "popularity": 825,
+  "createdAt": "2026-06-02T04:12:00.000Z",
+  "updatedAt": "2026-06-02T04:12:00.000Z"
+ },
+ {
+  "id": "shiftly",
+  "title": "Shiftly team scheduling",
+  "description": "Drag-and-drop rotas for cafes and small shops. Swaps are requested in the app and approved with one tap.",
+  "image": {
+   "url": "/media/shiftly.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#f3ebd1"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Express",
+   "PostgreSQL"
+  ],
+  "websiteUrl": "https://example.com/shiftly",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 560,
+  "createdAt": "2026-05-26T18:36:00.000Z",
+  "updatedAt": "2026-05-26T18:36:00.000Z"
+ },
+ {
+  "id": "pixelpress",
+  "title": "PixelPress image compressor",
+  "description": "Compress a folder of images without uploading any of them. Encoding happens in the browser with WebAssembly.",
+  "image": {
+   "url": "/media/pixelpress.jpg",
+   "width": 900,
+   "height": 900,
+   "color": "#4bb2d6"
+  },
+  "category": "tools",
+  "tags": [
+   "WebAssembly",
+   "TypeScript",
+   "Web Workers"
+  ],
+  "websiteUrl": "https://example.com/pixelpress",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/pixelpress/demo",
+  "featured": false,
+  "popularity": 690,
+  "createdAt": "2026-05-20T09:00:00.000Z",
+  "updatedAt": "2026-05-20T09:00:00.000Z"
+ },
+ {
+  "id": "wordfall",
+  "title": "Wordfall",
+  "description": "Letters fall and you spell. A fast word game with a daily board that everyone in the world shares.",
+  "image": {
+   "url": "/media/wordfall.jpg",
+   "width": 800,
+   "height": 1200,
+   "color": "#e6dab4"
+  },
+  "category": "games",
+  "tags": [
+   "TypeScript",
+   "Canvas",
+   "PixiJS"
+  ],
+  "websiteUrl": "https://example.com/wordfall",
+  "githubUrl": null,
+  "demoUrl": "https://example.com/wordfall/demo",
+  "featured": false,
+  "popularity": 645,
+  "createdAt": "2026-05-13T23:24:00.000Z",
+  "updatedAt": "2026-05-13T23:24:00.000Z"
+ },
+ {
+  "id": "isocity",
+  "title": "Isocity",
+  "description": "A tiny isometric city that rebuilds itself on every click. Each seed is a shareable link.",
+  "image": {
+   "url": "/media/isocity.jpg",
+   "width": 1080,
+   "height": 810,
+   "color": "#c1a8bb"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "TypeScript",
+   "Generative Art"
+  ],
+  "websiteUrl": "https://example.com/isocity",
+  "githubUrl": "https://github.com/octocat/Hello-World",
+  "demoUrl": "https://example.com/isocity/demo",
+  "featured": false,
+  "popularity": 600,
+  "createdAt": "2026-05-07T13:48:00.000Z",
+  "updatedAt": "2026-05-07T13:48:00.000Z"
+ },
+ {
+  "id": "harbor-hotel",
+  "title": "Harbor Hotel",
+  "description": "A booking site with a calm hero and one clear button. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/harbor-hotel.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e8d0b1"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 120,
+  "createdAt": "2026-05-07T06:48:00.000Z",
+  "updatedAt": "2026-05-07T06:48:00.000Z"
+ },
+ {
+  "id": "northbeam",
+  "title": "Northbeam",
+  "description": "Revenue and churn on one screen. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/northbeam.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#d9e7f4"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 487,
+  "createdAt": "2026-05-07T01:35:00.000Z",
+  "updatedAt": "2026-05-07T01:35:00.000Z"
+ },
+ {
+  "id": "tempo",
+  "title": "Tempo",
+  "description": "Close three rings a day. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tempo.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#535363"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 154,
+  "createdAt": "2026-05-06T20:22:00.000Z",
+  "updatedAt": "2026-05-06T20:22:00.000Z"
+ },
+ {
+  "id": "askwell",
+  "title": "Askwell",
+  "description": "Answers with their sources. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/askwell.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#4f556c"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 521,
+  "createdAt": "2026-05-06T15:09:00.000Z",
+  "updatedAt": "2026-05-06T15:09:00.000Z"
+ },
+ {
+  "id": "terracotta",
+  "title": "Terracotta",
+  "description": "A warm five-colour palette. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/terracotta.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#d1b8a2"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 188,
+  "createdAt": "2026-05-06T09:56:00.000Z",
+  "updatedAt": "2026-05-06T09:56:00.000Z"
+ },
+ {
+  "id": "windlines",
+  "title": "Windlines",
+  "description": "Curves steered by noise. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/windlines.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#c1e8c3"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 555,
+  "createdAt": "2026-05-06T05:43:00.000Z",
+  "updatedAt": "2026-05-06T05:43:00.000Z"
+ },
+ {
+  "id": "zixo-area-calculator",
+  "title": "Area Calculator on ZixoTools",
+  "description": "Rectangles, circles, triangles and trapezoids. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-area-calculator.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d4e1d0"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Construction"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/construction/area-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 222,
+  "createdAt": "2026-05-06T00:30:00.000Z",
+  "updatedAt": "2026-05-06T00:30:00.000Z"
+ },
+ {
+  "id": "zixo-circle-survival-rush",
+  "title": "Circle Survival Rush on Zixo Games",
+  "description": "Stay inside the shrinking ring. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-circle-survival-rush.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#446962"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/circle-survival-rush",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 589,
+  "createdAt": "2026-05-05T19:17:00.000Z",
+  "updatedAt": "2026-05-05T19:17:00.000Z"
+ },
+ {
+  "id": "routekit",
+  "title": "Routekit",
+  "description": "Typed routes for small React apps. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/routekit.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#302627"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 256,
+  "createdAt": "2026-05-05T14:04:00.000Z",
+  "updatedAt": "2026-05-05T14:04:00.000Z"
+ },
+ {
+  "id": "laneway",
+  "title": "Laneway",
+  "description": "Boards for small product teams. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/laneway.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f5dfe8"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 623,
+  "createdAt": "2026-05-05T08:51:00.000Z",
+  "updatedAt": "2026-05-05T08:51:00.000Z"
+ },
+ {
+  "id": "tidy",
+  "title": "Tidy",
+  "description": "A list that stays short. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tidy.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#f3dfc7"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 290,
+  "createdAt": "2026-05-05T04:38:00.000Z",
+  "updatedAt": "2026-05-05T04:38:00.000Z"
+ },
+ {
+  "id": "synapse",
+  "title": "Synapse",
+  "description": "See a model think in layers. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/synapse.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#eaeaed"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 657,
+  "createdAt": "2026-05-04T23:25:00.000Z",
+  "updatedAt": "2026-05-04T23:25:00.000Z"
+ },
+ {
+  "id": "buttonry",
+  "title": "Buttonry",
+  "description": "Every button state on one sheet. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/buttonry.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#9c8997"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 324,
+  "createdAt": "2026-05-04T18:12:00.000Z",
+  "updatedAt": "2026-05-04T18:12:00.000Z"
+ },
+ {
+  "id": "quarter-turns",
+  "title": "Quarter Turns",
+  "description": "One tile, rotated at random. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/quarter-turns.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#b5acde"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 691,
+  "createdAt": "2026-05-04T12:59:00.000Z",
+  "updatedAt": "2026-05-04T12:59:00.000Z"
+ },
+ {
+  "id": "zixo-credit-card-interest",
+  "title": "Credit Card Interest on ZixoTools",
+  "description": "How long a balance really takes. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-credit-card-interest.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f3d9e3"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/credit-card-interest-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 358,
+  "createdAt": "2026-05-04T08:46:00.000Z",
+  "updatedAt": "2026-05-04T08:46:00.000Z"
+ },
+ {
+  "id": "zixo-knife-hit-master",
+  "title": "Knife Hit Master on Zixo Games",
+  "description": "Throw, stick and never touch. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-knife-hit-master.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#f1ceb3"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/knife-hit-master-unlimited-blade-throw",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 725,
+  "createdAt": "2026-05-04T03:33:00.000Z",
+  "updatedAt": "2026-05-04T03:33:00.000Z"
+ },
+ {
+  "id": "clay-co",
+  "title": "Clay & Co",
+  "description": "A ceramics shop that loads in under a second. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/clay-co.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#ebe8e6"
+  },
+  "category": "web-development",
+  "tags": [
+   "CSS",
+   "Vite"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 392,
+  "createdAt": "2026-05-03T22:20:00.000Z",
+  "updatedAt": "2026-05-03T22:20:00.000Z"
+ },
+ {
+  "id": "paperclip",
+  "title": "Paperclip",
+  "description": "Invoices that chase themselves. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/paperclip.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#8f8191"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 759,
+  "createdAt": "2026-05-03T17:07:00.000Z",
+  "updatedAt": "2026-05-03T17:07:00.000Z"
+ },
+ {
+  "id": "wander",
+  "title": "Wander",
+  "description": "Walking routes near you. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/wander.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#ddd4f6"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 426,
+  "createdAt": "2026-05-03T11:54:00.000Z",
+  "updatedAt": "2026-05-03T11:54:00.000Z"
+ },
+ {
+  "id": "transcribe",
+  "title": "Transcribe",
+  "description": "Meetings into notes. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/transcribe.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#f4e6d4"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 793,
+  "createdAt": "2026-05-03T07:41:00.000Z",
+  "updatedAt": "2026-05-03T07:41:00.000Z"
+ },
+ {
+  "id": "grotesk-study",
+  "title": "Grotesk Study",
+  "description": "Type scale for dense screens. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/grotesk-study.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c8daf0"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 460,
+  "createdAt": "2026-05-03T02:28:00.000Z",
+  "updatedAt": "2026-05-03T02:28:00.000Z"
+ },
+ {
+  "id": "interference",
+  "title": "Interference",
+  "description": "Two sets of circles meeting. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/interference.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#4c5354"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 127,
+  "createdAt": "2026-05-02T21:15:00.000Z",
+  "updatedAt": "2026-05-02T21:15:00.000Z"
+ },
+ {
+  "id": "zixo-probability-calculator",
+  "title": "Probability Calculator on ZixoTools",
+  "description": "Chances worked out step by step. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-probability-calculator.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#334968"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Statistics"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/statistics/probability-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 494,
+  "createdAt": "2026-05-02T16:02:00.000Z",
+  "updatedAt": "2026-05-02T16:02:00.000Z"
+ },
+ {
+  "id": "zixo-field-marshal",
+  "title": "Field Marshal on Zixo Games",
+  "description": "Command the front line. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-field-marshal.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f0e7dc"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/field-marshal",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 161,
+  "createdAt": "2026-05-02T10:49:00.000Z",
+  "updatedAt": "2026-05-02T10:49:00.000Z"
+ },
+ {
+  "id": "the-slow-page",
+  "title": "The Slow Page",
+  "description": "Long reads with careful typography. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/the-slow-page.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#c5e2d0"
+  },
+  "category": "web-development",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 528,
+  "createdAt": "2026-05-02T06:36:00.000Z",
+  "updatedAt": "2026-05-02T06:36:00.000Z"
+ },
+ {
+  "id": "splitwell",
+  "title": "Splitwell",
+  "description": "See where the budget goes. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/splitwell.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#dce7de"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 195,
+  "createdAt": "2026-05-02T01:23:00.000Z",
+  "updatedAt": "2026-05-02T01:23:00.000Z"
+ },
+ {
+  "id": "needle",
+  "title": "Needle",
+  "description": "Music with big controls. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/needle.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#465756"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 562,
+  "createdAt": "2026-05-01T20:10:00.000Z",
+  "updatedAt": "2026-05-01T20:10:00.000Z"
+ },
+ {
+  "id": "pixel-dream",
+  "title": "Pixel Dream",
+  "description": "Pictures from a sentence. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pixel-dream.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#64372d"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 229,
+  "createdAt": "2026-05-01T14:57:00.000Z",
+  "updatedAt": "2026-05-01T14:57:00.000Z"
+ },
+ {
+  "id": "linework",
+  "title": "Linework",
+  "description": "A set of sixteen icons. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/linework.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f5f2ee"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 596,
+  "createdAt": "2026-05-01T10:44:00.000Z",
+  "updatedAt": "2026-05-01T10:44:00.000Z"
+ },
+ {
+  "id": "ridge",
+  "title": "Ridge",
+  "description": "A landscape from stacked waves. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/ridge.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#c0e8c4"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 263,
+  "createdAt": "2026-05-01T05:31:00.000Z",
+  "updatedAt": "2026-05-01T05:31:00.000Z"
+ },
+ {
+  "id": "zixo-tip-calculator",
+  "title": "Tip Calculator on ZixoTools",
+  "description": "Split the bill without the maths. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-tip-calculator.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#b2c7bf"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Everyday"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/everyday/tip-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 630,
+  "createdAt": "2026-05-01T00:18:00.000Z",
+  "updatedAt": "2026-05-01T00:18:00.000Z"
+ },
+ {
+  "id": "zixo-shooter-2d",
+  "title": "Shooter 2D on Zixo Games",
+  "description": "Side-on action, quick rounds. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-shooter-2d.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#2c3e3b"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/shooter-2d",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 297,
+  "createdAt": "2026-04-30T19:05:00.000Z",
+  "updatedAt": "2026-04-30T19:05:00.000Z"
+ },
+ {
+  "id": "pilot-docs",
+  "title": "Pilot Docs",
+  "description": "Documentation people can search. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pilot-docs.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#786358"
+  },
+  "category": "web-development",
+  "tags": [
+   "Vite",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 664,
+  "createdAt": "2026-04-30T13:52:00.000Z",
+  "updatedAt": "2026-04-30T13:52:00.000Z"
+ },
+ {
+  "id": "slotly",
+  "title": "Slotly",
+  "description": "Meeting booking without the emails. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/slotly.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#f2d0dc"
+  },
+  "category": "saas",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 331,
+  "createdAt": "2026-04-30T09:39:00.000Z",
+  "updatedAt": "2026-04-30T09:39:00.000Z"
+ },
+ {
+  "id": "hush",
+  "title": "Hush",
+  "description": "Private chat for two. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/hush.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f5e0c8"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 698,
+  "createdAt": "2026-04-30T04:26:00.000Z",
+  "updatedAt": "2026-04-30T04:26:00.000Z"
+ },
+ {
+  "id": "clausefinder",
+  "title": "Clausefinder",
+  "description": "Spot risky contract terms. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/clausefinder.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e3e5ea"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 365,
+  "createdAt": "2026-04-29T23:13:00.000Z",
+  "updatedAt": "2026-04-29T23:13:00.000Z"
+ },
+ {
+  "id": "lo-fi-kit",
+  "title": "Lo-fi Kit",
+  "description": "Wireframe parts for fast sketches. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/lo-fi-kit.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#736b7a"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 732,
+  "createdAt": "2026-04-29T18:00:00.000Z",
+  "updatedAt": "2026-04-29T18:00:00.000Z"
+ },
+ {
+  "id": "gearwork",
+  "title": "Gearwork",
+  "description": "Drawings from rolling circles. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/gearwork.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#daccf5"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 399,
+  "createdAt": "2026-04-29T13:47:00.000Z",
+  "updatedAt": "2026-04-29T13:47:00.000Z"
+ },
+ {
+  "id": "zixo-time-difference",
+  "title": "Time Difference on ZixoTools",
+  "description": "Compare two cities at a glance. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-time-difference.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#f7e5d3"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Everyday"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/everyday/time-difference-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 766,
+  "createdAt": "2026-04-29T08:34:00.000Z",
+  "updatedAt": "2026-04-29T08:34:00.000Z"
+ },
+ {
+  "id": "zixo-last-war-survival",
+  "title": "Last War Survival on Zixo Games",
+  "description": "Hold out against every wave. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-last-war-survival.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#d9e3f0"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/last-war-survival",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 433,
+  "createdAt": "2026-04-29T03:21:00.000Z",
+  "updatedAt": "2026-04-29T03:21:00.000Z"
+ },
+ {
+  "id": "flexfield",
+  "title": "Flexfield",
+  "description": "One layout that fits every screen. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/flexfield.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#615a63"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 800,
+  "createdAt": "2026-04-28T22:08:00.000Z",
+  "updatedAt": "2026-04-28T22:08:00.000Z"
+ },
+ {
+  "id": "threadbox",
+  "title": "Threadbox",
+  "description": "One inbox for the whole team. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/threadbox.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#70788f"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 467,
+  "createdAt": "2026-04-28T16:55:00.000Z",
+  "updatedAt": "2026-04-28T16:55:00.000Z"
+ },
+ {
+  "id": "purse",
+  "title": "Purse",
+  "description": "Every card in one place. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/purse.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#bcafe4"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 134,
+  "createdAt": "2026-04-28T12:42:00.000Z",
+  "updatedAt": "2026-04-28T12:42:00.000Z"
+ },
+ {
+  "id": "shelfscan",
+  "title": "Shelfscan",
+  "description": "Count stock from a photo. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/shelfscan.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#cba86d"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 501,
+  "createdAt": "2026-04-28T07:29:00.000Z",
+  "updatedAt": "2026-04-28T07:29:00.000Z"
+ },
+ {
+  "id": "one-page-pay",
+  "title": "One-page Pay",
+  "description": "Checkout without the maze. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/one-page-pay.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d7e4f3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 168,
+  "createdAt": "2026-04-28T02:16:00.000Z",
+  "updatedAt": "2026-04-28T02:16:00.000Z"
+ },
+ {
+  "id": "halftone-sun",
+  "title": "Halftone Sun",
+  "description": "Dots sized by distance. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/halftone-sun.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#453e4c"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 535,
+  "createdAt": "2026-04-27T21:03:00.000Z",
+  "updatedAt": "2026-04-27T21:03:00.000Z"
+ },
+ {
+  "id": "zixo-bmr-calculator",
+  "title": "BMR Calculator on ZixoTools",
+  "description": "Daily energy needs, two formulas. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-bmr-calculator.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#263045"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Health"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/health/bmr-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 202,
+  "createdAt": "2026-04-27T15:50:00.000Z",
+  "updatedAt": "2026-04-27T15:50:00.000Z"
+ },
+ {
+  "id": "zixo-air-war",
+  "title": "Air War on Zixo Games",
+  "description": "Dogfights above the clouds. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-air-war.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#3a3d4d"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/air-war",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 569,
+  "createdAt": "2026-04-27T11:37:00.000Z",
+  "updatedAt": "2026-04-27T11:37:00.000Z"
+ },
+ {
+  "id": "deploybot",
+  "title": "Deploybot",
+  "description": "Ship a branch from the command line. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/deploybot.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#86a091"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 236,
+  "createdAt": "2026-04-27T06:24:00.000Z",
+  "updatedAt": "2026-04-27T06:24:00.000Z"
+ },
+ {
+  "id": "stagewise",
+  "title": "Stagewise",
+  "description": "Watch a sale move forward. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/stagewise.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#dde8df"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 603,
+  "createdAt": "2026-04-27T01:11:00.000Z",
+  "updatedAt": "2026-04-27T01:11:00.000Z"
+ },
+ {
+  "id": "skyline",
+  "title": "Skyline",
+  "description": "Weather you can read at a glance. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/skyline.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#1f5046"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 270,
+  "createdAt": "2026-04-26T19:58:00.000Z",
+  "updatedAt": "2026-04-26T19:58:00.000Z"
+ },
+ {
+  "id": "nearby",
+  "title": "Nearby",
+  "description": "Explore documents by meaning. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/nearby.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#98867b"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 637,
+  "createdAt": "2026-04-26T15:45:00.000Z",
+  "updatedAt": "2026-04-26T15:45:00.000Z"
+ },
+ {
+  "id": "eightpoint",
+  "title": "Eightpoint",
+  "description": "A spacing scale that holds. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/eightpoint.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#f3d9e0"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 304,
+  "createdAt": "2026-04-26T10:32:00.000Z",
+  "updatedAt": "2026-04-26T10:32:00.000Z"
+ },
+ {
+  "id": "loom",
+  "title": "Loom",
+  "description": "Threads crossing over and under. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/loom.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#916e6d"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 671,
+  "createdAt": "2026-04-26T05:19:00.000Z",
+  "updatedAt": "2026-04-26T05:19:00.000Z"
+ },
+ {
+  "id": "zixo-file-to-zip",
+  "title": "File to ZIP on ZixoTools",
+  "description": "Bundle files in the browser. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-file-to-zip.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#e6e5e9"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Archive"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/archive/file-to-zip",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 338,
+  "createdAt": "2026-04-26T00:06:00.000Z",
+  "updatedAt": "2026-04-26T00:06:00.000Z"
+ },
+ {
+  "id": "zixo-pixel-zombie-survival",
+  "title": "Pixel Zombie Survival on Zixo Games",
+  "description": "Blocky nights, hungry crowds. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-pixel-zombie-survival.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#382035"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/pixel-zombie-survival",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 705,
+  "createdAt": "2026-04-25T18:53:00.000Z",
+  "updatedAt": "2026-04-25T18:53:00.000Z"
+ },
+ {
+  "id": "olive-table",
+  "title": "Olive Table",
+  "description": "Reservations for a neighbourhood restaurant. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/olive-table.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#8d645a"
+  },
+  "category": "web-development",
+  "tags": [
+   "CSS",
+   "Vite"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 372,
+  "createdAt": "2026-04-25T14:40:00.000Z",
+  "updatedAt": "2026-04-25T14:40:00.000Z"
+ },
+ {
+  "id": "cadence-analytics",
+  "title": "Cadence Analytics",
+  "description": "Weekly numbers worth reading. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/cadence-analytics.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#f3dee8"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 739,
+  "createdAt": "2026-04-25T09:27:00.000Z",
+  "updatedAt": "2026-04-25T09:27:00.000Z"
+ },
+ {
+  "id": "uplift",
+  "title": "Uplift",
+  "description": "Strength training log. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/uplift.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f0dac4"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 406,
+  "createdAt": "2026-04-25T04:14:00.000Z",
+  "updatedAt": "2026-04-25T04:14:00.000Z"
+ },
+ {
+  "id": "draftmate",
+  "title": "Draftmate",
+  "description": "A patient writing partner. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/draftmate.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#dfe1e9"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 773,
+  "createdAt": "2026-04-24T23:01:00.000Z",
+  "updatedAt": "2026-04-24T23:01:00.000Z"
+ },
+ {
+  "id": "tidepool",
+  "title": "Tidepool",
+  "description": "Cool colours for calm apps. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tidepool.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#aec6d3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 440,
+  "createdAt": "2026-04-24T18:48:00.000Z",
+  "updatedAt": "2026-04-24T18:48:00.000Z"
+ },
+ {
+  "id": "currents",
+  "title": "Currents",
+  "description": "Lines that avoid each other. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/currents.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#d0c4f0"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 807,
+  "createdAt": "2026-04-24T13:35:00.000Z",
+  "updatedAt": "2026-04-24T13:35:00.000Z"
+ },
+ {
+  "id": "zixo-house-affordability",
+  "title": "House Affordability on ZixoTools",
+  "description": "What price fits your budget. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-house-affordability.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#ede3cd"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/house-affordability-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 474,
+  "createdAt": "2026-04-24T08:22:00.000Z",
+  "updatedAt": "2026-04-24T08:22:00.000Z"
+ },
+ {
+  "id": "zixo-shooter-zombile",
+  "title": "Shooter Zombile on Zixo Games",
+  "description": "Aim well, they keep coming. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-shooter-zombile.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c6dfee"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/shooter-zombile",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 141,
+  "createdAt": "2026-04-24T03:09:00.000Z",
+  "updatedAt": "2026-04-24T03:09:00.000Z"
+ },
+ {
+  "id": "hookbook",
+  "title": "Hookbook",
+  "description": "A notebook of reusable React hooks. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/hookbook.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#282d3e"
+  },
+  "category": "web-development",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 508,
+  "createdAt": "2026-04-23T21:56:00.000Z",
+  "updatedAt": "2026-04-23T21:56:00.000Z"
+ },
+ {
+  "id": "sprintly",
+  "title": "Sprintly",
+  "description": "Plan two weeks at a time. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/sprintly.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#7a8191"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 175,
+  "createdAt": "2026-04-23T17:43:00.000Z",
+  "updatedAt": "2026-04-23T17:43:00.000Z"
+ },
+ {
+  "id": "groceries",
+  "title": "Groceries",
+  "description": "Shared shopping lists. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/groceries.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#eae6e1"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 542,
+  "createdAt": "2026-04-23T12:30:00.000Z",
+  "updatedAt": "2026-04-23T12:30:00.000Z"
+ },
+ {
+  "id": "neuron-garden",
+  "title": "Neuron Garden",
+  "description": "Watch a network grow. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/neuron-garden.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#cdf2d2"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 209,
+  "createdAt": "2026-04-23T07:17:00.000Z",
+  "updatedAt": "2026-04-23T07:17:00.000Z"
+ },
+ {
+  "id": "fieldset",
+  "title": "Fieldset",
+  "description": "Form controls that explain. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/fieldset.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#e5eae2"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 576,
+  "createdAt": "2026-04-23T02:04:00.000Z",
+  "updatedAt": "2026-04-23T02:04:00.000Z"
+ },
+ {
+  "id": "pathfinder",
+  "title": "Pathfinder",
+  "description": "Curves that always connect. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pathfinder.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#355143"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 243,
+  "createdAt": "2026-04-22T20:51:00.000Z",
+  "updatedAt": "2026-04-22T20:51:00.000Z"
+ },
+ {
+  "id": "zixo-retirement-calculator",
+  "title": "Retirement Calculator on ZixoTools",
+  "description": "See savings grow over time. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-retirement-calculator.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#242e42"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/retirement-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 610,
+  "createdAt": "2026-04-22T16:38:00.000Z",
+  "updatedAt": "2026-04-22T16:38:00.000Z"
+ },
+ {
+  "id": "zixo-sword-battle-io",
+  "title": "Sword Battle IO on Zixo Games",
+  "description": "Grow your blade, take the arena. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-sword-battle-io.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#eeeae6"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/sword-battle-io",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 277,
+  "createdAt": "2026-04-22T11:25:00.000Z",
+  "updatedAt": "2026-04-22T11:25:00.000Z"
+ },
+ {
+  "id": "thread-supply",
+  "title": "Thread Supply",
+  "description": "A clothing store with a quick cart. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/thread-supply.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d4edd6"
+  },
+  "category": "web-development",
+  "tags": [
+   "Vite",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 644,
+  "createdAt": "2026-04-22T06:12:00.000Z",
+  "updatedAt": "2026-04-22T06:12:00.000Z"
+ },
+ {
+  "id": "rosterly",
+  "title": "Rosterly",
+  "description": "Staff lists and shifts. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/rosterly.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#dce9e2"
+  },
+  "category": "saas",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 311,
+  "createdAt": "2026-04-22T00:59:00.000Z",
+  "updatedAt": "2026-04-22T00:59:00.000Z"
+ },
+ {
+  "id": "transit",
+  "title": "Transit",
+  "description": "The next bus, quickly. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/transit.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#324b49"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 678,
+  "createdAt": "2026-04-21T20:46:00.000Z",
+  "updatedAt": "2026-04-21T20:46:00.000Z"
+ },
+ {
+  "id": "voiceprint",
+  "title": "Voiceprint",
+  "description": "Tell speakers apart. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/voiceprint.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#533525"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 345,
+  "createdAt": "2026-04-21T15:33:00.000Z",
+  "updatedAt": "2026-04-21T15:33:00.000Z"
+ },
+ {
+  "id": "serif-days",
+  "title": "Serif Days",
+  "description": "Editorial type pairings. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/serif-days.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#eccdd9"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 712,
+  "createdAt": "2026-04-21T10:20:00.000Z",
+  "updatedAt": "2026-04-21T10:20:00.000Z"
+ },
+ {
+  "id": "ripple-field",
+  "title": "Ripple Field",
+  "description": "Rings spreading from three points. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/ripple-field.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c5b8a7"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 379,
+  "createdAt": "2026-04-21T05:07:00.000Z",
+  "updatedAt": "2026-04-21T05:07:00.000Z"
+ },
+ {
+  "id": "zixo-sitemap-generator",
+  "title": "Sitemap Generator on ZixoTools",
+  "description": "XML sitemaps for search engines. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-sitemap-generator.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#e4dee0"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Seo"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/seo/sitemap-generator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 746,
+  "createdAt": "2026-04-20T23:54:00.000Z",
+  "updatedAt": "2026-04-20T23:54:00.000Z"
+ },
+ {
+  "id": "zixo-merge-3d-balloons",
+  "title": "Merge 3D Balloons on Zixo Games",
+  "description": "Match three, pop the lot. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-merge-3d-balloons.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#513547"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/merge-3d-match-3-balloons",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 413,
+  "createdAt": "2026-04-20T19:41:00.000Z",
+  "updatedAt": "2026-04-20T19:41:00.000Z"
+ },
+ {
+  "id": "coastline-weekly",
+  "title": "Coastline Weekly",
+  "description": "A local news front page. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/coastline-weekly.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#dccfeb"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 780,
+  "createdAt": "2026-04-20T14:28:00.000Z",
+  "updatedAt": "2026-04-20T14:28:00.000Z"
+ },
+ {
+  "id": "sourceline",
+  "title": "Sourceline",
+  "description": "Traffic by source. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/sourceline.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#f0e4d4"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 447,
+  "createdAt": "2026-04-20T09:15:00.000Z",
+  "updatedAt": "2026-04-20T09:15:00.000Z"
+ },
+ {
+  "id": "loopback",
+  "title": "Loopback",
+  "description": "Practise songs on repeat. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/loopback.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#c5d9e9"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 814,
+  "createdAt": "2026-04-20T04:02:00.000Z",
+  "updatedAt": "2026-04-20T04:02:00.000Z"
+ },
+ {
+  "id": "restyle",
+  "title": "Restyle",
+  "description": "Old photos, new palette. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/restyle.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#395258"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 481,
+  "createdAt": "2026-04-19T22:49:00.000Z",
+  "updatedAt": "2026-04-19T22:49:00.000Z"
+ },
+ {
+  "id": "softset",
+  "title": "Softset",
+  "description": "Rounded icons for friendly apps. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/softset.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#5e3a4e"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 148,
+  "createdAt": "2026-04-19T18:36:00.000Z",
+  "updatedAt": "2026-04-19T18:36:00.000Z"
+ },
+ {
+  "id": "night-hills",
+  "title": "Night Hills",
+  "description": "Layers of quiet waves. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/night-hills.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#decbf6"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 515,
+  "createdAt": "2026-04-19T13:23:00.000Z",
+  "updatedAt": "2026-04-19T13:23:00.000Z"
+ },
+ {
+  "id": "zixo-keyword-density",
+  "title": "Keyword Density on ZixoTools",
+  "description": "How often each word appears. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-keyword-density.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#efe5d1"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Seo"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/seo/keyword-density-checker",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 182,
+  "createdAt": "2026-04-19T08:10:00.000Z",
+  "updatedAt": "2026-04-19T08:10:00.000Z"
+ },
+ {
+  "id": "zixo-math-race",
+  "title": "Math Race on Zixo Games",
+  "description": "Four arithmetic, full throttle. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-math-race.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#98a7b7"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/math-race-four-arithmetic-pro",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 549,
+  "createdAt": "2026-04-19T02:57:00.000Z",
+  "updatedAt": "2026-04-19T02:57:00.000Z"
+ },
+ {
+  "id": "gridnotes",
+  "title": "Gridnotes",
+  "description": "Reference notes for CSS grid. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/gridnotes.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#6d6f7d"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 216,
+  "createdAt": "2026-04-18T22:44:00.000Z",
+  "updatedAt": "2026-04-18T22:44:00.000Z"
+ },
+ {
+  "id": "dayframe",
+  "title": "Dayframe",
+  "description": "A shared team calendar. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/dayframe.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#838ca4"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 583,
+  "createdAt": "2026-04-18T17:31:00.000Z",
+  "updatedAt": "2026-04-18T17:31:00.000Z"
+ },
+ {
+  "id": "campfire",
+  "title": "Campfire",
+  "description": "Group chat for trips. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/campfire.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#ede7e2"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 250,
+  "createdAt": "2026-04-18T12:18:00.000Z",
+  "updatedAt": "2026-04-18T12:18:00.000Z"
+ },
+ {
+  "id": "sourcecheck",
+  "title": "Sourcecheck",
+  "description": "Match claims to evidence. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/sourcecheck.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#cce9cf"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 617,
+  "createdAt": "2026-04-18T07:05:00.000Z",
+  "updatedAt": "2026-04-18T07:05:00.000Z"
+ },
+ {
+  "id": "flowboard",
+  "title": "Flowboard",
+  "description": "Map a journey before pixels. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/flowboard.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#e0ece7"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 284,
+  "createdAt": "2026-04-18T01:52:00.000Z",
+  "updatedAt": "2026-04-18T01:52:00.000Z"
+ },
+ {
+  "id": "petal-machine",
+  "title": "Petal Machine",
+  "description": "Roses drawn by formula. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/petal-machine.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#193231"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 651,
+  "createdAt": "2026-04-17T21:39:00.000Z",
+  "updatedAt": "2026-04-17T21:39:00.000Z"
+ },
+ {
+  "id": "zixo-word-counter",
+  "title": "Word Counter on ZixoTools",
+  "description": "Words, characters and sentences. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-word-counter.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#4e3021"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Seo"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/seo/word-counter",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 318,
+  "createdAt": "2026-04-17T16:26:00.000Z",
+  "updatedAt": "2026-04-17T16:26:00.000Z"
+ },
+ {
+  "id": "zixo-brutal-battle-royale",
+  "title": "Brutal Battle Royale on Zixo Games",
+  "description": "Land, search, outlast. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-brutal-battle-royale.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#f6dce1"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/brutal-battle-royale",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 685,
+  "createdAt": "2026-04-17T11:13:00.000Z",
+  "updatedAt": "2026-04-17T11:13:00.000Z"
+ },
+ {
+  "id": "swiftfolio",
+  "title": "Swiftfolio",
+  "description": "A portfolio template in three sizes. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/swiftfolio.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#d4b9a4"
+  },
+  "category": "web-development",
+  "tags": [
+   "CSS",
+   "Vite"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 352,
+  "createdAt": "2026-04-17T06:00:00.000Z",
+  "updatedAt": "2026-04-17T06:00:00.000Z"
+ },
+ {
+  "id": "hello-desk",
+  "title": "Hello Desk",
+  "description": "Support replies in order. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/hello-desk.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e0e1ea"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 719,
+  "createdAt": "2026-04-17T01:47:00.000Z",
+  "updatedAt": "2026-04-17T01:47:00.000Z"
+ },
+ {
+  "id": "coinjar",
+  "title": "Coinjar",
+  "description": "Save toward one goal. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/coinjar.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#365a4b"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 386,
+  "createdAt": "2026-04-16T20:34:00.000Z",
+  "updatedAt": "2026-04-16T20:34:00.000Z"
+ },
+ {
+  "id": "birdspot",
+  "title": "Birdspot",
+  "description": "Name the bird in frame. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/birdspot.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#9c6159"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 753,
+  "createdAt": "2026-04-16T15:21:00.000Z",
+  "updatedAt": "2026-04-16T15:21:00.000Z"
+ },
+ {
+  "id": "quick-reorder",
+  "title": "Quick Reorder",
+  "description": "Buy again in two taps. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/quick-reorder.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f3dbe3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 420,
+  "createdAt": "2026-04-16T10:08:00.000Z",
+  "updatedAt": "2026-04-16T10:08:00.000Z"
+ },
+ {
+  "id": "moonprint",
+  "title": "Moonprint",
+  "description": "A halftone in two inks. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/moonprint.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#dfc9a5"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 787,
+  "createdAt": "2026-04-16T04:55:00.000Z",
+  "updatedAt": "2026-04-16T04:55:00.000Z"
+ },
+ {
+  "id": "zixo-word-to-pdf",
+  "title": "Word to PDF on ZixoTools",
+  "description": "Clean PDFs from DOCX files. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-word-to-pdf.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#e3e1e6"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Documents"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/documents/word-to-pdf",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 454,
+  "createdAt": "2026-04-16T00:42:00.000Z",
+  "updatedAt": "2026-04-16T00:42:00.000Z"
+ },
+ {
+  "id": "zixo-hold-position-war",
+  "title": "Hold Position War on Zixo Games",
+  "description": "Do not give up the hill. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-hold-position-war.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#857784"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/hold-position-war",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 121,
+  "createdAt": "2026-04-15T19:29:00.000Z",
+  "updatedAt": "2026-04-15T19:29:00.000Z"
+ },
+ {
+  "id": "logtail",
+  "title": "Logtail",
+  "description": "Follow server logs in colour. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/logtail.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#9492af"
+  },
+  "category": "web-development",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 488,
+  "createdAt": "2026-04-15T14:16:00.000Z",
+  "updatedAt": "2026-04-15T14:16:00.000Z"
+ },
+ {
+  "id": "leadpath",
+  "title": "Leadpath",
+  "description": "From visitor to customer. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/leadpath.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f2e1ca"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 155,
+  "createdAt": "2026-04-15T09:03:00.000Z",
+  "updatedAt": "2026-04-15T09:03:00.000Z"
+ },
+ {
+  "id": "drizzle",
+  "title": "Drizzle",
+  "description": "Will it rain in an hour. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/drizzle.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#b4d0ed"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 522,
+  "createdAt": "2026-04-15T03:50:00.000Z",
+  "updatedAt": "2026-04-15T03:50:00.000Z"
+ },
+ {
+  "id": "cluster",
+  "title": "Cluster",
+  "description": "Group feedback by topic. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/cluster.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#8e909a"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 189,
+  "createdAt": "2026-04-14T23:37:00.000Z",
+  "updatedAt": "2026-04-14T23:37:00.000Z"
+ },
+ {
+  "id": "columns",
+  "title": "Columns",
+  "description": "A responsive grid explained. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/columns.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#808793"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 556,
+  "createdAt": "2026-04-14T18:24:00.000Z",
+  "updatedAt": "2026-04-14T18:24:00.000Z"
+ },
+ {
+  "id": "basket",
+  "title": "Basket",
+  "description": "Weaving by simple rules. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/basket.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#b5715e"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 223,
+  "createdAt": "2026-04-14T13:11:00.000Z",
+  "updatedAt": "2026-04-14T13:11:00.000Z"
+ },
+ {
+  "id": "zixo-pdf-to-excel",
+  "title": "PDF to Excel on ZixoTools",
+  "description": "Tables out of a PDF. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-pdf-to-excel.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#ccefd4"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Documents"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/documents/pdf-to-excel",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 590,
+  "createdAt": "2026-04-14T07:58:00.000Z",
+  "updatedAt": "2026-04-14T07:58:00.000Z"
+ },
+ {
+  "id": "zixo-hordes-of-orc",
+  "title": "Hordes of Orc on Zixo Games",
+  "description": "Walls up, arrows ready. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-hordes-of-orc.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e1ece3"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/hordes-of-orc",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 257,
+  "createdAt": "2026-04-14T03:45:00.000Z",
+  "updatedAt": "2026-04-14T03:45:00.000Z"
+ },
+ {
+  "id": "bloom-florist",
+  "title": "Bloom Florist",
+  "description": "Flower delivery by the hour. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/bloom-florist.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#687d83"
+  },
+  "category": "web-development",
+  "tags": [
+   "Vite",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 624,
+  "createdAt": "2026-04-13T22:32:00.000Z",
+  "updatedAt": "2026-04-13T22:32:00.000Z"
+ },
+ {
+  "id": "uptime-hut",
+  "title": "Uptime Hut",
+  "description": "Know before your users do. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/uptime-hut.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#8c93a4"
+  },
+  "category": "saas",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 291,
+  "createdAt": "2026-04-13T17:19:00.000Z",
+  "updatedAt": "2026-04-13T17:19:00.000Z"
+ },
+ {
+  "id": "breathe",
+  "title": "Breathe",
+  "description": "Short guided breaks. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/breathe.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#eae5e0"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 658,
+  "createdAt": "2026-04-13T12:06:00.000Z",
+  "updatedAt": "2026-04-13T12:06:00.000Z"
+ },
+ {
+  "id": "tutor-loop",
+  "title": "Tutor Loop",
+  "description": "Questions before answers. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tutor-loop.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#c9eacd"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 325,
+  "createdAt": "2026-04-13T06:53:00.000Z",
+  "updatedAt": "2026-04-13T06:53:00.000Z"
+ },
+ {
+  "id": "night-market",
+  "title": "Night Market",
+  "description": "A dark palette with contrast. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/night-market.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#c5d2bf"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 692,
+  "createdAt": "2026-04-13T02:40:00.000Z",
+  "updatedAt": "2026-04-13T02:40:00.000Z"
+ },
+ {
+  "id": "slipstream",
+  "title": "Slipstream",
+  "description": "A field of drifting marks. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/slipstream.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#28423b"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 359,
+  "createdAt": "2026-04-12T21:27:00.000Z",
+  "updatedAt": "2026-04-12T21:27:00.000Z"
+ },
+ {
+  "id": "zixo-jpg-to-pdf",
+  "title": "JPG to PDF on ZixoTools",
+  "description": "Many photos, one document. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-jpg-to-pdf.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#604335"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Documents"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/documents/jpg-to-pdf",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 726,
+  "createdAt": "2026-04-12T16:14:00.000Z",
+  "updatedAt": "2026-04-12T16:14:00.000Z"
+ },
+ {
+  "id": "zixo-space-ship-hunting",
+  "title": "Space Ship Hunting on Zixo Games",
+  "description": "Chase ships between stars. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-space-ship-hunting.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#393c4c"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/space-ship-hunting",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 393,
+  "createdAt": "2026-04-12T11:01:00.000Z",
+  "updatedAt": "2026-04-12T11:01:00.000Z"
+ },
+ {
+  "id": "formsmith",
+  "title": "Formsmith",
+  "description": "Forms with validation built in. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/formsmith.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#807973"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 760,
+  "createdAt": "2026-04-12T06:48:00.000Z",
+  "updatedAt": "2026-04-12T06:48:00.000Z"
+ },
+ {
+  "id": "backlog-zero",
+  "title": "Backlog Zero",
+  "description": "Triage that ends. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/backlog-zero.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e9e9eb"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 427,
+  "createdAt": "2026-04-12T01:35:00.000Z",
+  "updatedAt": "2026-04-12T01:35:00.000Z"
+ },
+ {
+  "id": "habit-hen",
+  "title": "Habit Hen",
+  "description": "Small habits, kept. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/habit-hen.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#51465a"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 794,
+  "createdAt": "2026-04-11T20:22:00.000Z",
+  "updatedAt": "2026-04-11T20:22:00.000Z"
+ },
+ {
+  "id": "layerlab",
+  "title": "Layerlab",
+  "description": "Change one weight, see the result. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/layerlab.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#ded4f9"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 461,
+  "createdAt": "2026-04-11T15:09:00.000Z",
+  "updatedAt": "2026-04-11T15:09:00.000Z"
+ },
+ {
+  "id": "toggles",
+  "title": "Toggles",
+  "description": "Switches, chips and sliders. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/toggles.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#f4e6d3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 128,
+  "createdAt": "2026-04-11T09:56:00.000Z",
+  "updatedAt": "2026-04-11T09:56:00.000Z"
+ },
+ {
+  "id": "labyrinth",
+  "title": "Labyrinth",
+  "description": "A maze that closes itself. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/labyrinth.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#a0c5c6"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 495,
+  "createdAt": "2026-04-11T05:43:00.000Z",
+  "updatedAt": "2026-04-11T05:43:00.000Z"
+ },
+ {
+  "id": "zixo-png-to-webp",
+  "title": "PNG to WebP on ZixoTools",
+  "description": "Smaller images for the web. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-png-to-webp.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e6e6ea"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Images"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/images/png-to-webp",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 162,
+  "createdAt": "2026-04-11T00:30:00.000Z",
+  "updatedAt": "2026-04-11T00:30:00.000Z"
+ },
+ {
+  "id": "zixo-train-artillery",
+  "title": "Train Artillery on Zixo Games",
+  "description": "A gun on rails crosses the map. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-train-artillery.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#847784"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/train-artillery-adventure",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 529,
+  "createdAt": "2026-04-10T19:17:00.000Z",
+  "updatedAt": "2026-04-10T19:17:00.000Z"
+ },
+ {
+  "id": "second-shelf",
+  "title": "Second Shelf",
+  "description": "A used bookshop online. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/second-shelf.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e3d9f5"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 196,
+  "createdAt": "2026-04-10T14:04:00.000Z",
+  "updatedAt": "2026-04-10T14:04:00.000Z"
+ },
+ {
+  "id": "ledger-lane",
+  "title": "Ledger Lane",
+  "description": "Expenses in plain rows. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/ledger-lane.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#efe5d7"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 563,
+  "createdAt": "2026-04-10T08:51:00.000Z",
+  "updatedAt": "2026-04-10T08:51:00.000Z"
+ },
+ {
+  "id": "bikepath",
+  "title": "Bikepath",
+  "description": "Quiet cycling routes. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/bikepath.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#d4e2f4"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 230,
+  "createdAt": "2026-04-10T04:38:00.000Z",
+  "updatedAt": "2026-04-10T04:38:00.000Z"
+ },
+ {
+  "id": "podnotes",
+  "title": "Podnotes",
+  "description": "Chapters for any recording. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/podnotes.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#424353"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 597,
+  "createdAt": "2026-04-09T23:25:00.000Z",
+  "updatedAt": "2026-04-09T23:25:00.000Z"
+ },
+ {
+  "id": "didone-study",
+  "title": "Didone Study",
+  "description": "Contrast in display type. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/didone-study.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#212840"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 264,
+  "createdAt": "2026-04-09T18:12:00.000Z",
+  "updatedAt": "2026-04-09T18:12:00.000Z"
+ },
+ {
+  "id": "echo",
+  "title": "Echo",
+  "description": "Circles that remember. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/echo.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d3bfb5"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 631,
+  "createdAt": "2026-04-09T12:59:00.000Z",
+  "updatedAt": "2026-04-09T12:59:00.000Z"
+ },
+ {
+  "id": "zixo-heic-to-jpg",
+  "title": "HEIC to JPG on ZixoTools",
+  "description": "Phone photos that open anywhere. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-heic-to-jpg.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#cbeed3"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Images"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/images/heic-to-jpg",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 298,
+  "createdAt": "2026-04-09T08:46:00.000Z",
+  "updatedAt": "2026-04-09T08:46:00.000Z"
+ },
+ {
+  "id": "zixo-archers-io",
+  "title": "Archers IO on Zixo Games",
+  "description": "Draw, aim, release. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-archers-io.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#cce5db"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/archers-io",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 665,
+  "createdAt": "2026-04-09T03:33:00.000Z",
+  "updatedAt": "2026-04-09T03:33:00.000Z"
+ },
+ {
+  "id": "field-report",
+  "title": "Field Report",
+  "description": "Photo essays from the road. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/field-report.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#889491"
+  },
+  "category": "web-development",
+  "tags": [
+   "CSS",
+   "Vite"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 332,
+  "createdAt": "2026-04-08T22:20:00.000Z",
+  "updatedAt": "2026-04-08T22:20:00.000Z"
+ },
+ {
+  "id": "sharewise",
+  "title": "Sharewise",
+  "description": "Ownership at a glance. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/sharewise.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#8b7366"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 699,
+  "createdAt": "2026-04-08T17:07:00.000Z",
+  "updatedAt": "2026-04-08T17:07:00.000Z"
+ },
+ {
+  "id": "radio-nine",
+  "title": "Radio Nine",
+  "description": "Stations by mood. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/radio-nine.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#e5cad8"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 366,
+  "createdAt": "2026-04-08T11:54:00.000Z",
+  "updatedAt": "2026-04-08T11:54:00.000Z"
+ },
+ {
+  "id": "tilemaker",
+  "title": "Tilemaker",
+  "description": "Seamless patterns on demand. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tilemaker.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#cfb4ac"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 733,
+  "createdAt": "2026-04-08T07:41:00.000Z",
+  "updatedAt": "2026-04-08T07:41:00.000Z"
+ },
+ {
+  "id": "signpost",
+  "title": "Signpost",
+  "description": "Wayfinding symbols. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/signpost.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c2cdb7"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 400,
+  "createdAt": "2026-04-08T02:28:00.000Z",
+  "updatedAt": "2026-04-08T02:28:00.000Z"
+ },
+ {
+  "id": "contour",
+  "title": "Contour",
+  "description": "Peaks in one colour. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/contour.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#1e3835"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 767,
+  "createdAt": "2026-04-07T21:15:00.000Z",
+  "updatedAt": "2026-04-07T21:15:00.000Z"
+ },
+ {
+  "id": "zixo-json-to-csv",
+  "title": "JSON to CSV on ZixoTools",
+  "description": "Arrays into spreadsheet rows. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-json-to-csv.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#614336"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Data"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/data/json-to-csv",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 434,
+  "createdAt": "2026-04-07T16:02:00.000Z",
+  "updatedAt": "2026-04-07T16:02:00.000Z"
+ },
+ {
+  "id": "zixo-demolition-derby",
+  "title": "Demolition Derby on Zixo Games",
+  "description": "Last car moving wins. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-demolition-derby.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#b69eaa"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/demolition-derby-racing",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 801,
+  "createdAt": "2026-04-07T10:49:00.000Z",
+  "updatedAt": "2026-04-07T10:49:00.000Z"
+ },
+ {
+  "id": "endpoint-guide",
+  "title": "Endpoint Guide",
+  "description": "API reference with live examples. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/endpoint-guide.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#e6d4bf"
+  },
+  "category": "web-development",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 468,
+  "createdAt": "2026-04-07T06:36:00.000Z",
+  "updatedAt": "2026-04-07T06:36:00.000Z"
+ },
+ {
+  "id": "crewtime",
+  "title": "Crewtime",
+  "description": "Rotas for busy kitchens. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/crewtime.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#d8dae7"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 135,
+  "createdAt": "2026-04-07T01:23:00.000Z",
+  "updatedAt": "2026-04-07T01:23:00.000Z"
+ },
+ {
+  "id": "postcard",
+  "title": "Postcard",
+  "description": "Messages with one photo. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/postcard.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#4d4056"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 502,
+  "createdAt": "2026-04-06T20:10:00.000Z",
+  "updatedAt": "2026-04-06T20:10:00.000Z"
+ },
+ {
+  "id": "minutes",
+  "title": "Minutes",
+  "description": "Decisions pulled from text. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/minutes.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#dcd3f3"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 169,
+  "createdAt": "2026-04-06T14:57:00.000Z",
+  "updatedAt": "2026-04-06T14:57:00.000Z"
+ },
+ {
+  "id": "onboard-map",
+  "title": "Onboard Map",
+  "description": "First-run screens in sequence. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/onboard-map.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#f0e7de"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 536,
+  "createdAt": "2026-04-06T10:44:00.000Z",
+  "updatedAt": "2026-04-06T10:44:00.000Z"
+ },
+ {
+  "id": "orbit-sketch",
+  "title": "Orbit Sketch",
+  "description": "Loops within loops. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/orbit-sketch.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#cfe3f1"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 203,
+  "createdAt": "2026-04-06T05:31:00.000Z",
+  "updatedAt": "2026-04-06T05:31:00.000Z"
+ },
+ {
+  "id": "zixo-yaml-to-json",
+  "title": "YAML to JSON on ZixoTools",
+  "description": "Config files, converted. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-yaml-to-json.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#555868"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Data"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/data/yaml-to-json",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 570,
+  "createdAt": "2026-04-06T00:18:00.000Z",
+  "updatedAt": "2026-04-06T00:18:00.000Z"
+ },
+ {
+  "id": "zixo-bumper-car-race",
+  "title": "Bumper Car Race on Zixo Games",
+  "description": "Shove rivals off the course. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-bumper-car-race.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#293146"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/bumper-car-demolition-race",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 237,
+  "createdAt": "2026-04-05T19:05:00.000Z",
+  "updatedAt": "2026-04-05T19:05:00.000Z"
+ },
+ {
+  "id": "elastic-grid",
+  "title": "Elastic Grid",
+  "description": "Cards that rearrange themselves. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/elastic-grid.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#d7c4bd"
+  },
+  "category": "web-development",
+  "tags": [
+   "Vite",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 604,
+  "createdAt": "2026-04-05T13:52:00.000Z",
+  "updatedAt": "2026-04-05T13:52:00.000Z"
+ },
+ {
+  "id": "mailroom",
+  "title": "Mailroom",
+  "description": "Assign, reply, close. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/mailroom.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#cbecd1"
+  },
+  "category": "saas",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 271,
+  "createdAt": "2026-04-05T09:39:00.000Z",
+  "updatedAt": "2026-04-05T09:39:00.000Z"
+ },
+ {
+  "id": "splitpay",
+  "title": "Splitpay",
+  "description": "Share a bill fairly. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/splitpay.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#a9c6da"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 638,
+  "createdAt": "2026-04-05T04:26:00.000Z",
+  "updatedAt": "2026-04-05T04:26:00.000Z"
+ },
+ {
+  "id": "plantcheck",
+  "title": "Plantcheck",
+  "description": "Leaf problems from a photo. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/plantcheck.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#58857f"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 305,
+  "createdAt": "2026-04-04T23:13:00.000Z",
+  "updatedAt": "2026-04-04T23:13:00.000Z"
+ },
+ {
+  "id": "guest-pay",
+  "title": "Guest Pay",
+  "description": "Pay first, sign up later. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/guest-pay.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#696e80"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 672,
+  "createdAt": "2026-04-04T18:00:00.000Z",
+  "updatedAt": "2026-04-04T18:00:00.000Z"
+ },
+ {
+  "id": "grain",
+  "title": "Grain",
+  "description": "A gradient made of points. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/grain.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#f2d7c3"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 339,
+  "createdAt": "2026-04-04T13:47:00.000Z",
+  "updatedAt": "2026-04-04T13:47:00.000Z"
+ },
+ {
+  "id": "zixo-password-generator",
+  "title": "Password Generator on ZixoTools",
+  "description": "Strong passwords, made locally. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-password-generator.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#c8efce"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Developer"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/developer/password-generator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 706,
+  "createdAt": "2026-04-04T08:34:00.000Z",
+  "updatedAt": "2026-04-04T08:34:00.000Z"
+ },
+ {
+  "id": "zixo-cross-fire",
+  "title": "Cross Fire on Zixo Games",
+  "description": "Two players, one keyboard. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-cross-fire.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#dfece4"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/cross-fire-pvsp-2-player",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 373,
+  "createdAt": "2026-04-04T03:21:00.000Z",
+  "updatedAt": "2026-04-04T03:21:00.000Z"
+ },
+ {
+  "id": "seedling-cli",
+  "title": "Seedling CLI",
+  "description": "Start a project in ten seconds. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/seedling-cli.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#1b2e33"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 740,
+  "createdAt": "2026-04-03T22:08:00.000Z",
+  "updatedAt": "2026-04-03T22:08:00.000Z"
+ },
+ {
+  "id": "signup-lab",
+  "title": "Signup Lab",
+  "description": "Find where people drop off. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/signup-lab.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#957667"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 407,
+  "createdAt": "2026-04-03T16:55:00.000Z",
+  "updatedAt": "2026-04-03T16:55:00.000Z"
+ },
+ {
+  "id": "aurora-watch",
+  "title": "Aurora Watch",
+  "description": "Know when to look up. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/aurora-watch.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#ebb8c9"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 774,
+  "createdAt": "2026-04-03T12:42:00.000Z",
+  "updatedAt": "2026-04-03T12:42:00.000Z"
+ },
+ {
+  "id": "wordmap",
+  "title": "Wordmap",
+  "description": "A map of related words. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/wordmap.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f5e6d3"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 441,
+  "createdAt": "2026-04-03T07:29:00.000Z",
+  "updatedAt": "2026-04-03T07:29:00.000Z"
+ },
+ {
+  "id": "breathing-room",
+  "title": "Breathing Room",
+  "description": "White space as structure. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/breathing-room.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#e9e4e3"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 808,
+  "createdAt": "2026-04-03T02:16:00.000Z",
+  "updatedAt": "2026-04-03T02:16:00.000Z"
+ },
+ {
+  "id": "plaid",
+  "title": "Plaid",
+  "description": "Transparent bands, layered. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/plaid.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#623f45"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 475,
+  "createdAt": "2026-04-02T21:03:00.000Z",
+  "updatedAt": "2026-04-02T21:03:00.000Z"
+ },
+ {
+  "id": "zixo-regex-tester",
+  "title": "Regex Tester on ZixoTools",
+  "description": "Try a pattern as you type. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-regex-tester.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#d7cbf2"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Developer"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/developer/regex-tester",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 142,
+  "createdAt": "2026-04-02T15:50:00.000Z",
+  "updatedAt": "2026-04-02T15:50:00.000Z"
+ },
+ {
+  "id": "zixo-save-from-aliens",
+  "title": "Save From Aliens on Zixo Games",
+  "description": "Pick up survivors in time. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-save-from-aliens.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#383b4c"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/save-from-aliens-iii",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 509,
+  "createdAt": "2026-04-02T11:37:00.000Z",
+  "updatedAt": "2026-04-02T11:37:00.000Z"
+ },
+ {
+  "id": "northside-gym",
+  "title": "Northside Gym",
+  "description": "Class timetable and sign-up. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/northside-gym.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#dcbeb2"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 176,
+  "createdAt": "2026-04-02T06:24:00.000Z",
+  "updatedAt": "2026-04-02T06:24:00.000Z"
+ },
+ {
+  "id": "metric-house",
+  "title": "Metric House",
+  "description": "Dashboards for non-analysts. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/metric-house.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#e8e7ee"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 543,
+  "createdAt": "2026-04-02T01:11:00.000Z",
+  "updatedAt": "2026-04-02T01:11:00.000Z"
+ },
+ {
+  "id": "laps",
+  "title": "Laps",
+  "description": "Swim counts by sound. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/laps.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#4a3c51"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 210,
+  "createdAt": "2026-04-01T19:58:00.000Z",
+  "updatedAt": "2026-04-01T19:58:00.000Z"
+ },
+ {
+  "id": "support-sage",
+  "title": "Support Sage",
+  "description": "Suggested replies for agents. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/support-sage.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#d7cef2"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 577,
+  "createdAt": "2026-04-01T15:45:00.000Z",
+  "updatedAt": "2026-04-01T15:45:00.000Z"
+ },
+ {
+  "id": "citrus",
+  "title": "Citrus",
+  "description": "Bright accents, tested. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/citrus.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#d9caac"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 244,
+  "createdAt": "2026-04-01T10:32:00.000Z",
+  "updatedAt": "2026-04-01T10:32:00.000Z"
+ },
+ {
+  "id": "undertow",
+  "title": "Undertow",
+  "description": "Curves pulled sideways. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/undertow.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#c0d9e7"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 611,
+  "createdAt": "2026-04-01T05:19:00.000Z",
+  "updatedAt": "2026-04-01T05:19:00.000Z"
+ },
+ {
+  "id": "zixo-timestamp-converter",
+  "title": "Timestamp Converter on ZixoTools",
+  "description": "Unix time in plain dates. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-timestamp-converter.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#615f6f"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Developer"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/developer/timestamp-converter",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 278,
+  "createdAt": "2026-04-01T00:06:00.000Z",
+  "updatedAt": "2026-04-01T00:06:00.000Z"
+ },
+ {
+  "id": "zixo-zombie-fortress",
+  "title": "Zombie Fortress on Zixo Games",
+  "description": "Build by day, defend by night. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-zombie-fortress.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#686c7a"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/zombie-fortress",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 645,
+  "createdAt": "2026-03-31T18:53:00.000Z",
+  "updatedAt": "2026-03-31T18:53:00.000Z"
+ },
+ {
+  "id": "typeguard",
+  "title": "Typeguard",
+  "description": "Safer data at the edges. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/typeguard.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#7f8084"
+  },
+  "category": "web-development",
+  "tags": [
+   "CSS",
+   "Vite"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 312,
+  "createdAt": "2026-03-31T14:40:00.000Z",
+  "updatedAt": "2026-03-31T14:40:00.000Z"
+ },
+ {
+  "id": "taskmill",
+  "title": "Taskmill",
+  "description": "Work in, work out. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/taskmill.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d8f1db"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 679,
+  "createdAt": "2026-03-31T09:27:00.000Z",
+  "updatedAt": "2026-03-31T09:27:00.000Z"
+ },
+ {
+  "id": "chores",
+  "title": "Chores",
+  "description": "Fair turns at home. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/chores.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#dce9e4"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 346,
+  "createdAt": "2026-03-31T04:14:00.000Z",
+  "updatedAt": "2026-03-31T04:14:00.000Z"
+ },
+ {
+  "id": "pathways",
+  "title": "Pathways",
+  "description": "Trace how a choice was made. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pathways.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#213b38"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 713,
+  "createdAt": "2026-03-30T23:01:00.000Z",
+  "updatedAt": "2026-03-30T23:01:00.000Z"
+ },
+ {
+  "id": "statecraft",
+  "title": "Statecraft",
+  "description": "Empty, loading, error, done. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/statecraft.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#a88d84"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 380,
+  "createdAt": "2026-03-30T18:48:00.000Z",
+  "updatedAt": "2026-03-30T18:48:00.000Z"
+ },
+ {
+  "id": "knots",
+  "title": "Knots",
+  "description": "Arcs that tie together. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/knots.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#dd9fc2"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 747,
+  "createdAt": "2026-03-30T13:35:00.000Z",
+  "updatedAt": "2026-03-30T13:35:00.000Z"
+ },
+ {
+  "id": "zixo-loan-calculator",
+  "title": "Loan Calculator on ZixoTools",
+  "description": "Monthly payments made clear. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-loan-calculator.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#a4ccac"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/loan-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 414,
+  "createdAt": "2026-03-30T08:22:00.000Z",
+  "updatedAt": "2026-03-30T08:22:00.000Z"
+ },
+ {
+  "id": "zixo-run-into-death",
+  "title": "Run Into Death on Zixo Games",
+  "description": "Sprint past the undead. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-run-into-death.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#dfe6da"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/run-into-death",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 781,
+  "createdAt": "2026-03-30T03:09:00.000Z",
+  "updatedAt": "2026-03-30T03:09:00.000Z"
+ },
+ {
+  "id": "corner-deli",
+  "title": "Corner Deli",
+  "description": "Order lunch for pickup. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/corner-deli.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#738985"
+  },
+  "category": "web-development",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 448,
+  "createdAt": "2026-03-29T21:56:00.000Z",
+  "updatedAt": "2026-03-29T21:56:00.000Z"
+ },
+ {
+  "id": "stockpile",
+  "title": "Stockpile",
+  "description": "Inventory with reorder points. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/stockpile.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#9c877b"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 815,
+  "createdAt": "2026-03-29T17:43:00.000Z",
+  "updatedAt": "2026-03-29T17:43:00.000Z"
+ },
+ {
+  "id": "parkspot",
+  "title": "Parkspot",
+  "description": "Remember where you parked. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/parkspot.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#f2d8e1"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 482,
+  "createdAt": "2026-03-29T12:30:00.000Z",
+  "updatedAt": "2026-03-29T12:30:00.000Z"
+ },
+ {
+  "id": "hum-search",
+  "title": "Hum Search",
+  "description": "Find a tune by humming. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/hum-search.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#f2dac0"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 149,
+  "createdAt": "2026-03-29T07:17:00.000Z",
+  "updatedAt": "2026-03-29T07:17:00.000Z"
+ },
+ {
+  "id": "headline-lab",
+  "title": "Headline Lab",
+  "description": "Comparing display faces. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/headline-lab.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d2d3d7"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 516,
+  "createdAt": "2026-03-29T02:04:00.000Z",
+  "updatedAt": "2026-03-29T02:04:00.000Z"
+ },
+ {
+  "id": "sonar",
+  "title": "Sonar",
+  "description": "Pulses on a dark screen. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/sonar.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#44293c"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 183,
+  "createdAt": "2026-03-28T20:51:00.000Z",
+  "updatedAt": "2026-03-28T20:51:00.000Z"
+ },
+ {
+  "id": "zixo-compound-interest",
+  "title": "Compound Interest on ZixoTools",
+  "description": "Growth on top of growth. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-compound-interest.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#d1caf2"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/compound-interest-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "popularity": 550,
+  "createdAt": "2026-03-28T16:38:00.000Z",
+  "updatedAt": "2026-03-28T16:38:00.000Z"
+ },
+ {
+  "id": "zixo-monster-hunting",
+  "title": "Monster Hunting on Zixo Games",
+  "description": "Shoot, run, reload. Play it free on Zixo Games, no download.",
+  "image": {
+   "url": "/media/zixo-monster-hunting.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f6e8d1"
+  },
+  "category": "games",
+  "tags": [
+   "Games",
+   "Browser games"
+  ],
+  "websiteUrl": "https://zixogames.com/games/shoot-run-monster-hunting",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 217,
+  "createdAt": "2026-03-28T11:25:00.000Z",
+  "updatedAt": "2026-03-28T11:25:00.000Z"
+ },
+ {
+  "id": "margin-notes",
+  "title": "Margin Notes",
+  "description": "A blog with side comments. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/margin-notes.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#c7dae6"
+  },
+  "category": "web-development",
+  "tags": [
+   "Vite",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 584,
+  "createdAt": "2026-03-28T06:12:00.000Z",
+  "updatedAt": "2026-03-28T06:12:00.000Z"
+ },
+ {
+  "id": "plansplit",
+  "title": "Plansplit",
+  "description": "Plans and usage compared. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/plansplit.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#82828b"
+  },
+  "category": "saas",
+  "tags": [
+   "Node.js",
+   "React"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 251,
+  "createdAt": "2026-03-28T00:59:00.000Z",
+  "updatedAt": "2026-03-28T00:59:00.000Z"
+ },
+ {
+  "id": "mixtape",
+  "title": "Mixtape",
+  "description": "Make playlists for friends. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/mixtape.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#3e4960"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "React Native",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 618,
+  "createdAt": "2026-03-27T20:46:00.000Z",
+  "updatedAt": "2026-03-27T20:46:00.000Z"
+ },
+ {
+  "id": "gridpaint",
+  "title": "Gridpaint",
+  "description": "Fill in a picture by tiles. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/gridpaint.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c9c7c7"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 285,
+  "createdAt": "2026-03-27T15:33:00.000Z",
+  "updatedAt": "2026-03-27T15:33:00.000Z"
+ },
+ {
+  "id": "tiny-icons",
+  "title": "Tiny Icons",
+  "description": "Sixteen-pixel clarity. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tiny-icons.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#d1c19e"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 652,
+  "createdAt": "2026-03-27T10:20:00.000Z",
+  "updatedAt": "2026-03-27T10:20:00.000Z"
+ },
+ {
+  "id": "dunes",
+  "title": "Dunes",
+  "description": "Sand lines at dusk. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/dunes.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#c4dff2"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 319,
+  "createdAt": "2026-03-27T05:07:00.000Z",
+  "updatedAt": "2026-03-27T05:07:00.000Z"
+ },
+ {
+  "id": "zixo-currency-converter",
+  "title": "Currency Converter on ZixoTools",
+  "description": "One amount, another currency. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-currency-converter.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#6a6974"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/currency-converter",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 686,
+  "createdAt": "2026-03-26T23:54:00.000Z",
+  "updatedAt": "2026-03-26T23:54:00.000Z"
+ },
+ {
+  "id": "componentry",
+  "title": "Componentry",
+  "description": "A living component manual. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/componentry.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#717686"
+  },
+  "category": "web-development",
+  "tags": [
+   "React",
+   "CSS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 353,
+  "createdAt": "2026-03-26T19:41:00.000Z",
+  "updatedAt": "2026-03-26T19:41:00.000Z"
+ },
+ {
+  "id": "bookwell",
+  "title": "Bookwell",
+  "description": "Appointments for clinics. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/bookwell.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#eee2db"
+  },
+  "category": "saas",
+  "tags": [
+   "SaaS",
+   "PostgreSQL"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 720,
+  "createdAt": "2026-03-26T14:28:00.000Z",
+  "updatedAt": "2026-03-26T14:28:00.000Z"
+ },
+ {
+  "id": "penpal",
+  "title": "Penpal",
+  "description": "Language exchange chat. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/penpal.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#c8eacf"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Expo",
+   "Mobile"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 387,
+  "createdAt": "2026-03-26T09:15:00.000Z",
+  "updatedAt": "2026-03-26T09:15:00.000Z"
+ },
+ {
+  "id": "redline",
+  "title": "Redline",
+  "description": "See what changed and why. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/redline.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#dbe9e2"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Python",
+   "TypeScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 754,
+  "createdAt": "2026-03-26T04:02:00.000Z",
+  "updatedAt": "2026-03-26T04:02:00.000Z"
+ },
+ {
+  "id": "paper-proto",
+  "title": "Paper Proto",
+  "description": "Testing on paper first. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/paper-proto.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#566a69"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UI",
+   "UX"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 421,
+  "createdAt": "2026-03-25T22:49:00.000Z",
+  "updatedAt": "2026-03-25T22:49:00.000Z"
+ },
+ {
+  "id": "guilloche",
+  "title": "Guilloche",
+  "description": "Banknote curves, enlarged. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/guilloche.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#482818"
+  },
+  "category": "experiments",
+  "tags": [
+   "Canvas",
+   "Creative coding"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 788,
+  "createdAt": "2026-03-25T18:36:00.000Z",
+  "updatedAt": "2026-03-25T18:36:00.000Z"
+ },
+ {
+  "id": "zixo-salary-to-hourly",
+  "title": "Salary to Hourly on ZixoTools",
+  "description": "What an hour is worth. Free on ZixoTools, right in the browser.",
+  "image": {
+   "url": "/media/zixo-salary-to-hourly.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f2d4e2"
+  },
+  "category": "tools",
+  "tags": [
+   "Tools",
+   "Finance"
+  ],
+  "websiteUrl": "https://zixotools.com/tools/finance/salary-to-hourly-calculator",
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 455,
+  "createdAt": "2026-03-25T13:23:00.000Z",
+  "updatedAt": "2026-03-25T13:23:00.000Z"
+ },
+ {
+  "id": "nomad-tours",
+  "title": "Nomad Tours",
+  "description": "Trips listed by season. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/nomad-tours.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#d8bea8"
+  },
+  "category": "web-development",
+  "tags": [
+   "TypeScript",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 122,
+  "createdAt": "2026-03-25T08:10:00.000Z",
+  "updatedAt": "2026-03-25T08:10:00.000Z"
+ },
+ {
+  "id": "chatterbox",
+  "title": "Chatterbox",
+  "description": "Live chat with history. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/chatterbox.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#e0e2ea"
+  },
+  "category": "saas",
+  "tags": [
+   "React",
+   "Charts"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 489,
+  "createdAt": "2026-03-25T02:57:00.000Z",
+  "updatedAt": "2026-03-25T02:57:00.000Z"
+ },
+ {
+  "id": "tipjar",
+  "title": "Tipjar",
+  "description": "Track small income. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tipjar.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#63395a"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "TypeScript",
+   "React Native"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 156,
+  "createdAt": "2026-03-24T22:44:00.000Z",
+  "updatedAt": "2026-03-24T22:44:00.000Z"
+ },
+ {
+  "id": "roadwatch",
+  "title": "Roadwatch",
+  "description": "Detect signs and lanes. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/roadwatch.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#c095c5"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "Embeddings",
+   "AI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 523,
+  "createdAt": "2026-03-24T17:31:00.000Z",
+  "updatedAt": "2026-03-24T17:31:00.000Z"
+ },
+ {
+  "id": "address-form",
+  "title": "Address Form",
+  "description": "Fewer fields, fewer errors. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/address-form.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#f2dae2"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Design systems",
+   "Figma"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 190,
+  "createdAt": "2026-03-24T12:18:00.000Z",
+  "updatedAt": "2026-03-24T12:18:00.000Z"
+ },
+ {
+  "id": "pollen",
+  "title": "Pollen",
+  "description": "Scattered dots, soft edges. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pollen.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#e2caa6"
+  },
+  "category": "experiments",
+  "tags": [
+   "JavaScript",
+   "Generative"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 557,
+  "createdAt": "2026-03-24T07:05:00.000Z",
+  "updatedAt": "2026-03-24T07:05:00.000Z"
+ },
+ {
+  "id": "convertly",
+  "title": "Convertly",
+  "description": "Test one step at a time. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/convertly.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#e8e3e9"
+  },
+  "category": "saas",
+  "tags": [
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 224,
+  "createdAt": "2026-03-24T01:52:00.000Z",
+  "updatedAt": "2026-03-24T01:52:00.000Z"
+ },
+ {
+  "id": "tides",
+  "title": "Tides",
+  "description": "Tide times offline. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tides.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#4d2b58"
+  },
+  "category": "mobile-apps",
+  "tags": [
+   "Mobile",
+   "Expo"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 591,
+  "createdAt": "2026-03-23T21:39:00.000Z",
+  "updatedAt": "2026-03-23T21:39:00.000Z"
+ },
+ {
+  "id": "taste-map",
+  "title": "Taste Map",
+  "description": "Recipes plotted by flavour. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/taste-map.jpg",
+   "width": 736,
+   "height": 736,
+   "color": "#e5def8"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "TypeScript",
+   "Python"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 258,
+  "createdAt": "2026-03-23T16:26:00.000Z",
+  "updatedAt": "2026-03-23T16:26:00.000Z"
+ },
+ {
+  "id": "baseline",
+  "title": "Baseline",
+  "description": "Rhythm from line height. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/baseline.jpg",
+   "width": 736,
+   "height": 920,
+   "color": "#ece5d4"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "UX",
+   "UI"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 625,
+  "createdAt": "2026-03-23T11:13:00.000Z",
+  "updatedAt": "2026-03-23T11:13:00.000Z"
+ },
+ {
+  "id": "tartan-bot",
+  "title": "Tartan Bot",
+  "description": "Patterns from a seed. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/tartan-bot.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#a7c3c8"
+  },
+  "category": "experiments",
+  "tags": [
+   "Creative coding",
+   "Canvas"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 292,
+  "createdAt": "2026-03-23T06:00:00.000Z",
+  "updatedAt": "2026-03-23T06:00:00.000Z"
+ },
+ {
+  "id": "pulse-hq",
+  "title": "Pulse HQ",
+  "description": "Team health each Friday. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/pulse-hq.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#8c8a96"
+  },
+  "category": "saas",
+  "tags": [
+   "Charts",
+   "SaaS"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 659,
+  "createdAt": "2026-03-23T01:47:00.000Z",
+  "updatedAt": "2026-03-23T01:47:00.000Z"
+ },
+ {
+  "id": "codecoach",
+  "title": "Codecoach",
+  "description": "Reviews that explain. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/codecoach.jpg",
+   "width": 736,
+   "height": 860,
+   "color": "#525970"
+  },
+  "category": "ai-projects",
+  "tags": [
+   "AI",
+   "Embeddings"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 326,
+  "createdAt": "2026-03-22T20:34:00.000Z",
+  "updatedAt": "2026-03-22T20:34:00.000Z"
+ },
+ {
+  "id": "meadow",
+  "title": "Meadow",
+  "description": "Greens that pass contrast. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/meadow.jpg",
+   "width": 736,
+   "height": 1104,
+   "color": "#a0c39e"
+  },
+  "category": "ui-ux",
+  "tags": [
+   "Figma",
+   "Design systems"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 693,
+  "createdAt": "2026-03-22T15:21:00.000Z",
+  "updatedAt": "2026-03-22T15:21:00.000Z"
+ },
+ {
+  "id": "drift-study",
+  "title": "Drift Study",
+  "description": "Slow curves in warm inks. A design concept from my own sketchbook.",
+  "image": {
+   "url": "/media/drift-study.jpg",
+   "width": 736,
+   "height": 981,
+   "color": "#bde3bd"
+  },
+  "category": "experiments",
+  "tags": [
+   "Generative",
+   "JavaScript"
+  ],
+  "websiteUrl": null,
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "popularity": 360,
+  "createdAt": "2026-03-22T10:08:00.000Z",
+  "updatedAt": "2026-03-22T10:08:00.000Z"
+ }
+]
