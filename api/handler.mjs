@@ -129,6 +129,9 @@ function stripStaticMeta(html) {
 
 function injectHead(html, headTags) {
   const cleaned = stripStaticMeta(html);
+  if (/<meta\s+charset=["'][^"']+["'][^>]*>/i.test(cleaned)) {
+    return cleaned.replace(/(<meta\s+charset=["'][^"']+["'][^>]*>)/i, `$1\n    ${headTags}`);
+  }
   if (/<\/head>/i.test(cleaned)) {
     return cleaned.replace(/<\/head>/i, `    ${headTags}\n  </head>`);
   }
