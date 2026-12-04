@@ -45,12 +45,6 @@ function summarize(text?: string, max = 260): string {
   return `${cut.trimEnd()}…`;
 }
 
-function toAbsoluteUrl(raw?: string | null): string | null {
-  if (!raw) return null;
-  if (/^https?:\/\//i.test(raw)) return raw;
-  return `${location.origin}${raw.startsWith('/') ? '' : '/'}${raw}`;
-}
-
 async function fetchPngBlob(src: string): Promise<Blob> {
   const res = await fetch(src);
   if (!res.ok) throw new Error('Image fetch failed');
@@ -196,7 +190,6 @@ export function ShareMenu({
   const activePrivate = liveData?.isPrivate ?? initialPrivate;
 
   const fullUrl = location.origin + path;
-  const absoluteImageUrl = toAbsoluteUrl(activeImage ? mediaUrl(activeImage) : null);
   const snippet = summarize(activeDescription);
   const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(location.origin);
 
@@ -208,11 +201,15 @@ export function ShareMenu({
   if (activePrice) whatsappLines.push(`💰 Price: *${activePrice}*`);
   if (activeCategory) whatsappLines.push(`🏷️ Category: ${activeCategory}`);
   if (activeSubtitle) whatsappLines.push(`👤 Creator: ${activeSubtitle}`);
-  if (snippet) whatsappLines.push(`📝 Description: ${snippet}`);
-  if (absoluteImageUrl) whatsappLines.push(`🖼️ Image: ${absoluteImageUrl}`);
-  if (activeProductUrl) whatsappLines.push(`🌐 Product Link: ${activeProductUrl}`);
-  whatsappLines.push('', `🔗 View Post: ${fullUrl}`);
+  if (snippet) whatsappLines.push(`📝 ${snippet}`);
+  whatsappLines.push('', `🔗 ${fullUrl}`);
   const whatsappMessage = whatsappLines.join('\n');
+
+  const detailsMessage = [
+    ...whatsappLines.slice(0, -1),
+    ...(activeProductUrl ? [`🌐 Product Link: ${activeProductUrl}`] : []),
+    `🔗 ${fullUrl}`,
+  ].join('\n');
 
   const encodedUrl = encodeURIComponent(fullUrl);
   const encodedTitle = encodeURIComponent(activeTitle);
@@ -260,7 +257,7 @@ export function ShareMenu({
 
   const handleCopyWithDetails = async () => {
     try {
-      await navigator.clipboard.writeText(whatsappMessage);
+      await navigator.clipboard.writeText(detailsMessage);
       trackShare('copy');
       toast('Link & details copied', {
         image: activeImage ?? undefined,
