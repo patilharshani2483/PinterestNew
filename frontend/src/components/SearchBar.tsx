@@ -283,10 +283,12 @@ export function SearchBar() {
                         close();
                         navigate(`/explore/${c.slug}`);
                       }}
-                      className="flex items-center gap-3 overflow-hidden rounded-2xl bg-fill text-left font-semibold hover:bg-fill-hover"
+                      className="flex items-center gap-2.5 overflow-hidden rounded-2xl bg-fill text-left font-semibold hover:bg-fill-hover sm:gap-3"
                     >
-                      <span className="relative size-[72px] shrink-0">{c.image && <Img image={c.image} alt="" cover sizes="72px" />}</span>
-                      <span className="min-w-0 pr-2 text-sm">{c.name}</span>
+                      <span className="relative size-14 shrink-0 overflow-hidden bg-fill-hover sm:size-[72px]">
+                        {c.image && <Img image={c.image} alt={c.name} cover sizes="72px" />}
+                      </span>
+                      <span className="line-clamp-2 min-w-0 pr-2 text-xs sm:text-sm">{c.name}</span>
                     </button>
                   ))}
                 </div>

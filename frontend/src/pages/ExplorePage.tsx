@@ -46,8 +46,8 @@ export function ExplorePage() {
       )}
 
       <Heading>Browse by category</Heading>
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
-        {!categories.data && placeholders(8, 'h-28 rounded-2xl md:h-32')}
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-4">
+        {!categories.data && placeholders(8, 'h-28 rounded-2xl sm:h-32 md:h-36')}
         {categories.data?.map((c) => <CategoryTile key={c.slug} slug={c.slug} name={c.name} image={c.image} />)}
       </div>
 
@@ -101,19 +101,27 @@ export function ExplorePage() {
   );
 }
 
-const TILE = 'h-[280px] rounded-[32px] sm:h-auto sm:aspect-[3/2]';
+const TILE = 'h-[220px] rounded-[24px] sm:h-auto sm:aspect-[3/2] sm:rounded-[32px]';
 
 const placeholders = (count: number, className: string) =>
   Array.from({ length: count }, (_, i) => <span key={i} aria-hidden className={`block animate-pulse bg-fill ${className}`} />);
 
-const Heading = ({ children }: { children: string }) => <h2 className="mt-12 mb-5 text-center text-xl font-semibold">{children}</h2>;
+const Heading = ({ children }: { children: string }) => <h2 className="mt-10 mb-4 text-center text-xl font-semibold sm:mt-12 sm:mb-5">{children}</h2>;
 
 function CategoryTile({ slug, name, image }: { slug: string; name: string; image: ProjectImage | null }) {
   return (
-    <Link to={`/explore/${slug}`} className="group relative grid h-28 place-items-center overflow-hidden rounded-2xl bg-muted md:h-32">
-      {image && <Img image={image} alt="" cover sizes="(max-width: 768px) 50vw, 280px" imgClassName="will-change-transform group-hover:scale-[1.05]" />}
-      <span className="absolute inset-0 bg-black/50 transition-colors group-hover:bg-black/60" />
-      <span className="relative px-2 text-center text-lg font-semibold text-white">{name}</span>
+    <Link to={`/explore/${slug}`} className="group relative grid h-28 place-items-center overflow-hidden rounded-2xl bg-fill sm:h-32 md:h-36">
+      {image && (
+        <Img
+          image={image}
+          alt={name}
+          cover
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+          imgClassName="object-center will-change-transform group-hover:scale-[1.06]"
+        />
+      )}
+      <span className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/15 transition-colors group-hover:from-black/80 group-hover:via-black/35" />
+      <span className="relative px-3 text-center text-base font-bold text-white drop-shadow-xs sm:text-lg">{name}</span>
     </Link>
   );
 }

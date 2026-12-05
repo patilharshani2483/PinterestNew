@@ -1018,19 +1018,20 @@ export default async function handler(req, res) {
     });
   }
 
+  const summarizeCategory = (c) => {
+    const pins = store.projects.filter((p) => !p.isPrivate && p.category === c.slug);
+    const cover = store.projects.find((p) => p.id === c.coverProjectId) ?? pins[0];
+    return {
+      slug: c.slug,
+      name: c.name,
+      count: pins.length,
+      image: cover ? { url: cover.image.url, width: cover.image.width, height: cover.image.height, color: cover.image.color } : null,
+    };
+  };
+
   // --- Categories & Tags ---
   if (pathname === '/api/categories' && req.method === 'GET') {
-    const summaries = store.categories.map((c) => {
-      const pins = store.projects.filter((p) => !p.isPrivate && p.category === c.slug);
-      const cover = store.projects.find((p) => p.id === c.coverProjectId) ?? pins[0];
-      return {
-        slug: c.slug,
-        name: c.name,
-        count: pins.length,
-        image: cover ? { url: cover.image.url, width: cover.image.width, height: cover.image.height, color: cover.image.color } : null,
-      };
-    });
-    return ok(res, summaries);
+    return ok(res, store.categories.map(summarizeCategory));
   }
 
   if (pathname === '/api/tags' && req.method === 'GET') {
@@ -1275,7 +1276,7 @@ export default async function handler(req, res) {
         popular: ['Fashion outfits', 'Wedding inspiration', 'Home Decor', 'Korean fashion', 'UI Design', 'Travel'],
         terms: [],
         projects: [],
-        categories: store.categories.map((c) => ({ slug: c.slug, name: c.name, count: 0, image: null })),
+        categories: store.categories.map(summarizeCategory),
         profiles: [],
       });
     }
@@ -1287,7 +1288,7 @@ export default async function handler(req, res) {
       popular: [],
       terms,
       projects: matchingPins.map((p) => ({ id: p.id, title: p.title, image: p.image, mediaType: p.mediaType })),
-      categories: matchingCats.map((c) => ({ slug: c.slug, name: c.name, count: 0, image: null })),
+      categories: matchingCats.map(summarizeCategory),
       profiles: matchingUsers.map((u) => ({ id: u.id, username: u.username, name: u.name, avatarUrl: u.avatarUrl })),
     });
   }
