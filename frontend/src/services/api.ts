@@ -46,6 +46,74 @@ export const SESSION_ENDED = 'pinterest:session-ended';
 
 type Query = Record<string, string | number | boolean | undefined>;
 
+let isStatelessServer = false;
+let currentViewerId: string | null = null;
+
+function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+type StoredProfile = Pick<Profile, 'id' | 'name' | 'username' | 'bio' | 'avatarUrl' | 'coverUrl' | 'website' | 'socials' | 'requireFollowApproval'>;
+type FollowMap = Record<string, { isFollowing: boolean; followers: number }>;
+
+function readProfileOverride(userId: string | null | undefined): StoredProfile | null {
+  if (!isStatelessServer || !userId) return null;
+  return readStorage<StoredProfile | null>(`pinterest:vp:${userId}`, null);
+}
+
+function applyProfileToUser<T extends { id?: string }>(u: T): T {
+  const ov = readProfileOverride(u.id);
+  if (!ov) return u;
+  return {
+    ...u,
+    name: ov.name,
+    username: ov.username,
+    bio: ov.bio,
+    avatarUrl: ov.avatarUrl,
+    coverUrl: ov.coverUrl,
+    website: ov.website,
+    socials: ov.socials,
+    requireFollowApproval: ov.requireFollowApproval,
+  } as T;
+}
+
+function applyProfileToCreator(c: PinCreator | null | undefined): PinCreator | null {
+  if (!c) return null;
+  const ov = readProfileOverride(c.id);
+  if (!ov) return c;
+  return { ...c, name: ov.name, username: ov.username, avatarUrl: ov.avatarUrl };
+}
+
+function readFollowMap(): FollowMap {
+  if (!isStatelessServer || !currentViewerId) return {};
+  return readStorage<FollowMap>(`pinterest:vf:${currentViewerId}`, {});
+}
+
+function applyFollowToUser<T extends { username: string; followers?: number; isFollowing?: boolean; followStatus?: 'none' | 'requested' | 'following' }>(u: T): T {
+  const map = readFollowMap();
+  const entry = map[u.username.toLowerCase()];
+  if (!entry) return u;
+  return {
+    ...u,
+    isFollowing: entry.isFollowing,
+    followStatus: entry.isFollowing ? 'following' : 'none',
+    ...(typeof u.followers === 'number' ? { followers: entry.followers } : {}),
+  };
+}
+
 async function request<T>(method: string, path: string, options: { query?: Query; body?: unknown } = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(options.query ?? {})) if (v !== undefined && v !== '') params.set(k, String(v));
@@ -63,9 +131,13 @@ async function request<T>(method: string, path: string, options: { query?: Query
   } catch {
     throw new ApiRequestError(0, "Can't reach the server. Check your connection and try again.");
   }
+  if (res.headers.get('X-Vercel-Stateless') === '1') isStatelessServer = true;
   const json = await res.json().catch(() => null);
   if (!res.ok || !json?.success) {
-    if (res.status === 401 && !path.startsWith('/auth/')) dispatchEvent(new Event(SESSION_ENDED));
+    if (res.status === 401 && !path.startsWith('/auth/')) {
+      currentViewerId = null;
+      dispatchEvent(new Event(SESSION_ENDED));
+    }
     const details: { field: string; message: string }[] = Array.isArray(json?.error?.details) ? json.error.details : [];
     const fields = Object.fromEntries(details.map((d) => [d.field.split('.')[0], d.message]));
     throw new ApiRequestError(res.status, details[0]?.message ?? json?.error?.message ?? 'Something went wrong', fields);
@@ -175,15 +247,17 @@ function mergeLocalPins(items: Project[], q: ProjectQuery): Project[] {
 export const api = {
   async projects(q: ProjectQuery = {}) {
     const res = await paged<Project>('/projects', { ...q });
-    return { ...res, items: mergeLocalPins(res.items, q) };
+    const merged = mergeLocalPins(res.items, q).map((p) => ({ ...p, creator: applyProfileToCreator(p.creator) }));
+    return { ...res, items: merged };
   },
   async project(id: string) {
     try {
-      return await data<Project>('GET', `/projects/${enc(id)}`);
+      const p = await data<Project>('GET', `/projects/${enc(id)}`);
+      return { ...p, creator: applyProfileToCreator(p.creator) };
     } catch (err) {
       if (err instanceof ApiRequestError && err.status === 404) {
         const local = readLocalPins().find((p) => p.id === id || p.slug === id);
-        if (local) return local;
+        if (local) return { ...local, creator: applyProfileToCreator(local.creator) };
       }
       throw err;
     }
@@ -232,8 +306,18 @@ export const api = {
 
   categories: () => data<Category[]>('GET', '/categories'),
   tags: () => data<Tag[]>('GET', '/tags'),
-  search: (q: string, category: string | undefined, page: number, limit: number, type: SearchType = 'all') =>
-    paged<Project>('/search', { q, category, type, page, limit }),
+  async search(q: string, category: string | undefined, page: number, limit: number, type: SearchType = 'all') {
+    const res = await paged<Project>('/search', { q, category, type, page, limit });
+    if (!isStatelessServer) return res;
+    return {
+      ...res,
+      items: res.items.map((p) => ({ ...p, creator: applyProfileToCreator(p.creator) })),
+      meta: {
+        ...res.meta,
+        profiles: res.meta.profiles?.map((u) => applyFollowToUser(applyProfileToUser(u))),
+      },
+    };
+  },
   suggestions: (q: string) => data<Suggestions>('GET', '/search/suggestions', { query: { q } }),
 
   searchHistory: () => data<SearchHistoryItem[]>('GET', '/search/history'),
@@ -241,29 +325,94 @@ export const api = {
   deleteSearchHistoryItem: (id: string) => data<{ ok: boolean }>('DELETE', `/search/history/${enc(id)}`),
   clearSearchHistory: () => data<{ ok: boolean }>('DELETE', '/search/history'),
 
-  profile: () => data<Profile>('GET', '/profile'),
-  updateProfile: (body: Partial<ProfileInput>) => data<Profile>('PUT', '/profile', { body }),
-  userProfile: (username: string) => data<PublicUser>('GET', `/users/${enc(username)}`),
-  recommendedCreators: () => data<PublicUser[]>('GET', '/users/recommended'),
-  followUser: (username: string) =>
-    data<{ following: boolean; requested?: boolean; followStatus: 'none' | 'requested' | 'following'; followers: number }>(
+  async profile() {
+    const p = await data<Profile>('GET', '/profile');
+    return applyProfileToUser(p);
+  },
+  async updateProfile(body: Partial<ProfileInput>) {
+    const saved = await data<Profile>('PUT', '/profile', { body });
+    if (isStatelessServer && saved.id) {
+      currentViewerId = saved.id;
+      const toStore: StoredProfile = {
+        id: saved.id,
+        name: saved.name,
+        username: saved.username,
+        bio: saved.bio,
+        avatarUrl: body.avatarUrl !== undefined ? body.avatarUrl : saved.avatarUrl,
+        coverUrl: body.coverUrl !== undefined ? body.coverUrl : saved.coverUrl,
+        website: saved.website,
+        socials: saved.socials,
+        requireFollowApproval: saved.requireFollowApproval,
+      };
+      writeStorage(`pinterest:vp:${saved.id}`, toStore);
+      const localPins = readLocalPins();
+      if (localPins.some((p) => p.userId === saved.id)) {
+        writeLocalPins(
+          localPins.map((p) =>
+            p.userId === saved.id && p.creator
+              ? { ...p, creator: { ...p.creator, name: saved.name, username: saved.username, avatarUrl: toStore.avatarUrl } }
+              : p,
+          ),
+        );
+      }
+      return { ...saved, avatarUrl: toStore.avatarUrl, coverUrl: toStore.coverUrl };
+    }
+    return saved;
+  },
+  async userProfile(username: string) {
+    const u = await data<PublicUser>('GET', `/users/${enc(username)}`);
+    return applyFollowToUser(applyProfileToUser(u));
+  },
+  async recommendedCreators() {
+    const list = await data<PublicUser[]>('GET', '/users/recommended');
+    return list.map((u) => applyFollowToUser(applyProfileToUser(u)));
+  },
+  async followUser(username: string) {
+    const res = await data<{ following: boolean; requested?: boolean; followStatus: 'none' | 'requested' | 'following'; followers: number }>(
       'POST',
       `/users/${enc(username)}/follow`,
-    ),
-  unfollowUser: (username: string) =>
-    data<{ following: boolean; requested?: boolean; followStatus: 'none' | 'requested' | 'following'; followers: number }>(
+    );
+    if (isStatelessServer && currentViewerId) {
+      const map = readFollowMap();
+      map[username.toLowerCase()] = { isFollowing: res.followStatus === 'following', followers: res.followers };
+      writeStorage(`pinterest:vf:${currentViewerId}`, map);
+    }
+    return res;
+  },
+  async unfollowUser(username: string) {
+    const res = await data<{ following: boolean; requested?: boolean; followStatus: 'none' | 'requested' | 'following'; followers: number }>(
       'DELETE',
       `/users/${enc(username)}/follow`,
-    ),
+    );
+    if (isStatelessServer && currentViewerId) {
+      const map = readFollowMap();
+      map[username.toLowerCase()] = { isFollowing: false, followers: res.followers };
+      writeStorage(`pinterest:vf:${currentViewerId}`, map);
+    }
+    return res;
+  },
   followRequests: () => data<{ incoming: FollowRequestItem[]; outgoing: FollowRequestItem[] }>('GET', '/follow-requests'),
   acceptFollowRequest: (id: string) => data<{ accepted: boolean; followers: number }>('POST', `/follow-requests/${enc(id)}/accept`),
   declineFollowRequest: (id: string) => data<{ declined: boolean }>('POST', `/follow-requests/${enc(id)}/decline`),
-  userFollowers: (username: string) => data<PinCreator[]>('GET', `/users/${enc(username)}/followers`),
-  userFollowing: (username: string) => data<PinCreator[]>('GET', `/users/${enc(username)}/following`),
+  async userFollowers(username: string) {
+    const list = await data<PinCreator[]>('GET', `/users/${enc(username)}/followers`);
+    return list.map((u) => applyFollowToUser(applyProfileToCreator(u) ?? u));
+  },
+  async userFollowing(username: string) {
+    const list = await data<PinCreator[]>('GET', `/users/${enc(username)}/following`);
+    return list.map((u) => applyFollowToUser(applyProfileToCreator(u) ?? u));
+  },
 
-  me: () => data<{ admin: Admin | null; user: User | null }>('GET', '/auth/me'),
+  async me() {
+    const res = await data<{ admin: Admin | null; user: User | null }>('GET', '/auth/me');
+    currentViewerId = res.user?.id ?? null;
+    if (res.user) {
+      return { ...res, user: applyProfileToUser(res.user) };
+    }
+    return res;
+  },
   authProviders: () => data<{ googleEnabled: boolean; googleClientId: string | null }>('GET', '/auth/providers'),
-  register: (body: {
+  async register(body: {
     email: string;
     username: string;
     name: string;
@@ -271,14 +420,25 @@ export const api = {
     confirmPassword: string;
     interests?: string[];
     requireFollowApproval?: boolean;
-  }) => data<{ user: User; admin: Admin | null }>('POST', '/auth/register', { body }),
-  login: (body: { username?: string; identifier?: string; password: string; rememberMe?: boolean }) =>
-    data<{ admin: Admin | null; user: User | null }>('POST', '/auth/login', { body }),
+  }) {
+    const res = await data<{ user: User; admin: Admin | null }>('POST', '/auth/register', { body });
+    currentViewerId = res.user?.id ?? null;
+    return res;
+  },
+  async login(body: { username?: string; identifier?: string; password: string; rememberMe?: boolean }) {
+    const res = await data<{ admin: Admin | null; user: User | null }>('POST', '/auth/login', { body });
+    currentViewerId = res.user?.id ?? null;
+    if (res.user) return { ...res, user: applyProfileToUser(res.user) };
+    return res;
+  },
   googleLogin: (credential: string) => data<{ admin: Admin | null; user: User | null }>('POST', '/auth/google', { body: { credential } }),
   forgotPassword: (email: string) => data<{ message: string; devResetToken?: string }>('POST', '/auth/forgot-password', { body: { email } }),
   resetPassword: (body: { token: string; password: string; confirmPassword: string }) =>
     data<{ message: string }>('POST', '/auth/reset-password', { body }),
-  logout: () => data<{ admin: null; user: null }>('POST', '/auth/logout'),
+  async logout() {
+    currentViewerId = null;
+    return data<{ admin: null; user: null }>('POST', '/auth/logout');
+  },
 
   upload(file: File, onProgress?: (percent: number) => void) {
     const body = new FormData();
@@ -317,7 +477,10 @@ export const api = {
   unlikePin: (id: string) => data<{ liked: boolean; likesCount: number }>('DELETE', `/pins/${enc(id)}/like`),
   sharePin: (id: string, channel?: string) => data<{ sharesCount: number }>('POST', `/pins/${enc(id)}/share`, { body: { channel } }),
 
-  comments: (projectId: string) => data<CommentItem[]>('GET', `/projects/${enc(projectId)}/comments`),
+  async comments(projectId: string) {
+    const list = await data<CommentItem[]>('GET', `/projects/${enc(projectId)}/comments`);
+    return list.map((c) => ({ ...c, author: applyProfileToCreator(c.author) ?? c.author }));
+  },
   addComment: (projectId: string, body: string, parentId?: string | null) =>
     data<CommentItem>('POST', `/projects/${enc(projectId)}/comments`, { body: { body, parentId } }),
   updateComment: (id: string, body: string) => data<CommentItem>('PUT', `/comments/${enc(id)}`, { body: { body } }),

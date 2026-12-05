@@ -35,12 +35,12 @@ export function ProfileHeader({ profile, isSelf }: { profile: Profile | PublicUs
   return (
     <section className="mx-auto max-w-4xl px-4 pt-4">
       {profile.coverUrl && (
-        <div className="mb-[-48px] h-36 overflow-hidden rounded-[28px] bg-fill sm:h-48">
-          <img src={mediaUrl(profile.coverUrl)} alt="" className="size-full object-cover" />
+        <div className="mb-[-48px] h-36 overflow-hidden rounded-[28px] bg-fill sm:h-52">
+          <img src={mediaUrl(profile.coverUrl)} alt="" className="size-full object-cover object-center" />
         </div>
       )}
-      <div className="relative mx-auto flex max-w-xl flex-col items-center text-center">
-        <div className={profile.coverUrl ? 'rounded-full ring-4 ring-white' : undefined}>
+      <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center">
+        <div className={profile.coverUrl ? 'rounded-full bg-white ring-4 ring-white' : undefined}>
           <Avatar profile={profile} size={120} />
         </div>
         <h1 className="mt-4 text-4xl font-bold break-words">{profile.name}</h1>

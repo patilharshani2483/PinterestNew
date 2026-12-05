@@ -21,6 +21,11 @@ export function EditProfileModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+const withScheme = (v: string) => {
+  const t = v.trim();
+  return !t ? '' : /^[a-z][a-z\d+.-]*:/i.test(t) ? t : `https://${t}`;
+};
+
 function Form({ profile, onClose }: { profile: Profile; onClose: () => void }) {
   const toast = useToast();
   const { refreshAuth } = useOwner();
@@ -59,8 +64,19 @@ function Form({ profile, onClose }: { profile: Profile; onClose: () => void }) {
     setBusy(true);
     try {
       const { name, username, bio, avatarUrl, coverUrl, website, requireFollowApproval } = values;
-      const socials = values.socials.filter((s) => s.label.trim() || s.url.trim());
-      await api.updateProfile({ name, username, bio, avatarUrl, coverUrl, website: website || null, socials, requireFollowApproval });
+      const socials = values.socials
+        .map((s) => ({ label: s.label.trim(), url: withScheme(s.url) }))
+        .filter((s) => s.label || s.url);
+      await api.updateProfile({
+        name: name.trim(),
+        username: username.trim(),
+        bio: bio.trim(),
+        avatarUrl,
+        coverUrl,
+        website: withScheme(website) || null,
+        socials,
+        requireFollowApproval,
+      });
       queryCache.invalidate();
       await refreshAuth();
       toast('Profile saved');
@@ -89,36 +105,46 @@ function Form({ profile, onClose }: { profile: Profile; onClose: () => void }) {
           </p>
         )}
 
-        <section>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Cover &amp; Photo</p>
-          <div className="relative h-32 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-fill via-wash to-fill sm:h-36">
-            {values.coverUrl && <img src={mediaUrl(values.coverUrl)} alt="Profile cover" className="size-full object-cover" />}
+        <section className="space-y-3">
+          <p className="text-xs font-semibold tracking-wide text-muted uppercase">Banner image</p>
+          <div className="relative aspect-[16/5] min-h-[120px] w-full overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#f3f3ef] via-[#e9e8e3] to-[#dedcd6]">
+            {values.coverUrl ? (
+              <img src={mediaUrl(values.coverUrl)} alt="Profile banner" className="size-full object-cover object-center" />
+            ) : (
+              <div className="grid size-full place-items-center text-xs font-medium text-muted">
+                Recommended: wide landscape banner
+              </div>
+            )}
             <input
               ref={coverInput}
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
-              aria-label="Cover image"
+              aria-label="Banner image"
               className="sr-only"
               onChange={(e) => {
                 void uploadPic(e.target.files?.[0], 'coverUrl');
                 e.target.value = '';
               }}
             />
-            <div className="absolute right-3 bottom-3 flex gap-2">
+            <div className="absolute right-3 bottom-3 z-10 flex flex-wrap gap-2">
               <Button size="md" variant="white" onClick={() => coverInput.current?.click()} disabled={busy}>
-                <ImagePlus size={16} /> {values.coverUrl ? 'Change cover' : 'Add cover'}
+                <ImagePlus size={16} /> {values.coverUrl ? 'Change banner' : 'Add banner'}
               </Button>
               {values.coverUrl && (
-                <Button size="md" variant="white" onClick={() => setValues((v) => ({ ...v, coverUrl: null }))}>
+                <Button size="md" variant="white" onClick={() => setValues((v) => ({ ...v, coverUrl: null }))} disabled={busy}>
                   Remove
                 </Button>
               )}
             </div>
           </div>
 
-          <div className="-mt-10 flex flex-wrap items-end justify-between gap-3 px-3">
-            <div className="relative rounded-full bg-white ring-4 ring-white">
-              <Avatar profile={values} size={84} />
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-wash/60 p-3.5">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <Avatar profile={values} size={72} />
+              <div className="min-w-0">
+                <p className="font-semibold text-ink">Profile photo</p>
+                <p className="text-xs text-muted">Shown on your profile, Pins, and comments</p>
+              </div>
             </div>
             <input
               ref={avatarInput}
@@ -132,17 +158,19 @@ function Form({ profile, onClose }: { profile: Profile; onClose: () => void }) {
                 e.target.value = '';
               }}
             />
-            <div className="flex items-center gap-2 pt-2">
-              <Button size="md" onClick={() => avatarInput.current?.click()} disabled={busy}>Change photo</Button>
+            <div className="flex shrink-0 items-center gap-2">
+              <Button size="md" variant="dark" onClick={() => avatarInput.current?.click()} disabled={busy}>
+                Change photo
+              </Button>
               {values.avatarUrl && (
-                <Button size="md" variant="ghost" onClick={() => setValues((v) => ({ ...v, avatarUrl: null }))}>
+                <Button size="md" variant="gray" onClick={() => setValues((v) => ({ ...v, avatarUrl: null }))} disabled={busy}>
                   Remove
                 </Button>
               )}
             </div>
           </div>
           {(errors.coverUrl || errors.avatarUrl) && (
-            <p className="mt-2 text-sm text-brand">{errors.coverUrl || errors.avatarUrl}</p>
+            <p className="text-sm text-brand">{errors.coverUrl || errors.avatarUrl}</p>
           )}
         </section>
 

@@ -359,8 +359,8 @@ function parseCookies(req) {
   return out;
 }
 
-function stripHugeDataUrl(val) {
-  return typeof val === 'string' && val.startsWith('data:') && val.length > 1200 ? null : (val ?? null);
+function stripDataUrl(val) {
+  return typeof val === 'string' && val.startsWith('data:') ? null : (val ?? null);
 }
 
 function hydrateFromCookies(req) {
@@ -375,8 +375,8 @@ function hydrateFromCookies(req) {
         store.users[idx] = {
           ...existing,
           ...u,
-          avatarUrl: u.avatarUrl ?? existing.avatarUrl ?? null,
-          coverUrl: u.coverUrl ?? existing.coverUrl ?? null,
+          avatarUrl: u.avatarUrl !== undefined ? (u.avatarUrl ?? (existing.avatarUrl?.startsWith('/media/') ? existing.avatarUrl : null)) : existing.avatarUrl ?? null,
+          coverUrl: u.coverUrl !== undefined ? (u.coverUrl ?? (existing.coverUrl?.startsWith('/media/') ? existing.coverUrl : null)) : existing.coverUrl ?? null,
           baseFollowers: existing.baseFollowers ?? u.baseFollowers ?? u.followers ?? 0,
           baseFollowing: existing.baseFollowing ?? u.baseFollowing ?? u.following ?? 0,
         };
@@ -439,37 +439,61 @@ function buildAccountsCookie(req, user) {
   const { baseFollowers: _bf, baseFollowing: _bf2, ...rest } = user;
   const cleanUser = {
     ...rest,
-    avatarUrl: stripHugeDataUrl(rest.avatarUrl),
-    coverUrl: stripHugeDataUrl(rest.coverUrl),
+    bio: String(rest.bio ?? '').slice(0, 240),
+    avatarUrl: stripDataUrl(rest.avatarUrl),
+    coverUrl: stripDataUrl(rest.coverUrl),
+    socials: Array.isArray(rest.socials) ? rest.socials.slice(0, 5) : [],
   };
   const idx = list.findIndex((x) => x.id === cleanUser.id || x.email.toLowerCase() === cleanUser.email.toLowerCase());
-  if (idx >= 0) list[idx] = cleanUser;
-  else list.push(cleanUser);
-  // Keep latest 4 accounts to stay well within 4KB cookie limit
-  const trimmed = list.slice(-4);
-  return makeCookie(ACCOUNTS_COOKIE, signToken({ users: trimmed }, 60 * 60 * 24 * 365), 60 * 60 * 24 * 365, isHttpsReq(req));
+  if (idx >= 0) list.splice(idx, 1);
+  list.push(cleanUser);
+  let trimmed = list.slice(-3);
+  let token = signToken({ users: trimmed }, 60 * 60 * 24 * 365);
+  while (trimmed.length > 1 && encodeURIComponent(token).length > 3200) {
+    trimmed = trimmed.slice(1);
+    token = signToken({ users: trimmed }, 60 * 60 * 24 * 365);
+  }
+  if (encodeURIComponent(token).length > 3200 && trimmed.length === 1) {
+    trimmed = [{ ...cleanUser, bio: cleanUser.bio.slice(0, 80), socials: cleanUser.socials.slice(0, 2) }];
+    token = signToken({ users: trimmed }, 60 * 60 * 24 * 365);
+  }
+  return makeCookie(ACCOUNTS_COOKIE, token, 60 * 60 * 24 * 365, isHttpsReq(req));
 }
 
 function buildLibraryCookie(req, userId) {
-  const savedIds = [...(store.savesByUser.get(userId) ?? [])].slice(0, 80);
-  const likedIds = [...(store.likesByUser.get(userId) ?? [])].slice(0, 80);
+  let savedIds = [...(store.savesByUser.get(userId) ?? [])].slice(0, 60);
+  let likedIds = [...(store.likesByUser.get(userId) ?? [])].slice(0, 60);
   const followingIds = [...(store.followsByUser.get(userId) ?? [])].slice(0, 80);
-  const boards = store.collections
+  let boards = store.collections
     .filter((b) => b.userId === userId)
-    .slice(0, 20)
+    .slice(0, 12)
     .map(({ id, name, description, isPrivate, coverUrl, projectIds, createdAt, updatedAt }) => ({
       id,
       name,
-      description,
+      description: String(description ?? '').slice(0, 100),
       isPrivate,
-      coverUrl: stripHugeDataUrl(coverUrl),
-      projectIds: projectIds.slice(0, 40),
+      coverUrl: stripDataUrl(coverUrl),
+      projectIds: projectIds.slice(0, 20),
       createdAt,
       updatedAt,
     }));
+  let token = signToken({ uid: userId, savedIds, likedIds, followingIds, boards }, 60 * 60 * 24 * 365);
+  while (encodeURIComponent(token).length > 3200) {
+    if (boards.length > 0 && boards.some((b) => b.projectIds.length > 5)) {
+      boards = boards.map((b) => ({ ...b, projectIds: b.projectIds.slice(0, Math.floor(b.projectIds.length / 2)) }));
+    } else if (savedIds.length > 15 || likedIds.length > 15) {
+      savedIds = savedIds.slice(0, Math.floor(savedIds.length / 2));
+      likedIds = likedIds.slice(0, Math.floor(likedIds.length / 2));
+    } else if (boards.length > 3) {
+      boards = boards.slice(0, Math.floor(boards.length / 2));
+    } else {
+      break;
+    }
+    token = signToken({ uid: userId, savedIds, likedIds, followingIds, boards }, 60 * 60 * 24 * 365);
+  }
   return makeCookie(
     LIBRARY_COOKIE,
-    signToken({ uid: userId, savedIds, likedIds, followingIds, boards }, 60 * 60 * 24 * 365),
+    token,
     60 * 60 * 24 * 365,
     isHttpsReq(req),
   );
@@ -486,7 +510,7 @@ function buildCommentsCookie(req) {
       id: c.author?.id ?? c.userId,
       username: c.author?.username ?? 'user',
       name: c.author?.name ?? 'User',
-      avatarUrl: stripHugeDataUrl(c.author?.avatarUrl),
+      avatarUrl: stripDataUrl(c.author?.avatarUrl),
     },
     createdAt: c.createdAt,
     updatedAt: c.updatedAt,
@@ -588,7 +612,12 @@ function publicUserView(u) {
 }
 
 function sendJson(res, status, payload, extraHeaders = {}) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders });
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Vercel-Stateless': '1',
+    ...extraHeaders,
+  });
   res.end(JSON.stringify(payload));
 }
 
@@ -1373,8 +1402,17 @@ export default async function handler(req, res) {
     if (req.method === 'PUT') {
       if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
       const body = await readJsonBody(req);
+      if (body.username !== undefined) {
+        const nextUsername = String(body.username).trim();
+        if (!/^[a-z0-9_.-]{2,30}$/i.test(nextUsername)) {
+          return fail(res, 400, 'VALIDATION_ERROR', 'Use 2-30 letters, numbers, dots, dashes or underscores');
+        }
+        if (store.users.some((x) => x.id !== viewer.id && x.username.toLowerCase() === nextUsername.toLowerCase())) {
+          return fail(res, 409, 'CONFLICT', 'Username is already taken');
+        }
+        viewer.username = nextUsername;
+      }
       if (body.name !== undefined) viewer.name = String(body.name).trim() || viewer.name;
-      if (body.username !== undefined) viewer.username = String(body.username).trim() || viewer.username;
       if (body.bio !== undefined) viewer.bio = String(body.bio).trim();
       if (body.website !== undefined) viewer.website = body.website || null;
       if (body.avatarUrl !== undefined) viewer.avatarUrl = body.avatarUrl;
@@ -1382,6 +1420,10 @@ export default async function handler(req, res) {
       if (Array.isArray(body.socials)) viewer.socials = body.socials;
       if (Array.isArray(body.interests)) viewer.interests = body.interests;
       if (body.requireFollowApproval !== undefined) viewer.requireFollowApproval = Boolean(body.requireFollowApproval);
+      const updatedCreator = store.toCreator(viewer);
+      for (const p of store.projects) if (p.userId === viewer.id) p.creator = updatedCreator;
+      for (const b of store.collections) if (b.userId === viewer.id) b.creator = updatedCreator;
+      for (const c of store.comments) if (c.userId === viewer.id) c.author = updatedCreator;
       return ok(res, publicUserView(viewer), undefined, 200, {
         'Set-Cookie': buildAccountsCookie(req, viewer),
       });
