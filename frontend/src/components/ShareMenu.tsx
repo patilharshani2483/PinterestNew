@@ -1,18 +1,50 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence } from 'framer-motion';
-import { Check, Copy, ExternalLink, FileText, Image as ImageIcon, Link2, Lock, Mail, MessageCircle, Share, Smartphone, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  Image as ImageIcon,
+  Link2,
+  Lock,
+  Mail,
+  MessageCircle,
+  Search,
+  Share,
+  Smartphone,
+  UserPlus,
+  X,
+} from 'lucide-react';
 import { useToast } from '@/context/ToastContext';
+import { useEscape, useIsMobile, useScrollLock } from '@/hooks';
 import { api, mediaUrl } from '@/services/api';
+import type { Project, PublicUser } from '@/types';
 import { cn, domainOf, plural } from '@/utils';
+import { Avatar } from './Avatar';
 import { IconButton } from './Button';
-import { Modal } from './Modal';
 import { Spinner } from './States';
 
 export interface CopyLinkPreview {
   title?: string;
   description?: string;
   image?: string | null;
+}
+
+interface SlideItem {
+  id: string;
+  path: string;
+  title: string;
+  description: string;
+  image: string | null;
+  price: string | null;
+  category?: string;
+  productUrl: string | null;
+  subtitle?: string;
+  sharesCount: number;
+  isPrivate: boolean;
 }
 
 interface Props {
@@ -28,6 +60,7 @@ interface Props {
   badge?: string;
   sharesCount?: number;
   isPrivate?: boolean;
+  gallery?: Project[];
   tone?: 'plain' | 'white';
   size?: 'sm' | 'md';
   className?: string;
@@ -106,6 +139,7 @@ export function ShareMenu({
   badge,
   sharesCount: initialShares = 0,
   isPrivate: initialPrivate = false,
+  gallery,
   tone = 'plain',
   size = 'md',
   className,
@@ -113,26 +147,26 @@ export function ShareMenu({
   onShared,
 }: Props) {
   const ref = useRef<HTMLButtonElement>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const mobile = useIsMobile();
   const [open, setOpenState] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const [loadingFresh, setLoadingFresh] = useState(false);
-  const [liveData, setLiveData] = useState<{
-    title: string;
-    description: string;
-    image: string | null;
-    price: string | null;
-    category?: string;
-    productUrl: string | null;
-    subtitle?: string;
-    sharesCount: number;
-    isPrivate: boolean;
-  } | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [extraSlides, setExtraSlides] = useState<SlideItem[]>([]);
+  const [creators, setCreators] = useState<PublicUser[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [creatorQuery, setCreatorQuery] = useState('');
+  const [liveData, setLiveData] = useState<Omit<SlideItem, 'id' | 'path'> | null>(null);
   const copy = useCopyLink();
   const toast = useToast();
 
+  useEscape(open, () => setOpen(false));
+  useScrollLock(open);
+
   useEffect(() => {
-    setImgFailed(false);
+    setFailedSlides({});
   }, [image, liveData?.image]);
 
   useEffect(() => {
@@ -142,35 +176,75 @@ export function ShareMenu({
   }, [copied]);
 
   useEffect(() => {
-    if (!open || !projectId) return;
+    if (!open) return;
+    setActiveIdx(0);
+    setSearchOpen(false);
+    setCreatorQuery('');
     let active = true;
-    setLoadingFresh(true);
-    void api
-      .project(projectId)
-      .then((fresh) => {
-        if (!active) return;
-        setLiveData({
-          title: fresh.title,
-          description: fresh.description,
-          image: fresh.image?.url ?? null,
-          price: fresh.price ?? null,
-          category: category || fresh.category,
-          productUrl: fresh.websiteUrl ?? fresh.demoUrl ?? productUrl ?? null,
-          subtitle: fresh.creator ? `${fresh.creator.name} (@${fresh.creator.username})` : subtitle,
-          sharesCount: fresh.sharesCount ?? initialShares,
-          isPrivate: Boolean(fresh.isPrivate),
+
+    const toSlide = (p: Project): SlideItem => ({
+      id: p.id,
+      path: `/pin/${p.id}`,
+      title: p.title,
+      description: p.description ?? '',
+      image: p.image?.url ?? null,
+      price: p.price ?? null,
+      category: p.category,
+      productUrl: p.websiteUrl ?? p.demoUrl ?? null,
+      subtitle: p.creator ? `${p.creator.name} (@${p.creator.username})` : undefined,
+      sharesCount: p.sharesCount ?? 0,
+      isPrivate: Boolean(p.isPrivate),
+    });
+
+    if (projectId) {
+      setLoadingFresh(true);
+      void Promise.all([
+        api.project(projectId).catch(() => null),
+        api.related(projectId).catch(() => []),
+      ])
+        .then(([fresh, rel]) => {
+          if (!active) return;
+          if (fresh) {
+            setLiveData({
+              title: fresh.title,
+              description: fresh.description,
+              image: fresh.image?.url ?? null,
+              price: fresh.price ?? null,
+              category: category || fresh.category,
+              productUrl: fresh.websiteUrl ?? fresh.demoUrl ?? productUrl ?? null,
+              subtitle: fresh.creator ? `${fresh.creator.name} (@${fresh.creator.username})` : subtitle,
+              sharesCount: fresh.sharesCount ?? initialShares,
+              isPrivate: Boolean(fresh.isPrivate),
+            });
+          }
+          const relatedList = (rel ?? []).filter((p) => p.id !== projectId && !p.isPrivate).slice(0, 7).map(toSlide);
+          setExtraSlides(relatedList);
+        })
+        .finally(() => {
+          if (active) setLoadingFresh(false);
         });
+    } else if (gallery && gallery.length > 0) {
+      setExtraSlides(gallery.filter((p) => !p.isPrivate).slice(0, 7).map(toSlide));
+    } else {
+      void api
+        .projects({ limit: 7, sort: 'trending' })
+        .then((res) => {
+          if (active) setExtraSlides(res.items.filter((p) => !p.isPrivate).slice(0, 6).map(toSlide));
+        })
+        .catch(() => undefined);
+    }
+
+    void api
+      .recommendedCreators()
+      .then((list) => {
+        if (active) setCreators(list);
       })
-      .catch(() => {
-        // Keep initial props if background refresh fails.
-      })
-      .finally(() => {
-        if (active) setLoadingFresh(false);
-      });
+      .catch(() => undefined);
+
     return () => {
       active = false;
     };
-  }, [open, projectId, category, productUrl, subtitle, initialShares]);
+  }, [open, projectId, gallery, category, productUrl, subtitle, initialShares]);
 
   const setOpen = (next: boolean) => {
     setOpenState(next);
@@ -179,17 +253,39 @@ export function ShareMenu({
   };
   const close = () => setOpen(false);
 
-  const activeTitle = liveData?.title ?? title;
-  const activeDescription = liveData?.description ?? description ?? '';
-  const activeImage = liveData?.image !== undefined ? liveData.image : (image ?? null);
-  const activePrice = liveData?.price !== undefined ? liveData.price : (price ?? null);
-  const activeCategory = liveData?.category ?? category;
-  const activeProductUrl = liveData?.productUrl !== undefined ? liveData.productUrl : (productUrl ?? null);
-  const activeSubtitle = liveData?.subtitle ?? subtitle;
-  const activeSharesCount = liveData?.sharesCount ?? initialShares;
-  const activePrivate = liveData?.isPrivate ?? initialPrivate;
+  const primarySlide: SlideItem = {
+    id: projectId ?? path,
+    path,
+    title: liveData?.title ?? title,
+    description: liveData?.description ?? description ?? '',
+    image: liveData?.image !== undefined ? liveData.image : (image ?? null),
+    price: liveData?.price !== undefined ? liveData.price : (price ?? null),
+    category: liveData?.category ?? category,
+    productUrl: liveData?.productUrl !== undefined ? liveData.productUrl : (productUrl ?? null),
+    subtitle: liveData?.subtitle ?? subtitle,
+    sharesCount: liveData?.sharesCount ?? initialShares,
+    isPrivate: liveData?.isPrivate ?? initialPrivate,
+  };
 
-  const fullUrl = location.origin + path;
+  const slides: SlideItem[] = [
+    primarySlide,
+    ...extraSlides.filter((s) => s.id !== primarySlide.id && s.image !== primarySlide.image),
+  ];
+  const current = slides[activeIdx] ?? primarySlide;
+
+  const activeTitle = current.title;
+  const activeDescription = current.description;
+  const activeImage = current.image;
+  const activePrice = current.price;
+  const activeCategory = current.category;
+  const activeProductUrl = current.productUrl;
+  const activeSubtitle = current.subtitle;
+  const activeSharesCount = current.sharesCount;
+  const activePrivate = current.isPrivate;
+  const activePath = current.path;
+  const activeProjectId = current === primarySlide ? projectId : current.id;
+
+  const fullUrl = location.origin + activePath;
   const snippet = summarize(activeDescription);
   const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(location.origin);
 
@@ -220,27 +316,36 @@ export function ShareMenu({
     ? `https://wa.me/?text=${encodedWhatsapp}`
     : `https://web.whatsapp.com/send?text=${encodedWhatsapp}`;
 
+  const selectSlide = (idx: number) => {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    setActiveIdx(clamped);
+    const el = sliderRef.current?.children[clamped] as HTMLElement | undefined;
+    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+
   const trackShare = (channel: 'whatsapp' | 'copy' | 'facebook' | 'telegram' | 'x' | 'linkedin' | 'email' | 'native') => {
-    if (!projectId) return;
+    if (!activeProjectId || !activePath.startsWith('/pin/')) return;
     void api
-      .sharePin(projectId, channel)
+      .sharePin(activeProjectId, channel)
       .then((res) => {
-        setLiveData((prev) =>
-          prev
-            ? { ...prev, sharesCount: res.sharesCount }
-            : {
-                title: activeTitle,
-                description: activeDescription,
-                image: activeImage,
-                price: activePrice,
-                category: activeCategory,
-                productUrl: activeProductUrl,
-                subtitle: activeSubtitle,
-                sharesCount: res.sharesCount,
-                isPrivate: activePrivate,
-              },
-        );
-        onShared?.(res.sharesCount);
+        if (activeIdx === 0) {
+          setLiveData((prev) =>
+            prev
+              ? { ...prev, sharesCount: res.sharesCount }
+              : {
+                  title: primarySlide.title,
+                  description: primarySlide.description,
+                  image: primarySlide.image,
+                  price: primarySlide.price,
+                  category: primarySlide.category,
+                  productUrl: primarySlide.productUrl,
+                  subtitle: primarySlide.subtitle,
+                  sharesCount: res.sharesCount,
+                  isPrivate: primarySlide.isPrivate,
+                },
+          );
+          onShared?.(res.sharesCount);
+        }
       })
       .catch(() => {
         // Non-blocking analytics call.
@@ -248,7 +353,7 @@ export function ShareMenu({
   };
 
   const handleCopyLink = async (closeAfter = false) => {
-    if (await copy(path, { title: activeTitle, description: activeDescription, image: activeImage })) {
+    if (await copy(activePath, { title: activeTitle, description: activeDescription, image: activeImage })) {
       setCopied(true);
       trackShare('copy');
       if (closeAfter) close();
@@ -313,6 +418,329 @@ export function ShareMenu({
     }
   };
 
+  const filteredCreators = creatorQuery.trim()
+    ? creators.filter((c) => `${c.name} ${c.username}`.toLowerCase().includes(creatorQuery.trim().toLowerCase()))
+    : creators;
+
+  const sheetContent = (
+    <div className="flex flex-col">
+      {/* Top grab handle on mobile + subtle close/title bar */}
+      <div className="flex items-center justify-between px-4 pt-3 pb-2 sm:px-6 sm:pt-5">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-bold text-ink sm:text-base">
+            Share {activePath.startsWith('/pin/') ? 'Pin' : badge ?? 'Pin'}
+          </span>
+          {activeSharesCount > 0 && (
+            <span className="rounded-full bg-fill px-2 py-0.5 text-[11px] font-semibold text-muted">
+              {plural(activeSharesCount, 'share')}
+            </span>
+          )}
+          {loadingFresh && <Spinner />}
+        </div>
+        <IconButton label="Close share modal" size="sm" onClick={close}>
+          <X size={20} />
+        </IconButton>
+      </div>
+
+      {/* Horizontal Pinterest-style Image Slider with peeking adjacent Pins */}
+      <div className="group/slider relative mt-1">
+        <div
+          ref={sliderRef}
+          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-6 py-2 sm:px-8"
+        >
+          {slides.map((slide, idx) => {
+            const selected = idx === activeIdx;
+            const broken = failedSlides[slide.id];
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => selectSlide(idx)}
+                aria-label={`Select ${slide.title} to share`}
+                aria-pressed={selected}
+                className={cn(
+                  'relative aspect-[3/4] w-[66%] max-w-[240px] shrink-0 snap-center overflow-hidden rounded-[22px] bg-fill text-left transition-all sm:w-[54%] sm:max-w-[230px]',
+                  selected
+                    ? 'ring-3 ring-ink ring-offset-2 ring-offset-white shadow-md'
+                    : 'opacity-85 hover:opacity-100',
+                )}
+              >
+                {slide.image && !broken ? (
+                  <img
+                    src={mediaUrl(slide.image)}
+                    alt={slide.title}
+                    onError={() => setFailedSlides((m) => ({ ...m, [slide.id]: true }))}
+                    className="size-full object-cover object-center"
+                  />
+                ) : (
+                  <span className="grid size-full place-items-center bg-fill text-muted">
+                    <ImageIcon size={32} />
+                  </span>
+                )}
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
+                <span className="absolute right-11 bottom-2.5 left-3 truncate text-xs font-semibold text-white">
+                  {slide.title}
+                </span>
+                {slide.price && (
+                  <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-bold text-ink shadow-xs">
+                    {slide.price}
+                  </span>
+                )}
+                <span
+                  className={cn(
+                    'absolute right-2.5 bottom-2.5 grid size-7 place-items-center rounded-lg border transition-colors',
+                    selected
+                      ? 'border-white bg-[#7c8cff] text-white shadow-sm'
+                      : 'border-white/70 bg-black/40 text-transparent',
+                  )}
+                >
+                  <Check size={16} strokeWidth={3} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {slides.length > 1 && activeIdx > 0 && (
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => selectSlide(activeIdx - 1)}
+            className="absolute top-1/2 left-2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
+          >
+            <ChevronLeft size={20} />
+          </button>
+        )}
+        {slides.length > 1 && activeIdx < slides.length - 1 && (
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => selectSlide(activeIdx + 1)}
+            className="absolute top-1/2 right-2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
+          >
+            <ChevronRight size={20} />
+          </button>
+        )}
+      </div>
+
+      {/* Pagination dots */}
+      {slides.length > 1 && (
+        <div className="mt-1 flex items-center justify-center gap-1.5" role="tablist" aria-label="Preview slides">
+          {slides.slice(0, 8).map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-label={`Slide ${i + 1}`}
+              aria-selected={i === activeIdx}
+              onClick={() => selectSlide(i)}
+              className={cn(
+                'h-2 rounded-full transition-all',
+                i === activeIdx ? 'w-4 bg-ink' : 'w-2 bg-line hover:bg-outline',
+              )}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="space-y-4 px-4 pt-3 pb-5 sm:px-6 sm:pb-6">
+        {activePrivate && (
+          <div className="flex items-start gap-2 rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-xs text-brand-dark">
+            <Lock size={15} className="mt-0.5 shrink-0" />
+            <span>This Pin is private. Only you can view it, and social link preview cards are disabled for private posts.</span>
+          </div>
+        )}
+
+        {/* Quick Creators / People Share Row ("Share Pin link") */}
+        <div>
+          <p className="mb-2.5 text-sm font-bold text-ink">Share {activePath.startsWith('/pin/') ? 'Pin' : badge ?? ''} link</p>
+          <div className="no-scrollbar flex items-start gap-4 overflow-x-auto pb-1">
+            {filteredCreators.slice(0, 6).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={async () => {
+                  await copy(activePath, { title: activeTitle, description: activeDescription, image: activeImage });
+                  toast(`Link copied to share with ${c.name}`, { image: activeImage ?? undefined });
+                  trackShare('copy');
+                }}
+                className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center"
+              >
+                <span className="rounded-full ring-2 ring-transparent transition-all hover:ring-ink/20">
+                  <Avatar profile={c} size={52} />
+                </span>
+                <span className="line-clamp-2 w-full text-xs leading-tight font-medium text-ink">{c.name}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center"
+            >
+              <span className={cn('grid size-[52px] place-items-center rounded-full transition-colors', searchOpen ? 'bg-ink text-white' : 'bg-fill text-ink hover:bg-fill-hover')}>
+                <UserPlus size={22} />
+              </span>
+              <span className="text-xs font-medium text-ink">Search</span>
+            </button>
+          </div>
+
+          {searchOpen && (
+            <label className="mt-2.5 flex h-10 items-center gap-2 rounded-full border border-line bg-wash px-3.5 focus-within:border-[#0084ff] focus-within:bg-white">
+              <Search size={16} className="shrink-0 text-muted" />
+              <input
+                value={creatorQuery}
+                onChange={(e) => setCreatorQuery(e.target.value)}
+                placeholder="Search creators..."
+                className="min-w-0 flex-1 bg-transparent text-sm"
+                autoFocus
+              />
+              {creatorQuery && (
+                <button type="button" onClick={() => setCreatorQuery('')} className="text-xs font-semibold text-muted hover:text-ink">
+                  Clear
+                </button>
+              )}
+            </label>
+          )}
+        </div>
+
+        {/* Share App Icons Strip (WhatsApp, Copy Link, Copy Photo, Telegram, Facebook, X, Email, More) */}
+        <div className="border-t border-line pt-3.5">
+          <div className="no-scrollbar flex gap-3.5 overflow-x-auto pb-1 sm:justify-between">
+            <AppIcon
+              label="WhatsApp"
+              bg="#25D366"
+              href={whatsappHref}
+              onClick={() => {
+                trackShare('whatsapp');
+                close();
+              }}
+            >
+              <MessageCircle size={26} strokeWidth={2.2} className="text-white" />
+            </AppIcon>
+
+            <AppIcon
+              label={copied ? 'Copied!' : 'Copy link'}
+              bg={copied ? '#211922' : '#e5e5e0'}
+              onClick={() => void handleCopyLink(false)}
+            >
+              {copied ? <Check size={24} className="text-white" /> : <Link2 size={24} className="text-ink" />}
+            </AppIcon>
+
+            {activeImage && !failedSlides[current.id] && (
+              <AppIcon
+                label="Copy photo"
+                bg="#f1f1ec"
+                onClick={() => void handleCopyPhoto()}
+              >
+                <ImageIcon size={24} className="text-ink" />
+              </AppIcon>
+            )}
+
+            <AppIcon
+              label="Telegram"
+              bg="#229ED9"
+              href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTelegramText}`}
+              onClick={() => {
+                trackShare('telegram');
+                close();
+              }}
+            >
+              <span className="text-sm font-extrabold text-white">TG</span>
+            </AppIcon>
+
+            <AppIcon
+              label="Facebook"
+              bg="#1877f2"
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+              onClick={() => {
+                trackShare('facebook');
+                close();
+              }}
+            >
+              <span className="text-xl font-extrabold text-white">f</span>
+            </AppIcon>
+
+            <AppIcon
+              label="X"
+              bg="#111111"
+              href={`https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`}
+              onClick={() => {
+                trackShare('x');
+                close();
+              }}
+            >
+              <span className="text-lg font-extrabold text-white">X</span>
+            </AppIcon>
+
+            <AppIcon
+              label="Email"
+              bg="#f1f1ec"
+              href={`mailto:?subject=${encodedTitle}&body=${encodedWhatsapp}`}
+              onClick={() => {
+                trackShare('email');
+                close();
+              }}
+            >
+              <Mail size={23} className="text-ink" />
+            </AppIcon>
+
+            {'share' in navigator && (
+              <AppIcon
+                label="More"
+                bg="#e5e5e0"
+                onClick={() => void handleNativeShare()}
+              >
+                <Smartphone size={23} className="text-ink" />
+              </AppIcon>
+            )}
+          </div>
+        </div>
+
+        {/* Compact WhatsApp / Link Preview Summary */}
+        <div className="rounded-2xl border border-[#cde8d5] bg-[#eefcf0] p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold tracking-wide text-[#128c7e] uppercase">WhatsApp &amp; Link Preview</span>
+            <button
+              type="button"
+              onClick={() => void handleCopyWithDetails()}
+              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-ink shadow-2xs hover:bg-wash"
+            >
+              <FileText size={12} /> Copy details
+            </button>
+          </div>
+          <div className="mt-2 flex items-center gap-2.5 overflow-hidden rounded-xl border border-black/10 bg-white p-2">
+            <img
+              src={activeImage && !failedSlides[current.id] ? mediaUrl(activeImage) : '/og-fallback.png'}
+              alt={activeTitle}
+              onError={() => setFailedSlides((m) => ({ ...m, [current.id]: true }))}
+              className="size-14 shrink-0 rounded-lg bg-fill object-cover object-center"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="line-clamp-1 text-xs font-bold text-ink">
+                {activePrice ? `${activeTitle} · ${activePrice}` : activeTitle}
+              </p>
+              <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+                {snippet || 'Discover and save ideas on Pinterest.'}
+              </p>
+              <div className="mt-0.5 flex items-center gap-2 text-[10px] font-medium text-[#128c7e]">
+                <span className="truncate">{location.host}</span>
+                {activeProductUrl && (
+                  <a href={activeProductUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-0.5 text-ink hover:underline">
+                    <ExternalLink size={10} /> {domainOf(activeProductUrl)}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+          {isLocalhost && (
+            <p className="mt-1.5 text-[10px] leading-snug text-muted">
+              On <code className="rounded bg-white px-1">localhost</code>, use <strong>Copy photo</strong> or test on your Vercel URL for WhatsApp OG card images.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <IconButton
@@ -331,231 +759,52 @@ export function ShareMenu({
       {createPortal(
         <AnimatePresence>
           {open && (
-            <Modal label={`Share ${activeTitle}`} onClose={close} className="max-h-[90dvh] max-w-[540px] overflow-y-auto p-4 sm:p-6">
-              <div className="flex items-center justify-between gap-3 pb-4">
-                <div>
-                  <h2 className="text-xl font-bold text-ink">Share {badge ?? 'Pin'}</h2>
-                  <p className="text-xs text-muted">
-                    {activeSharesCount > 0 ? `${plural(activeSharesCount, 'share')} · ` : ''}
-                    Preview how this post appears when shared
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  {loadingFresh && <Spinner />}
-                  <IconButton label="Close share modal" size="sm" onClick={close}>
-                    <X size={20} />
-                  </IconButton>
-                </div>
-              </div>
-
-              {activePrivate && (
-                <div className="mb-4 flex items-start gap-2 rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-xs text-brand-dark">
-                  <Lock size={15} className="mt-0.5 shrink-0" />
-                  <span>This Pin is private. Only you can view it, and social link preview cards are disabled for private posts.</span>
-                </div>
-              )}
-
-              {/* Rich Product / Link Preview Card */}
-              <div className="overflow-hidden rounded-3xl border border-line bg-wash/50">
-                <div className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-start">
-                  {activeImage && !imgFailed ? (
-                    <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl bg-fill/40 sm:aspect-auto sm:h-32 sm:w-28">
-                      <img
-                        src={mediaUrl(activeImage)}
-                        alt={activeTitle}
-                        onError={() => setImgFailed(true)}
-                        className="size-full object-cover object-center"
-                      />
-                    </div>
-                  ) : (
-                    <div className="grid h-36 w-full shrink-0 place-items-center rounded-2xl bg-fill text-muted sm:size-28">
-                      <ImageIcon size={28} />
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                      {activeCategory && (
-                        <span className="rounded-full bg-fill px-2.5 py-0.5 text-[11px] font-semibold text-ink">{activeCategory}</span>
-                      )}
-                      {activePrice && (
-                        <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-dark">{activePrice}</span>
-                      )}
-                      {!activeCategory && badge && (
-                        <span className="rounded-full bg-fill px-2.5 py-0.5 text-[11px] font-semibold text-ink">{badge}</span>
-                      )}
-                    </div>
-                    <h3 className="line-clamp-2 text-base leading-snug font-bold text-ink">{activeTitle}</h3>
-                    {activeSubtitle && <p className="mt-0.5 truncate text-xs font-medium text-muted">{activeSubtitle}</p>}
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {snippet || 'No description provided for this post.'}
-                    </p>
-                    {activeProductUrl && (
-                      <a
-                        href={activeProductUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-1.5 inline-flex max-w-full items-center gap-1 text-xs font-semibold text-ink hover:underline"
-                      >
-                        <ExternalLink size={12} className="shrink-0" />
-                        <span className="truncate">{domainOf(activeProductUrl)}</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 border-t border-line bg-white px-3.5 py-2.5">
-                  <Link2 size={15} className="shrink-0 text-muted" />
-                  <span className="min-w-0 flex-1 truncate text-xs font-medium text-muted">{fullUrl}</span>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyLink(false)}
-                    className={cn(
-                      'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
-                      copied ? 'bg-ink text-white' : 'bg-fill text-ink hover:bg-fill-hover',
-                    )}
-                  >
-                    {copied ? <Check size={14} strokeWidth={2.6} /> : <Copy size={14} />}
-                    {copied ? 'Copied' : 'Copy Link'}
-                  </button>
-                </div>
-              </div>
-
-              {/* WhatsApp Message & Open Graph Link Preview */}
-              <div className="mt-3 rounded-2xl border border-[#cde8d5] bg-[#e9fbe9] p-3">
-                <p className="mb-2 text-[11px] font-bold tracking-wide text-[#128c7e] uppercase">WhatsApp Preview</p>
-                <div className="overflow-hidden rounded-xl border border-black/10 bg-white">
-                  <div className="flex items-center gap-2.5 p-2">
-                    <img
-                      src={activeImage && !imgFailed ? mediaUrl(activeImage) : '/og-fallback.png'}
-                      alt={activeTitle}
-                      onError={() => setImgFailed(true)}
-                      className="size-16 shrink-0 rounded-lg bg-fill object-cover object-center"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 text-xs font-bold text-ink">
-                        {activePrice ? `${activeTitle} · ${activePrice}` : activeTitle}
-                      </p>
-                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted">
-                        {snippet || 'Discover and save ideas on Pinterest.'}
-                      </p>
-                      <p className="mt-0.5 truncate text-[10px] font-medium text-[#128c7e]">{location.host}</p>
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-2 max-h-24 overflow-y-auto text-xs leading-relaxed break-words whitespace-pre-wrap text-ink">{whatsappMessage}</p>
-              </div>
-
-              {isLocalhost && (
-                <p className="mt-2 text-[11px] leading-snug text-muted">
-                  Local mode (<code className="rounded bg-fill px-1">localhost</code>): WhatsApp image link previews load automatically when accessed via a public HTTPS URL or tunnel. Use <strong>Copy photo</strong> below to paste the image directly into chat.
-                </p>
-              )}
-
-              {/* Primary CTA Row */}
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    trackShare('whatsapp');
-                    close();
-                  }}
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 text-[15px] font-bold text-white shadow-xs transition-transform hover:bg-[#1ebe5d] active:scale-[0.98]"
+            mobile ? (
+              <div className="fixed inset-0 z-[70] flex flex-col justify-end">
+                <motion.div
+                  className="fixed inset-0 bg-black/55"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={close}
+                />
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`Share ${activeTitle}`}
+                  className="relative z-10 max-h-[90dvh] w-full overflow-y-auto overscroll-contain rounded-t-[32px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none"
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  exit={{ y: '100%' }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 40 }}
                 >
-                  <MessageCircle size={20} strokeWidth={2.4} />
-                  Share on WhatsApp
-                </a>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyLink(false)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-ink px-4 text-[15px] font-bold text-white transition-transform hover:bg-black/85 active:scale-[0.98]"
+                  <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line" />
+                  {sheetContent}
+                </motion.div>
+              </div>
+            ) : (
+              <motion.div
+                className="fixed inset-0 z-[70] flex overflow-y-auto overscroll-contain bg-black/60 p-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                onPointerDown={(e) => e.target === e.currentTarget && close()}
+              >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`Share ${activeTitle}`}
+                  className="m-auto max-h-[90dvh] w-full max-w-[500px] overflow-y-auto rounded-[32px] bg-white shadow-2xl outline-none"
+                  initial={{ scale: 0.95, y: 12 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                 >
-                  {copied ? <Check size={18} strokeWidth={2.6} /> : <Link2 size={18} />}
-                  {copied ? 'Link Copied' : 'Copy Share Link'}
-                </button>
-              </div>
-
-              {/* Secondary Utilities + Social Channels */}
-              <div className="mt-4 border-t border-line pt-4">
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] gap-2">
-                  {'share' in navigator && (
-                    <ShareTile label="More" onClick={() => void handleNativeShare()}>
-                      <Smartphone size={20} />
-                    </ShareTile>
-                  )}
-                  <ShareTile
-                    label="Telegram"
-                    href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTelegramText}`}
-                    onClick={() => {
-                      trackShare('telegram');
-                      close();
-                    }}
-                  >
-                    <Dot color="#229ED9" letter="TG" />
-                  </ShareTile>
-                  <ShareTile
-                    label="Facebook"
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
-                    onClick={() => {
-                      trackShare('facebook');
-                      close();
-                    }}
-                  >
-                    <Dot color="#1877f2" letter="f" />
-                  </ShareTile>
-                  <ShareTile
-                    label="X"
-                    href={`https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`}
-                    onClick={() => {
-                      trackShare('x');
-                      close();
-                    }}
-                  >
-                    <Dot color="#000" letter="X" />
-                  </ShareTile>
-                  <ShareTile
-                    label="LinkedIn"
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-                    onClick={() => {
-                      trackShare('linkedin');
-                      close();
-                    }}
-                  >
-                    <Dot color="#0a66c2" letter="in" />
-                  </ShareTile>
-                  <ShareTile
-                    label="Email"
-                    href={`mailto:?subject=${encodedTitle}&body=${encodedWhatsapp}`}
-                    onClick={() => {
-                      trackShare('email');
-                      close();
-                    }}
-                  >
-                    <Mail size={20} />
-                  </ShareTile>
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyWithDetails()}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-fill px-3 py-2 text-xs font-semibold text-ink hover:bg-fill-hover"
-                  >
-                    <FileText size={15} /> Copy details &amp; link
-                  </button>
-                  {activeImage && !imgFailed && (
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyPhoto()}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-fill px-3 py-2 text-xs font-semibold text-ink hover:bg-fill-hover"
-                    >
-                      <ImageIcon size={15} /> Copy photo
-                    </button>
-                  )}
-                </div>
-              </div>
-            </Modal>
+                  {sheetContent}
+                </motion.div>
+              </motion.div>
+            )
           )}
         </AnimatePresence>,
         document.body,
@@ -564,37 +813,41 @@ export function ShareMenu({
   );
 }
 
-function ShareTile({
+function AppIcon({
   label,
+  bg,
   children,
   href,
   onClick,
 }: {
   label: string;
+  bg: string;
   children: React.ReactNode;
   href?: string;
   onClick?: () => void;
 }) {
-  const cls =
-    'flex flex-col items-center justify-center gap-1.5 rounded-2xl p-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-wash';
+  const inner = (
+    <>
+      <span
+        className="grid size-13 shrink-0 place-items-center rounded-2xl shadow-2xs transition-transform active:scale-95 sm:size-14"
+        style={{ background: bg }}
+      >
+        {children}
+      </span>
+      <span className="max-w-16 truncate text-[11px] font-semibold text-ink">{label}</span>
+    </>
+  );
+  const cls = 'flex shrink-0 flex-col items-center gap-1.5 text-center transition-opacity hover:opacity-85';
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={cls} onClick={onClick}>
-        <span className="grid size-10 place-items-center rounded-full bg-fill">{children}</span>
-        <span className="truncate">{label}</span>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>
+        {inner}
       </a>
     );
   }
   return (
     <button type="button" className={cls} onClick={onClick}>
-      <span className="grid size-10 place-items-center rounded-full bg-fill">{children}</span>
-      <span className="truncate">{label}</span>
+      {inner}
     </button>
   );
 }
-
-const Dot = ({ color, letter }: { color: string; letter: string }) => (
-  <span className="grid size-6 place-items-center rounded-full text-[11px] font-bold text-white" style={{ background: color }} aria-hidden>
-    {letter}
-  </span>
-);

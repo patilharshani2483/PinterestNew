@@ -80,6 +80,7 @@ export function BoardPage() {
               image={board.coverUrl ?? ordered?.[0]?.image.url}
               subtitle={ordered ? plural(ordered.length, 'Pin') : undefined}
               badge="Board"
+              gallery={ordered}
             />
           </div>
         )}
