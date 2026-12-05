@@ -424,8 +424,8 @@ export function ShareMenu({
 
   const sheetContent = (
     <div className="flex flex-col">
-      {/* Top grab handle on mobile + subtle close/title bar */}
-      <div className="flex items-center justify-between px-4 pt-3 pb-2 sm:px-6 sm:pt-5">
+      {/* Subtle title & close bar */}
+      <div className="flex items-center justify-between px-4 pt-2.5 pb-1 sm:px-5 sm:pt-4">
         <div className="flex items-center gap-2">
           <span className="text-sm font-bold text-ink sm:text-base">
             Share {activePath.startsWith('/pin/') ? 'Pin' : badge ?? 'Pin'}
@@ -438,15 +438,15 @@ export function ShareMenu({
           {loadingFresh && <Spinner />}
         </div>
         <IconButton label="Close share modal" size="sm" onClick={close}>
-          <X size={20} />
+          <X size={18} />
         </IconButton>
       </div>
 
       {/* Horizontal Pinterest-style Image Slider with peeking adjacent Pins */}
-      <div className="group/slider relative mt-1">
+      <div className="group/slider relative">
         <div
           ref={sliderRef}
-          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-6 py-2 sm:px-8"
+          className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-smooth px-4 py-1.5 sm:px-5"
         >
           {slides.map((slide, idx) => {
             const selected = idx === activeIdx;
@@ -459,9 +459,9 @@ export function ShareMenu({
                 aria-label={`Select ${slide.title} to share`}
                 aria-pressed={selected}
                 className={cn(
-                  'relative aspect-[3/4] w-[66%] max-w-[240px] shrink-0 snap-center overflow-hidden rounded-[22px] bg-fill text-left transition-all sm:w-[54%] sm:max-w-[230px]',
+                  'relative h-[205px] w-[58%] max-w-[180px] shrink-0 snap-center overflow-hidden rounded-[20px] bg-fill text-left transition-all sm:h-[205px] sm:w-[164px]',
                   selected
-                    ? 'ring-3 ring-ink ring-offset-2 ring-offset-white shadow-md'
+                    ? 'ring-2 ring-ink ring-offset-2 ring-offset-white shadow-md'
                     : 'opacity-85 hover:opacity-100',
                 )}
               >
@@ -474,27 +474,27 @@ export function ShareMenu({
                   />
                 ) : (
                   <span className="grid size-full place-items-center bg-fill text-muted">
-                    <ImageIcon size={32} />
+                    <ImageIcon size={28} />
                   </span>
                 )}
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
-                <span className="absolute right-11 bottom-2.5 left-3 truncate text-xs font-semibold text-white">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
+                <span className="absolute right-10 bottom-2 left-2.5 truncate text-[11px] font-semibold text-white">
                   {slide.title}
                 </span>
                 {slide.price && (
-                  <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-bold text-ink shadow-xs">
+                  <span className="absolute top-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-ink shadow-xs">
                     {slide.price}
                   </span>
                 )}
                 <span
                   className={cn(
-                    'absolute right-2.5 bottom-2.5 grid size-7 place-items-center rounded-lg border transition-colors',
+                    'absolute right-2 bottom-2 grid size-6 place-items-center rounded-md border transition-colors',
                     selected
                       ? 'border-white bg-[#7c8cff] text-white shadow-sm'
                       : 'border-white/70 bg-black/40 text-transparent',
                   )}
                 >
-                  <Check size={16} strokeWidth={3} />
+                  <Check size={14} strokeWidth={3} />
                 </span>
               </button>
             );
@@ -506,9 +506,9 @@ export function ShareMenu({
             type="button"
             aria-label="Previous slide"
             onClick={() => selectSlide(activeIdx - 1)}
-            className="absolute top-1/2 left-2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
+            className="absolute top-1/2 left-2 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={18} />
           </button>
         )}
         {slides.length > 1 && activeIdx < slides.length - 1 && (
@@ -516,16 +516,16 @@ export function ShareMenu({
             type="button"
             aria-label="Next slide"
             onClick={() => selectSlide(activeIdx + 1)}
-            className="absolute top-1/2 right-2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
+            className="absolute top-1/2 right-2 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-opacity hover:bg-white sm:grid"
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={18} />
           </button>
         )}
       </div>
 
       {/* Pagination dots */}
       {slides.length > 1 && (
-        <div className="mt-1 flex items-center justify-center gap-1.5" role="tablist" aria-label="Preview slides">
+        <div className="mt-0.5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Preview slides">
           {slides.slice(0, 8).map((s, i) => (
             <button
               key={s.id}
@@ -534,26 +534,26 @@ export function ShareMenu({
               aria-selected={i === activeIdx}
               onClick={() => selectSlide(i)}
               className={cn(
-                'h-2 rounded-full transition-all',
-                i === activeIdx ? 'w-4 bg-ink' : 'w-2 bg-line hover:bg-outline',
+                'h-1.5 rounded-full transition-all',
+                i === activeIdx ? 'w-3.5 bg-ink' : 'w-1.5 bg-line hover:bg-outline',
               )}
             />
           ))}
         </div>
       )}
 
-      <div className="space-y-4 px-4 pt-3 pb-5 sm:px-6 sm:pb-6">
+      <div className="space-y-3 px-4 pt-2.5 pb-4 sm:px-5 sm:pb-5">
         {activePrivate && (
-          <div className="flex items-start gap-2 rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-xs text-brand-dark">
-            <Lock size={15} className="mt-0.5 shrink-0" />
+          <div className="flex items-start gap-2 rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs text-brand-dark">
+            <Lock size={14} className="mt-0.5 shrink-0" />
             <span>This Pin is private. Only you can view it, and social link preview cards are disabled for private posts.</span>
           </div>
         )}
 
         {/* Quick Creators / People Share Row ("Share Pin link") */}
         <div>
-          <p className="mb-2.5 text-sm font-bold text-ink">Share {activePath.startsWith('/pin/') ? 'Pin' : badge ?? ''} link</p>
-          <div className="no-scrollbar flex items-start gap-4 overflow-x-auto pb-1">
+          <p className="mb-2 text-xs font-bold text-ink sm:text-sm">Share {activePath.startsWith('/pin/') ? 'Pin' : badge ?? ''} link</p>
+          <div className="no-scrollbar flex items-start gap-3 overflow-x-auto pb-0.5">
             {filteredCreators.slice(0, 6).map((c) => (
               <button
                 key={c.id}
@@ -563,29 +563,29 @@ export function ShareMenu({
                   toast(`Link copied to share with ${c.name}`, { image: activeImage ?? undefined });
                   trackShare('copy');
                 }}
-                className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center"
+                className="flex w-14 shrink-0 flex-col items-center gap-1 text-center"
               >
                 <span className="rounded-full ring-2 ring-transparent transition-all hover:ring-ink/20">
-                  <Avatar profile={c} size={52} />
+                  <Avatar profile={c} size={44} />
                 </span>
-                <span className="line-clamp-2 w-full text-xs leading-tight font-medium text-ink">{c.name}</span>
+                <span className="w-full truncate text-[11px] font-medium text-ink">{c.name}</span>
               </button>
             ))}
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
-              className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center"
+              className="flex w-14 shrink-0 flex-col items-center gap-1 text-center"
             >
-              <span className={cn('grid size-[52px] place-items-center rounded-full transition-colors', searchOpen ? 'bg-ink text-white' : 'bg-fill text-ink hover:bg-fill-hover')}>
-                <UserPlus size={22} />
+              <span className={cn('grid size-11 place-items-center rounded-full transition-colors', searchOpen ? 'bg-ink text-white' : 'bg-fill text-ink hover:bg-fill-hover')}>
+                <UserPlus size={19} />
               </span>
-              <span className="text-xs font-medium text-ink">Search</span>
+              <span className="text-[11px] font-medium text-ink">Search</span>
             </button>
           </div>
 
           {searchOpen && (
-            <label className="mt-2.5 flex h-10 items-center gap-2 rounded-full border border-line bg-wash px-3.5 focus-within:border-[#0084ff] focus-within:bg-white">
-              <Search size={16} className="shrink-0 text-muted" />
+            <label className="mt-2 flex h-9 items-center gap-2 rounded-full border border-line bg-wash px-3 focus-within:border-[#0084ff] focus-within:bg-white">
+              <Search size={15} className="shrink-0 text-muted" />
               <input
                 value={creatorQuery}
                 onChange={(e) => setCreatorQuery(e.target.value)}
@@ -603,8 +603,8 @@ export function ShareMenu({
         </div>
 
         {/* Share App Icons Strip (WhatsApp, Copy Link, Copy Photo, Telegram, Facebook, X, Email, More) */}
-        <div className="border-t border-line pt-3.5">
-          <div className="no-scrollbar flex gap-3.5 overflow-x-auto pb-1 sm:justify-between">
+        <div className="border-t border-line pt-3">
+          <div className="no-scrollbar flex gap-3 overflow-x-auto pb-0.5 sm:justify-between">
             <AppIcon
               label="WhatsApp"
               bg="#25D366"
@@ -614,7 +614,7 @@ export function ShareMenu({
                 close();
               }}
             >
-              <MessageCircle size={26} strokeWidth={2.2} className="text-white" />
+              <MessageCircle size={22} strokeWidth={2.2} className="text-white" />
             </AppIcon>
 
             <AppIcon
@@ -622,7 +622,7 @@ export function ShareMenu({
               bg={copied ? '#211922' : '#e5e5e0'}
               onClick={() => void handleCopyLink(false)}
             >
-              {copied ? <Check size={24} className="text-white" /> : <Link2 size={24} className="text-ink" />}
+              {copied ? <Check size={20} className="text-white" /> : <Link2 size={20} className="text-ink" />}
             </AppIcon>
 
             {activeImage && !failedSlides[current.id] && (
@@ -631,7 +631,7 @@ export function ShareMenu({
                 bg="#f1f1ec"
                 onClick={() => void handleCopyPhoto()}
               >
-                <ImageIcon size={24} className="text-ink" />
+                <ImageIcon size={20} className="text-ink" />
               </AppIcon>
             )}
 
@@ -644,7 +644,7 @@ export function ShareMenu({
                 close();
               }}
             >
-              <span className="text-sm font-extrabold text-white">TG</span>
+              <span className="text-xs font-extrabold text-white">TG</span>
             </AppIcon>
 
             <AppIcon
@@ -656,7 +656,7 @@ export function ShareMenu({
                 close();
               }}
             >
-              <span className="text-xl font-extrabold text-white">f</span>
+              <span className="text-lg font-extrabold text-white">f</span>
             </AppIcon>
 
             <AppIcon
@@ -668,7 +668,7 @@ export function ShareMenu({
                 close();
               }}
             >
-              <span className="text-lg font-extrabold text-white">X</span>
+              <span className="text-base font-extrabold text-white">X</span>
             </AppIcon>
 
             <AppIcon
@@ -680,7 +680,7 @@ export function ShareMenu({
                 close();
               }}
             >
-              <Mail size={23} className="text-ink" />
+              <Mail size={20} className="text-ink" />
             </AppIcon>
 
             {'share' in navigator && (
@@ -689,39 +689,39 @@ export function ShareMenu({
                 bg="#e5e5e0"
                 onClick={() => void handleNativeShare()}
               >
-                <Smartphone size={23} className="text-ink" />
+                <Smartphone size={20} className="text-ink" />
               </AppIcon>
             )}
           </div>
         </div>
 
         {/* Compact WhatsApp / Link Preview Summary */}
-        <div className="rounded-2xl border border-[#cde8d5] bg-[#eefcf0] p-3">
+        <div className="rounded-2xl border border-[#cde8d5] bg-[#eefcf0] p-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold tracking-wide text-[#128c7e] uppercase">WhatsApp &amp; Link Preview</span>
+            <span className="text-[10px] font-bold tracking-wide text-[#128c7e] uppercase">WhatsApp &amp; Link Preview</span>
             <button
               type="button"
               onClick={() => void handleCopyWithDetails()}
-              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-ink shadow-2xs hover:bg-wash"
+              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-ink shadow-2xs hover:bg-wash"
             >
-              <FileText size={12} /> Copy details
+              <FileText size={11} /> Copy details
             </button>
           </div>
-          <div className="mt-2 flex items-center gap-2.5 overflow-hidden rounded-xl border border-black/10 bg-white p-2">
+          <div className="mt-1.5 flex items-center gap-2.5 overflow-hidden rounded-xl border border-black/10 bg-white p-1.5">
             <img
               src={activeImage && !failedSlides[current.id] ? mediaUrl(activeImage) : '/og-fallback.png'}
               alt={activeTitle}
               onError={() => setFailedSlides((m) => ({ ...m, [current.id]: true }))}
-              className="size-14 shrink-0 rounded-lg bg-fill object-cover object-center"
+              className="size-11 shrink-0 rounded-lg bg-fill object-cover object-center"
             />
             <div className="min-w-0 flex-1">
               <p className="line-clamp-1 text-xs font-bold text-ink">
                 {activePrice ? `${activeTitle} · ${activePrice}` : activeTitle}
               </p>
-              <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+              <p className="line-clamp-1 text-[11px] text-muted">
                 {snippet || 'Discover and save ideas on Pinterest.'}
               </p>
-              <div className="mt-0.5 flex items-center gap-2 text-[10px] font-medium text-[#128c7e]">
+              <div className="flex items-center gap-2 text-[10px] font-medium text-[#128c7e]">
                 <span className="truncate">{location.host}</span>
                 {activeProductUrl && (
                   <a href={activeProductUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-0.5 text-ink hover:underline">
@@ -732,7 +732,7 @@ export function ShareMenu({
             </div>
           </div>
           {isLocalhost && (
-            <p className="mt-1.5 text-[10px] leading-snug text-muted">
+            <p className="mt-1 text-[10px] leading-snug text-muted">
               On <code className="rounded bg-white px-1">localhost</code>, use <strong>Copy photo</strong> or test on your Vercel URL for WhatsApp OG card images.
             </p>
           )}
@@ -772,14 +772,16 @@ export function ShareMenu({
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Share ${activeTitle}`}
-                  className="relative z-10 max-h-[90dvh] w-full overflow-y-auto overscroll-contain rounded-t-[32px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none"
+                  className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[32px] bg-white shadow-2xl outline-none"
                   initial={{ y: '100%' }}
                   animate={{ y: 0 }}
                   exit={{ y: '100%' }}
                   transition={{ type: 'spring', stiffness: 420, damping: 40 }}
                 >
-                  <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line" />
-                  {sheetContent}
+                  <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-line" />
+                  <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
+                    {sheetContent}
+                  </div>
                 </motion.div>
               </div>
             ) : (
@@ -795,13 +797,15 @@ export function ShareMenu({
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Share ${activeTitle}`}
-                  className="m-auto max-h-[90dvh] w-full max-w-[500px] overflow-y-auto rounded-[32px] bg-white shadow-2xl outline-none"
+                  className="m-auto flex max-h-[92dvh] w-full max-w-[500px] flex-col overflow-hidden rounded-[32px] bg-white shadow-2xl outline-none"
                   initial={{ scale: 0.95, y: 12 }}
                   animate={{ scale: 1, y: 0 }}
                   exit={{ scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                 >
-                  {sheetContent}
+                  <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain">
+                    {sheetContent}
+                  </div>
                 </motion.div>
               </motion.div>
             )
@@ -829,7 +833,7 @@ function AppIcon({
   const inner = (
     <>
       <span
-        className="grid size-13 shrink-0 place-items-center rounded-2xl shadow-2xs transition-transform active:scale-95 sm:size-14"
+        className="grid size-11 shrink-0 place-items-center rounded-2xl shadow-2xs transition-transform active:scale-95 sm:size-12"
         style={{ background: bg }}
       >
         {children}
