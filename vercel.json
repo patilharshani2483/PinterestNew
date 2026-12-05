@@ -13,6 +13,8 @@
     { "source": "/pin/(.*)", "destination": "/api/handler?__path=/pin/$1" },
     { "source": "/board/(.*)", "destination": "/api/handler?__path=/board/$1" },
     { "source": "/user/(.*)", "destination": "/api/handler?__path=/user/$1" },
+    { "source": "/explore/(.*)", "destination": "/api/handler?__path=/explore/$1" },
+    { "source": "/explore", "destination": "/api/handler?__path=/explore" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

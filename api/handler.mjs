@@ -752,6 +752,37 @@ async function resolveOgFromLocal(pathname, origin) {
     };
   }
 
+  const exploreCatMatch = pathname.match(/^\/explore\/([^/]+)\/?$/);
+  if (exploreCatMatch) {
+    const slug = decodeURIComponent(exploreCatMatch[1]).toLowerCase();
+    const cat = store.categories.find((c) => c.slug.toLowerCase() === slug);
+    if (!cat) return null;
+    const pins = store.projects.filter((p) => !p.isPrivate && p.category === cat.slug);
+    const cover = store.projects.find((p) => p.id === cat.coverProjectId) ?? pins[0];
+    const media = resolveImage(origin, cover?.image?.url, cover?.image?.width, cover?.image?.height, true);
+    return {
+      title: `${cat.name} | Pinterest`,
+      ogTitle: `${cat.name} ideas on Pinterest`,
+      description: clampText(`Explore ${pins.length} ${cat.name} Pins, photos, and inspiration on Pinterest.`),
+      ...media,
+      type: 'website',
+      canonicalUrl: `${origin}/explore/${encodeURIComponent(cat.slug)}`,
+    };
+  }
+
+  if (/^\/explore\/?$/.test(pathname)) {
+    const topPin = store.projects.find((p) => !p.isPrivate);
+    const media = resolveImage(origin, topPin?.image?.url, topPin?.image?.width, topPin?.image?.height, true);
+    return {
+      title: 'Explore | Pinterest',
+      ogTitle: 'Stay inspired on Pinterest',
+      description: clampText('Browse categories, trending videos, featured boards, and creative inspiration.'),
+      ...media,
+      type: 'website',
+      canonicalUrl: `${origin}/explore`,
+    };
+  }
+
   return null;
 }
 
@@ -874,7 +905,7 @@ export default async function handler(req, res) {
   const qs = parsed.searchParams.toString();
   const search = qs ? `?${qs}` : '';
 
-  if (['GET', 'HEAD'].includes(req.method) && /^\/(?:pin|board|user)\//.test(pathname)) {
+  if (['GET', 'HEAD'].includes(req.method) && /^\/(?:pin|board|user|explore)(?:\/|$)/.test(pathname)) {
     return handlePreviewHtml(req, res, pathname);
   }
 
