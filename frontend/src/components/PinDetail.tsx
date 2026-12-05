@@ -157,8 +157,8 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                     <MoreMenu project={project} className="size-10" />
                   </div>
                   <div className="flex min-w-0 items-center gap-1">
-                    <BoardSelect project={project} className="h-11 rounded-2xl px-2 hover:bg-wash sm:h-12 sm:px-2.5" />
-                    <SaveButton project={project} className="h-11 shrink-0 px-4 sm:h-12 sm:px-5" />
+                    <BoardSelect project={project} className="h-11 max-w-[115px] rounded-2xl px-2 hover:bg-wash sm:h-12 sm:max-w-none sm:px-2.5" />
+                    <SaveButton project={project} className="h-11 shrink-0 px-3.5 sm:h-12 sm:px-5" />
                   </div>
                 </div>
 
@@ -172,7 +172,7 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                     {project.price}
                   </span>
                 )}
-                <h1 className="mt-3 text-[28px] leading-tight font-bold break-words text-balance">{project.title}</h1>
+                <h1 className="mt-3 text-2xl leading-tight font-bold break-words text-balance sm:text-[28px]">{project.title}</h1>
                 {project.description && <p className="mt-4 break-words whitespace-pre-wrap text-pretty">{project.description}</p>}
 
                 {link && (
@@ -333,11 +333,11 @@ function CommentsSection({ projectId, isAdmin }: { projectId: string; isAdmin: b
         </Link>
         <div className="min-w-0 flex-1">
           {editingId === c.id ? (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <input
                 value={editBody}
                 onChange={(e) => setEditBody(e.target.value)}
-                className="h-9 flex-1 rounded-xl border border-outline px-3 text-sm"
+                className="h-9 min-w-[140px] flex-1 rounded-xl border border-outline px-3 text-sm"
                 maxLength={1000}
               />
               <Button size="md" variant="red" onClick={() => void saveEdit(c.id)}>Save</Button>

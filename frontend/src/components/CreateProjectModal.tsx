@@ -12,7 +12,7 @@ export function CreateProjectModal({ project, onClose }: { project?: Project; on
   const navigate = useNavigate();
   const title = project ? 'Edit Pin' : 'Create Pin';
   return (
-    <Modal label={title} onClose={onClose} className="max-w-[640px]">
+    <Modal label={title} onClose={onClose} className="max-h-[90dvh] max-w-[640px] overflow-y-auto">
       <ProjectForm
         project={project}
         stacked

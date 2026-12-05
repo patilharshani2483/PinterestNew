@@ -331,7 +331,7 @@ export function ShareMenu({
       {createPortal(
         <AnimatePresence>
           {open && (
-            <Modal label={`Share ${activeTitle}`} onClose={close} className="max-w-[540px] p-4 sm:p-6">
+            <Modal label={`Share ${activeTitle}`} onClose={close} className="max-h-[90dvh] max-w-[540px] overflow-y-auto p-4 sm:p-6">
               <div className="flex items-center justify-between gap-3 pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-ink">Share {badge ?? 'Pin'}</h2>
@@ -359,12 +359,12 @@ export function ShareMenu({
               <div className="overflow-hidden rounded-3xl border border-line bg-wash/50">
                 <div className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-start">
                   {activeImage && !imgFailed ? (
-                    <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-fill/50 sm:w-28">
+                    <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl bg-fill/40 sm:aspect-auto sm:h-32 sm:w-28">
                       <img
                         src={mediaUrl(activeImage)}
                         alt={activeTitle}
                         onError={() => setImgFailed(true)}
-                        className="max-h-56 w-full object-contain sm:h-32 sm:w-28 sm:object-cover sm:object-top"
+                        className="size-full object-cover object-center"
                       />
                     </div>
                   ) : (
@@ -429,7 +429,7 @@ export function ShareMenu({
                       src={activeImage && !imgFailed ? mediaUrl(activeImage) : '/og-fallback.png'}
                       alt={activeTitle}
                       onError={() => setImgFailed(true)}
-                      className="size-16 shrink-0 rounded-lg bg-fill object-cover object-top"
+                      className="size-16 shrink-0 rounded-lg bg-fill object-cover object-center"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 text-xs font-bold text-ink">
@@ -478,7 +478,7 @@ export function ShareMenu({
 
               {/* Secondary Utilities + Social Channels */}
               <div className="mt-4 border-t border-line pt-4">
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] gap-2">
                   {'share' in navigator && (
                     <ShareTile label="More" onClick={() => void handleNativeShare()}>
                       <Smartphone size={20} />

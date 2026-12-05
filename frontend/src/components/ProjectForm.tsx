@@ -312,7 +312,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
   return (
     <form onSubmit={submit} noValidate>
       {renderActions({ busy })}
-      <fieldset disabled={busy} className={cn('mx-auto flex w-full max-w-[900px] flex-col gap-8', stacked ? 'pt-6' : 'px-4 py-8 md:flex-row md:gap-14')}>
+      <fieldset disabled={busy} className={cn('mx-auto flex w-full max-w-[900px] flex-col gap-6', stacked ? 'pt-5 sm:pt-6' : 'px-3 py-6 sm:px-4 md:flex-row md:gap-12 md:py-8')}>
         <div className={cn('w-full shrink-0', stacked ? 'mx-auto max-w-72' : 'md:w-[375px]')}>
           <input
             ref={fileInput}
@@ -353,7 +353,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
             </div>
           ) : previewImg ? (
             <div className="relative overflow-hidden rounded-[32px] bg-fill">
-              <img src={previewImg} alt="Pin preview" className="block w-full" />
+              <img src={previewImg} alt="Pin preview" className="block max-h-[520px] w-full bg-wash object-contain" />
               <div className="absolute top-3 right-3 flex gap-2">
                 <button type="button" className="h-10 rounded-2xl bg-white/90 px-4 font-semibold hover:bg-white" onClick={() => fileInput.current?.click()}>
                   Change

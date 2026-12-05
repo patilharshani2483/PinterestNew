@@ -42,7 +42,7 @@ export function Modal({ label, onClose, children, className }: Props) {
   }, []);
   return (
     <motion.div
-      className="fixed inset-0 z-[60] flex overflow-y-auto overscroll-contain bg-black/60 p-4"
+      className="fixed inset-0 z-[60] flex overflow-y-auto overscroll-contain bg-black/60 p-3 sm:p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -55,7 +55,7 @@ export function Modal({ label, onClose, children, className }: Props) {
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className={cn('m-auto w-full max-w-[480px] rounded-[32px] bg-white p-6 outline-none sm:p-8', className)}
+        className={cn('m-auto w-full max-w-[480px] rounded-[24px] bg-white p-5 outline-none sm:rounded-[32px] sm:p-8', className)}
         initial={{ scale: 0.95, y: 12 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.97 }}

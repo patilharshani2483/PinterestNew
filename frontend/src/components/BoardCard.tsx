@@ -36,7 +36,7 @@ export function BoardCard({ board, projects, editable }: Props) {
   return (
     <article className="group/board relative">
       <Link to={`/board/${board.id}`} className="block rounded-2xl">
-        <div className="relative grid aspect-[3/2] grid-cols-[2fr_1fr] grid-rows-2 gap-px overflow-hidden rounded-2xl transition-[filter,box-shadow] duration-300 group-hover/board:brightness-95 group-hover/board:shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
+        <div className="relative grid aspect-[3/2] grid-cols-[2fr_1fr] grid-rows-2 gap-px overflow-hidden rounded-2xl bg-fill transition-[filter,box-shadow] duration-300 group-hover/board:brightness-95 group-hover/board:shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
           {board.coverUrl ? (
             <img
               src={mediaUrl(board.coverUrl)}
@@ -56,7 +56,7 @@ export function BoardCard({ board, projects, editable }: Props) {
             </span>
           )}
         </div>
-        <h3 className="mt-2 truncate pr-9 text-xl font-semibold">{board.name}</h3>
+        <h3 className="mt-2 truncate pr-9 text-base font-semibold sm:text-lg md:text-xl">{board.name}</h3>
         <p className="text-sm text-muted">
           {plural(projects ? tiles.length : board.projectIds.length, 'Pin')} · {timeAgo(board.updatedAt)}
         </p>

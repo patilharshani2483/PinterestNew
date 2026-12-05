@@ -68,7 +68,7 @@ function getOrigin(req) {
 }
 
 function toAbsoluteUrl(origin, raw) {
-  if (!raw) return null;
+  if (!raw || /^data:/i.test(raw)) return null;
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${origin}${raw.startsWith('/') ? '' : '/'}${raw}`;
 }

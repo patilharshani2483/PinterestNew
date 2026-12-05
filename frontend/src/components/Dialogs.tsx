@@ -31,7 +31,7 @@ function AuthModal({ initialMode = 'login', redirectTo, close }: { initialMode?:
     if (redirectTo) navigate(redirectTo);
   };
   return (
-    <Modal label={mode === 'register' ? 'Sign up' : mode === 'forgot' ? 'Reset password' : 'Log in'} onClose={close} className="max-w-[440px]">
+    <Modal label={mode === 'register' ? 'Sign up' : mode === 'forgot' ? 'Reset password' : 'Log in'} onClose={close} className="max-h-[90dvh] max-w-[440px] overflow-y-auto">
       <div className="flex justify-end">
         <IconButton label="Close" size="sm" onClick={close}><X size={20} /></IconButton>
       </div>

@@ -43,7 +43,7 @@ export function ProfileHeader({ profile, isSelf }: { profile: Profile | PublicUs
         <div className={profile.coverUrl ? 'rounded-full bg-white ring-4 ring-white' : undefined}>
           <Avatar profile={profile} size={120} />
         </div>
-        <h1 className="mt-4 text-4xl font-bold break-words">{profile.name}</h1>
+        <h1 className="mt-4 text-3xl font-bold break-words sm:text-4xl">{profile.name}</h1>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
           <span>@{profile.username}</span>
           {profile.requireFollowApproval && (

@@ -69,7 +69,7 @@ export function CollectionModal({ board, project, onClose }: Props) {
   };
 
   return (
-    <Modal label={title} onClose={onClose}>
+    <Modal label={title} onClose={onClose} className="max-h-[90dvh] overflow-y-auto">
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-semibold">{title}</h2>
