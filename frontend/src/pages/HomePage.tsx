@@ -19,7 +19,7 @@ const FEED_TABS: { value: FeedMode; label: string }[] = [
 
 export function HomePage() {
   const [params, setParams] = useSearchParams();
-  const { isAuthenticated } = useOwner();
+  const { user, isAuthenticated } = useOwner();
   const category = params.get('category') ?? '';
   const feedParam = (params.get('feed') as FeedMode | null) ?? 'for-you';
   const feed: FeedMode = FEED_TABS.some((f) => f.value === feedParam) ? feedParam : 'for-you';
@@ -27,12 +27,24 @@ export function HomePage() {
   const { data: categories } = useQuery('categories', api.categories);
   const recommended = useQuery(feed === 'following' ? 'recommended-creators' : null, api.recommendedCreators);
 
-  const tabs = [{ value: '', label: 'All' }, ...(categories ?? []).map((c) => ({ value: c.slug, label: c.name }))];
+  const userInterests = user?.interests ?? [];
+  const filteredCategories =
+    feed === 'for-you' && userInterests.length > 0 && categories
+      ? categories.filter((c) => userInterests.includes(c.slug))
+      : (categories ?? []);
+  const visibleCategories = filteredCategories.length > 0 ? filteredCategories : (categories ?? []);
+  const activeCategory =
+    category && visibleCategories.length > 0 && !visibleCategories.some((c) => c.slug === category) ? '' : category;
+
+  const tabs = [{ value: '', label: 'All' }, ...visibleCategories.map((c) => ({ value: c.slug, label: c.name }))];
 
   const updateParams = (next: { feed?: FeedMode; category?: string }) => {
     const out: Record<string, string> = {};
     const f = next.feed ?? feed;
-    const c = next.category !== undefined ? next.category : category;
+    let c = next.category !== undefined ? next.category : activeCategory;
+    if (f === 'for-you' && userInterests.length > 0 && c && !userInterests.includes(c)) {
+      c = '';
+    }
     if (f !== 'for-you') out.feed = f;
     if (c) out.category = c;
     setParams(out);
@@ -61,7 +73,7 @@ export function HomePage() {
         </div>
         <CategoryTabs
           tabs={tabs}
-          value={category}
+          value={activeCategory}
           onChange={(v) => updateParams({ category: v })}
           label="Feed categories"
         />
@@ -69,8 +81,8 @@ export function HomePage() {
 
       <div className="px-2 md:px-5">
         <ProjectFeed
-          feedKey={`home:${feed}:${category}`}
-          fetchPage={(page, limit) => api.projects({ page, limit, category: category || undefined, feed })}
+          feedKey={`home:${user?.id ?? 'anon'}:${userInterests.join(',')}:${feed}:${activeCategory}`}
+          fetchPage={(page, limit) => api.projects({ page, limit, category: activeCategory || undefined, feed })}
           empty={
             feed === 'following' ? (
               <div className="mx-auto max-w-4xl py-8">
