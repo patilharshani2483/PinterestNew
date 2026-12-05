@@ -5,7 +5,7 @@ import type { Collection, Project } from '@/types';
 export type Dialog =
   | { type: 'owner' }
   | { type: 'auth'; mode?: 'login' | 'register' | 'forgot'; redirectTo?: string }
-  | { type: 'create-project' }
+  | { type: 'create-project'; boardId?: string }
   | { type: 'edit-project'; project: Project }
   | { type: 'delete-project'; project: Project }
   | { type: 'edit-profile' }

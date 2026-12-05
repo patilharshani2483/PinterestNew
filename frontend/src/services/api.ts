@@ -46,8 +46,33 @@ export const SESSION_ENDED = 'pinterest:session-ended';
 
 type Query = Record<string, string | number | boolean | undefined>;
 
-let isStatelessServer = false;
-let currentViewerId: string | null = null;
+const STATELESS_FLAG_KEY = 'pinterest:stateless';
+const VIEWER_ID_KEY = 'pinterest:viewer-id';
+
+function readRawKey(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeRawKey(key: string, val: string | null) {
+  try {
+    if (val === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, val);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+let isStatelessServer = readRawKey(STATELESS_FLAG_KEY) === '1';
+let currentViewerId: string | null = readRawKey(VIEWER_ID_KEY);
+
+function setViewerId(id: string | null) {
+  currentViewerId = id;
+  writeRawKey(VIEWER_ID_KEY, id);
+}
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -114,6 +139,53 @@ function applyFollowToUser<T extends { username: string; followers?: number; isF
   };
 }
 
+function readLocalBoards(): Collection[] {
+  if (!isStatelessServer || !currentViewerId) return [];
+  return readStorage<Collection[]>(`pinterest:vb:${currentViewerId}`, []);
+}
+
+function writeLocalBoards(boards: Collection[]) {
+  if (!isStatelessServer || !currentViewerId) return;
+  writeStorage(`pinterest:vb:${currentViewerId}`, boards.slice(0, 30));
+}
+
+function readDeletedBoardIds(): string[] {
+  if (!isStatelessServer || !currentViewerId) return [];
+  return readStorage<string[]>(`pinterest:vb-del:${currentViewerId}`, []);
+}
+
+function addDeletedBoardId(id: string) {
+  if (!isStatelessServer || !currentViewerId) return;
+  const list = readDeletedBoardIds();
+  if (!list.includes(id)) writeStorage(`pinterest:vb-del:${currentViewerId}`, [id, ...list].slice(0, 40));
+}
+
+function readLocalSavedIds(): string[] | null {
+  if (!isStatelessServer || !currentViewerId) return null;
+  return readStorage<string[] | null>(`pinterest:vs:${currentViewerId}`, null);
+}
+
+function writeLocalSavedIds(ids: string[]) {
+  if (!isStatelessServer || !currentViewerId) return;
+  writeStorage(`pinterest:vs:${currentViewerId}`, [...new Set(ids)].slice(0, 200));
+}
+
+function addPinToLocalBoard(pinId: string, boardId?: string | null) {
+  if (!isStatelessServer || !currentViewerId) return;
+  const saved = readLocalSavedIds() ?? [];
+  if (!saved.includes(pinId)) writeLocalSavedIds([pinId, ...saved]);
+  if (!boardId) return;
+  const boards = readLocalBoards();
+  const idx = boards.findIndex((b) => b.id === boardId);
+  if (idx >= 0) {
+    const b = boards[idx];
+    if (!b.projectIds.includes(pinId)) {
+      boards[idx] = { ...b, projectIds: [pinId, ...b.projectIds], updatedAt: new Date().toISOString() };
+      writeLocalBoards(boards);
+    }
+  }
+}
+
 async function request<T>(method: string, path: string, options: { query?: Query; body?: unknown } = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(options.query ?? {})) if (v !== undefined && v !== '') params.set(k, String(v));
@@ -131,11 +203,14 @@ async function request<T>(method: string, path: string, options: { query?: Query
   } catch {
     throw new ApiRequestError(0, "Can't reach the server. Check your connection and try again.");
   }
-  if (res.headers.get('X-Vercel-Stateless') === '1') isStatelessServer = true;
+  if (res.headers.get('X-Vercel-Stateless') === '1') {
+    isStatelessServer = true;
+    writeRawKey(STATELESS_FLAG_KEY, '1');
+  }
   const json = await res.json().catch(() => null);
   if (!res.ok || !json?.success) {
     if (res.status === 401 && !path.startsWith('/auth/')) {
-      currentViewerId = null;
+      setViewerId(null);
       dispatchEvent(new Event(SESSION_ENDED));
     }
     const details: { field: string; message: string }[] = Array.isArray(json?.error?.details) ? json.error.details : [];
@@ -247,7 +322,24 @@ function mergeLocalPins(items: Project[], q: ProjectQuery): Project[] {
 export const api = {
   async projects(q: ProjectQuery = {}) {
     const res = await paged<Project>('/projects', { ...q });
-    const merged = mergeLocalPins(res.items, q).map((p) => ({ ...p, creator: applyProfileToCreator(p.creator) }));
+    let items = res.items;
+    if (isStatelessServer && q.feed === 'following' && (q.page ?? 1) === 1) {
+      const followMap = readFollowMap();
+      const followedNames = Object.entries(followMap)
+        .filter(([, v]) => v.isFollowing)
+        .map(([uname]) => uname);
+      const present = new Set(items.map((p) => p.creator?.username.toLowerCase()).filter(Boolean));
+      const missing = followedNames.filter((u) => !present.has(u));
+      if (missing.length) {
+        const extraPages = await Promise.all(
+          missing.slice(0, 6).map((u) => paged<Project>('/projects', { username: u, limit: 12 }).catch(() => ({ items: [] as Project[] }))),
+        );
+        const seen = new Set(items.map((p) => p.id));
+        const added = extraPages.flatMap((r) => r.items).filter((p) => !seen.has(p.id));
+        if (added.length) items = [...items, ...added];
+      }
+    }
+    const merged = mergeLocalPins(items, q).map((p) => ({ ...p, creator: applyProfileToCreator(p.creator) }));
     return { ...res, items: merged };
   },
   async project(id: string) {
@@ -276,6 +368,7 @@ export const api = {
   async createProject(body: ProjectInput) {
     const saved = await data<Project>('POST', '/projects', { body });
     saveLocalPin(saved);
+    if (body.boardId) addPinToLocalBoard(saved.id, body.boardId);
     return saved;
   },
   async updateProject(id: string, body: Partial<ProjectInput>) {
@@ -332,7 +425,7 @@ export const api = {
   async updateProfile(body: Partial<ProfileInput>) {
     const saved = await data<Profile>('PUT', '/profile', { body });
     if (isStatelessServer && saved.id) {
-      currentViewerId = saved.id;
+      setViewerId(saved.id);
       const toStore: StoredProfile = {
         id: saved.id,
         name: saved.name,
@@ -405,7 +498,7 @@ export const api = {
 
   async me() {
     const res = await data<{ admin: Admin | null; user: User | null }>('GET', '/auth/me');
-    currentViewerId = res.user?.id ?? null;
+    setViewerId(res.user?.id ?? null);
     if (res.user) {
       return { ...res, user: applyProfileToUser(res.user) };
     }
@@ -422,12 +515,12 @@ export const api = {
     requireFollowApproval?: boolean;
   }) {
     const res = await data<{ user: User; admin: Admin | null }>('POST', '/auth/register', { body });
-    currentViewerId = res.user?.id ?? null;
+    setViewerId(res.user?.id ?? null);
     return res;
   },
   async login(body: { username?: string; identifier?: string; password: string; rememberMe?: boolean }) {
     const res = await data<{ admin: Admin | null; user: User | null }>('POST', '/auth/login', { body });
-    currentViewerId = res.user?.id ?? null;
+    setViewerId(res.user?.id ?? null);
     if (res.user) return { ...res, user: applyProfileToUser(res.user) };
     return res;
   },
@@ -436,7 +529,7 @@ export const api = {
   resetPassword: (body: { token: string; password: string; confirmPassword: string }) =>
     data<{ message: string }>('POST', '/auth/reset-password', { body }),
   async logout() {
-    currentViewerId = null;
+    setViewerId(null);
     return data<{ admin: null; user: null }>('POST', '/auth/logout');
   },
 
@@ -459,19 +552,128 @@ export const api = {
     );
   },
 
-  collections: (userId?: string) => data<Collection[]>('GET', '/collections', { query: { userId } }),
-  collection: (id: string) => data<Collection>('GET', `/collections/${enc(id)}`),
-  createCollection: (body: { name: string; description?: string; isPrivate?: boolean; coverUrl?: string | null; projectIds?: string[] }) =>
-    data<Collection>('POST', '/collections', { body }),
-  updateCollection: (
+  async collections(userId?: string) {
+    const server = await data<Collection[]>('GET', '/collections', { query: { userId } });
+    if (!isStatelessServer || !currentViewerId || (userId && userId !== currentViewerId)) return server;
+    const deleted = new Set(readDeletedBoardIds());
+    const local = readLocalBoards().filter((b) => !deleted.has(b.id));
+    if (!local.length) {
+      writeLocalBoards(server);
+      return server;
+    }
+    const byId = new Map<string, Collection>();
+    for (const b of local) byId.set(b.id, b);
+    for (const b of server) {
+      if (deleted.has(b.id)) continue;
+      const existing = byId.get(b.id);
+      if (existing) {
+        const mergedIds = existing.projectIds.length >= b.projectIds.length
+          ? [...new Set([...existing.projectIds, ...b.projectIds])]
+          : [...new Set([...b.projectIds, ...existing.projectIds])];
+        byId.set(b.id, { ...b, ...existing, projectIds: mergedIds });
+      } else {
+        byId.set(b.id, b);
+      }
+    }
+    const merged = [...byId.values()];
+    writeLocalBoards(merged);
+    return merged;
+  },
+  async collection(id: string) {
+    try {
+      const b = await data<Collection>('GET', `/collections/${enc(id)}`);
+      if (!isStatelessServer || !currentViewerId) return b;
+      const local = readLocalBoards().find((x) => x.id === id);
+      if (!local) return b;
+      return { ...b, ...local, projectIds: [...new Set([...local.projectIds, ...b.projectIds])] };
+    } catch (err) {
+      if (isStatelessServer && err instanceof ApiRequestError && err.status === 404) {
+        const local = readLocalBoards().find((x) => x.id === id);
+        if (local) return local;
+      }
+      throw err;
+    }
+  },
+  async createCollection(body: { name: string; description?: string; isPrivate?: boolean; coverUrl?: string | null; projectIds?: string[] }) {
+    const created = await data<Collection>('POST', '/collections', { body });
+    if (isStatelessServer && currentViewerId) {
+      const boards = readLocalBoards().filter((b) => b.id !== created.id);
+      writeLocalBoards([created, ...boards]);
+      if (created.projectIds.length) {
+        const saved = readLocalSavedIds() ?? [];
+        writeLocalSavedIds([...created.projectIds, ...saved]);
+      }
+    }
+    return created;
+  },
+  async updateCollection(
     id: string,
     body: Partial<Pick<Collection, 'name' | 'description' | 'isPrivate' | 'coverUrl' | 'projectIds'>>,
-  ) => data<Collection>('PUT', `/collections/${enc(id)}`, { body }),
-  deleteCollection: (id: string) => data<{ id: string }>('DELETE', `/collections/${enc(id)}`),
+  ) {
+    let updated: Collection;
+    try {
+      updated = await data<Collection>('PUT', `/collections/${enc(id)}`, { body });
+    } catch (err) {
+      const local = isStatelessServer ? readLocalBoards().find((b) => b.id === id) : undefined;
+      if (local && err instanceof ApiRequestError && err.status === 404) {
+        updated = { ...local, ...body, updatedAt: new Date().toISOString() };
+      } else {
+        throw err;
+      }
+    }
+    if (isStatelessServer && currentViewerId) {
+      const boards = readLocalBoards();
+      const idx = boards.findIndex((b) => b.id === id);
+      if (idx >= 0) boards[idx] = updated;
+      else boards.unshift(updated);
+      writeLocalBoards(boards);
+    }
+    return updated;
+  },
+  async deleteCollection(id: string) {
+    if (isStatelessServer && currentViewerId) {
+      addDeletedBoardId(id);
+      writeLocalBoards(readLocalBoards().filter((b) => b.id !== id));
+    }
+    try {
+      return await data<{ id: string }>('DELETE', `/collections/${enc(id)}`);
+    } catch (err) {
+      if (isStatelessServer && err instanceof ApiRequestError && err.status === 404) {
+        return { id };
+      }
+      throw err;
+    }
+  },
 
-  savedPinIds: () => data<string[]>('GET', '/saved'),
-  savePin: (id: string, boardId?: string | null) => data<{ saved: boolean }>('POST', `/pins/${enc(id)}/save`, { body: { boardId } }),
-  unsavePin: (id: string) => data<{ saved: boolean }>('DELETE', `/pins/${enc(id)}/save`),
+  async savedPinIds() {
+    const server = await data<string[]>('GET', '/saved');
+    if (!isStatelessServer || !currentViewerId) return server;
+    const local = readLocalSavedIds();
+    if (!local) {
+      writeLocalSavedIds(server);
+      return server;
+    }
+    const merged = [...new Set([...local, ...server])];
+    writeLocalSavedIds(merged);
+    return merged;
+  },
+  async savePin(id: string, boardId?: string | null) {
+    const res = await data<{ saved: boolean }>('POST', `/pins/${enc(id)}/save`, { body: { boardId } });
+    addPinToLocalBoard(id, boardId);
+    return res;
+  },
+  async unsavePin(id: string) {
+    const res = await data<{ saved: boolean }>('DELETE', `/pins/${enc(id)}/save`);
+    if (isStatelessServer && currentViewerId) {
+      const saved = readLocalSavedIds() ?? [];
+      writeLocalSavedIds(saved.filter((x) => x !== id));
+      const boards = readLocalBoards().map((b) =>
+        b.projectIds.includes(id) ? { ...b, projectIds: b.projectIds.filter((x) => x !== id) } : b,
+      );
+      writeLocalBoards(boards);
+    }
+    return res;
+  },
 
   likePin: (id: string) => data<{ liked: boolean; likesCount: number }>('POST', `/pins/${enc(id)}/like`),
   unlikePin: (id: string) => data<{ liked: boolean; likesCount: number }>('DELETE', `/pins/${enc(id)}/like`),

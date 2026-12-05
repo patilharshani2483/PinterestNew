@@ -183,8 +183,32 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                   </div>
                 )}
 
+                {project.creator && (
+                  <div className="mt-5 flex items-center gap-3 rounded-2xl border border-line/80 bg-wash/50 p-3">
+                    <Link to={`/user/${project.creator.username}`} className="flex min-w-0 flex-1 items-center gap-3">
+                      <Avatar profile={project.creator} size={44} />
+                      <span className="min-w-0">
+                        <span className="block truncate font-semibold hover:underline">{project.creator.name}</span>
+                        <span className="block truncate text-xs text-muted sm:text-sm">
+                          @{project.creator.username}
+                          {followersCount !== null && ` · ${plural(followersCount, 'follower')}`}
+                        </span>
+                      </span>
+                    </Link>
+                    {!isSelf && (
+                      <FollowButton
+                        username={project.creator.username}
+                        initialStatus={creatorFollowStatus}
+                        size="md"
+                        idleVariant="red"
+                        onChange={(res) => setFollowersCount(res.followers)}
+                      />
+                    )}
+                  </div>
+                )}
+
                 {project.tags.length > 0 && (
-                  <section className="mt-6">
+                  <section className="mt-5">
                     <h2 className="mb-2.5 text-sm font-semibold text-muted">Tags</h2>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((t) => (
@@ -207,30 +231,6 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                   )}
                   {new Date(project.createdAt).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}
                 </p>
-
-                {project.creator && (
-                  <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                    <Link to={`/user/${project.creator.username}`} className="flex min-w-0 flex-1 items-center gap-3">
-                      <Avatar profile={project.creator} size={48} />
-                      <span className="min-w-0">
-                        <span className="block truncate font-semibold hover:underline">{project.creator.name}</span>
-                        <span className="block text-sm text-muted">
-                          @{project.creator.username}
-                          {followersCount !== null && ` · ${plural(followersCount, 'follower')}`}
-                        </span>
-                      </span>
-                    </Link>
-                    {!isSelf && (
-                      <FollowButton
-                        username={project.creator.username}
-                        initialStatus={creatorFollowStatus}
-                        size="lg"
-                        idleVariant="red"
-                        onChange={(res) => setFollowersCount(res.followers)}
-                      />
-                    )}
-                  </div>
-                )}
 
                 <CommentsSection projectId={project.id} isAdmin={isOwner} />
               </div>

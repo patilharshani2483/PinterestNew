@@ -391,7 +391,30 @@ function hydrateFromCookies(req) {
   }
 
   const sess = verifyToken(cookies[SESSION_COOKIE]);
-  const viewer = sess?.uid ? store.userById(String(sess.uid)) : null;
+  let viewer = sess?.uid ? store.userById(String(sess.uid)) : null;
+  if (!viewer && sess?.uid && sess?.username) {
+    viewer = {
+      id: String(sess.uid),
+      email: String(sess.email || `${sess.username}@pinterest.local`),
+      username: String(sess.username),
+      name: String(sess.name || sess.username),
+      role: sess.role === 'admin' ? 'admin' : 'user',
+      bio: '',
+      avatarUrl: null,
+      coverUrl: null,
+      website: null,
+      socials: [],
+      interests: [],
+      requireFollowApproval: false,
+      followers: 0,
+      following: 0,
+      baseFollowers: 0,
+      baseFollowing: 0,
+      passwordHash: null,
+      createdAt: new Date().toISOString(),
+    };
+    store.users.push(viewer);
+  }
 
   const libToken = verifyToken(cookies[LIBRARY_COOKIE]);
   if (viewer && libToken?.uid === viewer.id) {
@@ -924,7 +947,12 @@ export default async function handler(req, res) {
     };
     store.users.push(user);
     const https = isHttpsReq(req);
-    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, 60 * 60 * 24 * 30), 60 * 60 * 24 * 30, https);
+    const sessionCookie = makeCookie(
+      SESSION_COOKIE,
+      signToken({ uid: user.id, email: user.email, username: user.username, name: user.name, role: user.role }, 60 * 60 * 24 * 30),
+      60 * 60 * 24 * 30,
+      https,
+    );
     const accountsCookie = buildAccountsCookie(req, user);
     return ok(res, { user: publicUserView(user), admin: null }, undefined, 201, {
       'Set-Cookie': [sessionCookie, accountsCookie],
@@ -942,7 +970,12 @@ export default async function handler(req, res) {
     }
     const maxAge = rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24;
     const https = isHttpsReq(req);
-    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, maxAge), maxAge, https);
+    const sessionCookie = makeCookie(
+      SESSION_COOKIE,
+      signToken({ uid: user.id, email: user.email, username: user.username, name: user.name, role: user.role }, maxAge),
+      maxAge,
+      https,
+    );
     const accountsCookie = buildAccountsCookie(req, user);
     return ok(res, { user: publicUserView(user), admin: null }, undefined, 200, {
       'Set-Cookie': [sessionCookie, accountsCookie],
@@ -973,7 +1006,12 @@ export default async function handler(req, res) {
     }
     user.passwordHash = hashPassword(password);
     const https = isHttpsReq(req);
-    const sessionCookie = makeCookie(SESSION_COOKIE, signToken({ uid: user.id }, 60 * 60 * 24 * 30), 60 * 60 * 24 * 30, https);
+    const sessionCookie = makeCookie(
+      SESSION_COOKIE,
+      signToken({ uid: user.id, email: user.email, username: user.username, name: user.name, role: user.role }, 60 * 60 * 24 * 30),
+      60 * 60 * 24 * 30,
+      https,
+    );
     const accountsCookie = buildAccountsCookie(req, user);
     return ok(res, { user: publicUserView(user), admin: null }, undefined, 200, {
       'Set-Cookie': [sessionCookie, accountsCookie],
@@ -1104,7 +1142,23 @@ export default async function handler(req, res) {
       updatedAt: now,
     };
     store.projects.unshift(pin);
-    return ok(res, hydratePin(pin, viewerId), undefined, 201);
+    const headers = {};
+    if (body.boardId) {
+      let set = store.savesByUser.get(viewer.id);
+      if (!set) {
+        set = new Set();
+        store.savesByUser.set(viewer.id, set);
+      }
+      set.add(pin.id);
+      pin.savesCount += 1;
+      const board = store.collections.find((b) => b.id === body.boardId && b.userId === viewer.id);
+      if (board && !board.projectIds.includes(pin.id)) {
+        board.projectIds.unshift(pin.id);
+        board.updatedAt = now;
+      }
+      headers['Set-Cookie'] = buildLibraryCookie(req, viewer.id);
+    }
+    return ok(res, hydratePin(pin, viewerId), undefined, 201, headers);
   }
 
   const slugMatch = pathname.match(/^\/api\/projects\/slug\/([^/]+)$/);
@@ -1284,29 +1338,32 @@ export default async function handler(req, res) {
   const saveMatch = pathname.match(/^\/api\/pins\/([^/]+)\/save$/);
   if (saveMatch) {
     if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
-    const pin = findVisiblePin(decodeURIComponent(saveMatch[1]), viewerId);
-    if (!pin) return fail(res, 404, 'NOT_FOUND', 'Pin not found');
+    const pinId = decodeURIComponent(saveMatch[1]);
+    const pin = findVisiblePin(pinId, viewerId);
     let set = store.savesByUser.get(viewer.id);
     if (!set) {
       set = new Set();
       store.savesByUser.set(viewer.id, set);
     }
     if (req.method === 'POST') {
-      if (!set.has(pin.id)) {
-        set.add(pin.id);
-        pin.savesCount += 1;
+      if (!set.has(pinId)) {
+        set.add(pinId);
+        if (pin) pin.savesCount += 1;
       }
       const body = await readJsonBody(req);
       if (body.boardId) {
         const board = store.collections.find((b) => b.id === body.boardId && b.userId === viewer.id);
-        if (board && !board.projectIds.includes(pin.id)) board.projectIds.unshift(pin.id);
+        if (board && !board.projectIds.includes(pinId)) {
+          board.projectIds.unshift(pinId);
+          board.updatedAt = new Date().toISOString();
+        }
       }
       return ok(res, { saved: true }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
     if (req.method === 'DELETE') {
-      if (set.delete(pin.id)) pin.savesCount = Math.max(0, pin.savesCount - 1);
+      if (set.delete(pinId) && pin) pin.savesCount = Math.max(0, pin.savesCount - 1);
       for (const b of store.collections) {
-        if (b.userId === viewer.id) b.projectIds = b.projectIds.filter((x) => x !== pin.id);
+        if (b.userId === viewer.id) b.projectIds = b.projectIds.filter((x) => x !== pinId);
       }
       return ok(res, { saved: false }, undefined, 200, { 'Set-Cookie': buildLibraryCookie(req, viewer.id) });
     }
@@ -1424,8 +1481,14 @@ export default async function handler(req, res) {
       for (const p of store.projects) if (p.userId === viewer.id) p.creator = updatedCreator;
       for (const b of store.collections) if (b.userId === viewer.id) b.creator = updatedCreator;
       for (const c of store.comments) if (c.userId === viewer.id) c.author = updatedCreator;
+      const sessionCookie = makeCookie(
+        SESSION_COOKIE,
+        signToken({ uid: viewer.id, email: viewer.email, username: viewer.username, name: viewer.name, role: viewer.role }, 60 * 60 * 24 * 30),
+        60 * 60 * 24 * 30,
+        isHttpsReq(req),
+      );
       return ok(res, publicUserView(viewer), undefined, 200, {
-        'Set-Cookie': buildAccountsCookie(req, viewer),
+        'Set-Cookie': [sessionCookie, buildAccountsCookie(req, viewer)],
       });
     }
   }
@@ -1476,9 +1539,33 @@ export default async function handler(req, res) {
   const followMatch = pathname.match(/^\/api\/users\/([^/]+)\/follow$/);
   if (followMatch) {
     if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
-    const uname = decodeURIComponent(followMatch[1]).toLowerCase();
-    const target = store.users.find((x) => x.username.toLowerCase() === uname);
-    if (!target) return fail(res, 404, 'NOT_FOUND', 'User not found');
+    const rawUname = decodeURIComponent(followMatch[1]);
+    const uname = rawUname.toLowerCase();
+    let target = store.users.find((x) => x.username.toLowerCase() === uname);
+    if (!target) {
+      const fromPin = store.projects.find((p) => p.creator?.username.toLowerCase() === uname)?.creator;
+      target = {
+        id: fromPin?.id ?? `user-ext-${slugify(uname) || crypto.randomUUID().slice(0, 6)}`,
+        email: `${uname}@pinterest.local`,
+        username: fromPin?.username ?? rawUname,
+        name: fromPin?.name ?? rawUname,
+        role: 'user',
+        bio: '',
+        avatarUrl: fromPin?.avatarUrl ?? null,
+        coverUrl: null,
+        website: null,
+        socials: [],
+        interests: [],
+        requireFollowApproval: false,
+        followers: 0,
+        following: 0,
+        baseFollowers: 0,
+        baseFollowing: 0,
+        passwordHash: null,
+        createdAt: new Date().toISOString(),
+      };
+      store.users.push(target);
+    }
     if (target.id === viewer.id) return fail(res, 400, 'BAD_REQUEST', 'You cannot follow yourself');
     let set = store.followsByUser.get(viewer.id);
     if (!set) {

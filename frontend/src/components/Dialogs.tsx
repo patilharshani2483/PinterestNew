@@ -60,7 +60,7 @@ function Active({ dialog, close }: { dialog: Dialog; close: () => void }) {
     case 'auth':
       return <AuthModal initialMode={dialog.mode} redirectTo={dialog.redirectTo} close={close} />;
     case 'create-project':
-      return <CreateProjectModal onClose={close} />;
+      return <CreateProjectModal boardId={dialog.boardId} onClose={close} />;
     case 'edit-project':
       return <CreateProjectModal project={dialog.project} onClose={close} />;
     case 'delete-project':

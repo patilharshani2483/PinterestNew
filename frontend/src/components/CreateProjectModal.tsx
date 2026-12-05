@@ -7,7 +7,7 @@ import { Modal } from './Modal';
 import { ProjectForm } from './ProjectForm';
 
 /** Creates a pin, or edits one when `project` is given. */
-export function CreateProjectModal({ project, onClose }: { project?: Project; onClose: () => void }) {
+export function CreateProjectModal({ project, boardId, onClose }: { project?: Project; boardId?: string; onClose: () => void }) {
   const toast = useToast();
   const navigate = useNavigate();
   const title = project ? 'Edit Pin' : 'Create Pin';
@@ -15,6 +15,7 @@ export function CreateProjectModal({ project, onClose }: { project?: Project; on
     <Modal label={title} onClose={onClose} className="max-h-[90dvh] max-w-[640px] overflow-y-auto">
       <ProjectForm
         project={project}
+        defaultBoardId={boardId}
         stacked
         onSaved={(saved) => {
           onClose();

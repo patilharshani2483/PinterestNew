@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Ellipsis, Lock } from 'lucide-react';
+import { Ellipsis, Lock, Plus } from 'lucide-react';
 import { Avatar } from '@/components/Avatar';
 import { Button, IconButton } from '@/components/Button';
 import { MasonryGrid, MasonrySkeleton } from '@/components/MasonryGrid';
@@ -72,7 +72,7 @@ export function BoardPage() {
           {board.isPrivate && ' · Private board'}
         </p>
         {!board.isPrivate && (
-          <div className="mt-2">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             <ShareMenu
               path={`/board/${board.id}`}
               title={board.name}
@@ -82,6 +82,18 @@ export function BoardPage() {
               badge="Board"
               gallery={ordered}
             />
+            {canEdit && (
+              <Button size="md" variant="red" onClick={() => open({ type: 'create-project', boardId: board.id })}>
+                <Plus size={16} /> Add Pin
+              </Button>
+            )}
+          </div>
+        )}
+        {board.isPrivate && canEdit && (
+          <div className="mt-3 flex justify-center">
+            <Button size="md" variant="red" onClick={() => open({ type: 'create-project', boardId: board.id })}>
+              <Plus size={16} /> Add Pin
+            </Button>
           </div>
         )}
         <Popover anchor={ref} open={menu} onClose={() => setMenu(false)} label="Board options" width={190} align="center">
@@ -98,8 +110,13 @@ export function BoardPage() {
       ) : ordered.length ? (
         <MasonryGrid projects={ordered} boardId={board.id} />
       ) : (
-        <EmptyState title="This board is empty" text={canEdit ? 'Save Pins to it from the board menu on any Pin.' : undefined}>
-          <Button variant="red" size="lg" onClick={() => navigate('/')}>Find Pins</Button>
+        <EmptyState title="This board is empty" text={canEdit ? 'Add a new Pin here or save existing Pins from any feed.' : undefined}>
+          {canEdit && (
+            <Button variant="red" size="lg" onClick={() => open({ type: 'create-project', boardId: board.id })}>
+              <Plus size={18} /> Add Pin
+            </Button>
+          )}
+          <Button variant={canEdit ? 'gray' : 'red'} size="lg" onClick={() => navigate('/')}>Find Pins</Button>
         </EmptyState>
       )}
     </div>

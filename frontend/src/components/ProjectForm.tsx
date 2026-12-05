@@ -138,18 +138,19 @@ function readVideoFile(file: File): Promise<{
 
 interface Props {
   project?: Project;
+  defaultBoardId?: string;
   onSaved: (project: Project) => void;
   renderActions: (state: { busy: boolean }) => ReactNode;
   stacked?: boolean;
 }
 
-export function ProjectForm({ project, onSaved, renderActions, stacked }: Props) {
+export function ProjectForm({ project, defaultBoardId, onSaved, renderActions, stacked }: Props) {
   const categories = useQuery('categories', api.categories);
-  const { boards } = useLibrary();
+  const { boards, reload } = useLibrary();
   const { isOwner } = useOwner();
   const [draft] = useState(() => (project ? null : readLocal<Draft | null>(DRAFT_KEY, null)));
-  const [values, setValues] = useState<Draft['values']>(
-    draft?.values ?? {
+  const [values, setValues] = useState<Draft['values']>(() => ({
+    ...(draft?.values ?? {
       title: project?.title ?? '',
       description: project?.description ?? '',
       price: project?.price ?? '',
@@ -158,8 +159,9 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
       featured: project?.featured ?? false,
       isPrivate: project?.isPrivate ?? false,
       boardId: '',
-    },
-  );
+    }),
+    boardId: project ? '' : (defaultBoardId || draft?.values.boardId || ''),
+  }));
   const [tags, setTags] = useState(draft?.tags ?? project?.tags ?? []);
   const [tagText, setTagText] = useState('');
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -294,6 +296,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
       };
       const saved = project ? await api.updateProject(project.id, body) : await api.createProject(body);
       if (!project) removeLocal(DRAFT_KEY);
+      if (body.boardId) await reload();
       queryCache.invalidate();
       queryCache.set(`project:${saved.id}`, saved);
       onSaved(saved);
