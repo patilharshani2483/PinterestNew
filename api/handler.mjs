@@ -15,6 +15,7 @@ const DEFAULT_DESCRIPTION = 'Discover recipes, home ideas, style inspiration and
 const SESSION_COOKIE = 'pinterest_vercel_session';
 const ACCOUNTS_COOKIE = 'pinterest_vercel_accounts';
 const LIBRARY_COOKIE = 'pinterest_vercel_library';
+const COMMENTS_COOKIE = 'pinterest_vercel_comments';
 const SESSION_SECRET =
   process.env.SESSION_SECRET ||
   crypto.createHash('sha256').update(process.env.VERCEL_PROJECT_ID || 'pinterest-vercel-auth-v1').digest('hex');
@@ -199,6 +200,8 @@ function createStore() {
     requireFollowApproval: Boolean(u.requireFollowApproval),
     followers: u.followers ?? 0,
     following: u.following ?? 0,
+    baseFollowers: u.followers ?? 0,
+    baseFollowing: u.following ?? 0,
     passwordHash: null,
     createdAt: '2026-11-20T09:00:00.000Z',
   }));
@@ -356,6 +359,10 @@ function parseCookies(req) {
   return out;
 }
 
+function stripHugeDataUrl(val) {
+  return typeof val === 'string' && val.startsWith('data:') && val.length > 1200 ? null : (val ?? null);
+}
+
 function hydrateFromCookies(req) {
   const cookies = parseCookies(req);
   const accToken = verifyToken(cookies[ACCOUNTS_COOKIE]);
@@ -364,9 +371,21 @@ function hydrateFromCookies(req) {
       if (!u?.id || !u?.email || !u?.username) continue;
       const idx = store.users.findIndex((x) => x.id === u.id || x.email.toLowerCase() === String(u.email).toLowerCase());
       if (idx >= 0) {
-        store.users[idx] = { ...store.users[idx], ...u };
+        const existing = store.users[idx];
+        store.users[idx] = {
+          ...existing,
+          ...u,
+          avatarUrl: u.avatarUrl ?? existing.avatarUrl ?? null,
+          coverUrl: u.coverUrl ?? existing.coverUrl ?? null,
+          baseFollowers: existing.baseFollowers ?? u.baseFollowers ?? u.followers ?? 0,
+          baseFollowing: existing.baseFollowing ?? u.baseFollowing ?? u.following ?? 0,
+        };
       } else {
-        store.users.push(u);
+        store.users.push({
+          ...u,
+          baseFollowers: u.baseFollowers ?? u.followers ?? 0,
+          baseFollowing: u.baseFollowing ?? u.following ?? 0,
+        });
       }
     }
   }
@@ -382,6 +401,9 @@ function hydrateFromCookies(req) {
     if (Array.isArray(libToken.likedIds)) {
       store.likesByUser.set(viewer.id, new Set(libToken.likedIds));
     }
+    if (Array.isArray(libToken.followingIds)) {
+      store.followsByUser.set(viewer.id, new Set(libToken.followingIds));
+    }
     if (Array.isArray(libToken.boards)) {
       for (const b of libToken.boards) {
         if (!b?.id) continue;
@@ -392,6 +414,21 @@ function hydrateFromCookies(req) {
       }
     }
   }
+
+  const cmtToken = verifyToken(cookies[COMMENTS_COOKIE]);
+  if (Array.isArray(cmtToken?.comments)) {
+    for (const c of cmtToken.comments) {
+      if (!c?.id || !c?.projectId || !c?.body) continue;
+      const authorUser = store.userById(c.userId);
+      const hydrated = {
+        ...c,
+        author: store.toCreator(authorUser) ?? c.author ?? { id: c.userId, username: 'user', name: 'User', avatarUrl: null },
+      };
+      const idx = store.comments.findIndex((x) => x.id === c.id);
+      if (idx >= 0) store.comments[idx] = hydrated;
+      else store.comments.push(hydrated);
+    }
+  }
   return { cookies, viewer };
 }
 
@@ -399,18 +436,24 @@ function buildAccountsCookie(req, user) {
   const cookies = parseCookies(req);
   const prev = verifyToken(cookies[ACCOUNTS_COOKIE]);
   const list = Array.isArray(prev?.users) ? [...prev.users] : [];
-  const cleanUser = { ...user };
+  const { baseFollowers: _bf, baseFollowing: _bf2, ...rest } = user;
+  const cleanUser = {
+    ...rest,
+    avatarUrl: stripHugeDataUrl(rest.avatarUrl),
+    coverUrl: stripHugeDataUrl(rest.coverUrl),
+  };
   const idx = list.findIndex((x) => x.id === cleanUser.id || x.email.toLowerCase() === cleanUser.email.toLowerCase());
   if (idx >= 0) list[idx] = cleanUser;
   else list.push(cleanUser);
-  // Keep latest 5 accounts to stay well within 4KB cookie limit
-  const trimmed = list.slice(-5);
+  // Keep latest 4 accounts to stay well within 4KB cookie limit
+  const trimmed = list.slice(-4);
   return makeCookie(ACCOUNTS_COOKIE, signToken({ users: trimmed }, 60 * 60 * 24 * 365), 60 * 60 * 24 * 365, isHttpsReq(req));
 }
 
 function buildLibraryCookie(req, userId) {
   const savedIds = [...(store.savesByUser.get(userId) ?? [])].slice(0, 80);
   const likedIds = [...(store.likesByUser.get(userId) ?? [])].slice(0, 80);
+  const followingIds = [...(store.followsByUser.get(userId) ?? [])].slice(0, 80);
   const boards = store.collections
     .filter((b) => b.userId === userId)
     .slice(0, 20)
@@ -419,23 +462,129 @@ function buildLibraryCookie(req, userId) {
       name,
       description,
       isPrivate,
-      coverUrl,
+      coverUrl: stripHugeDataUrl(coverUrl),
       projectIds: projectIds.slice(0, 40),
       createdAt,
       updatedAt,
     }));
   return makeCookie(
     LIBRARY_COOKIE,
-    signToken({ uid: userId, savedIds, likedIds, boards }, 60 * 60 * 24 * 365),
+    signToken({ uid: userId, savedIds, likedIds, followingIds, boards }, 60 * 60 * 24 * 365),
     60 * 60 * 24 * 365,
     isHttpsReq(req),
   );
 }
 
+function buildCommentsCookie(req) {
+  const compact = store.comments.slice(-25).map((c) => ({
+    id: c.id,
+    projectId: c.projectId,
+    userId: c.userId,
+    parentId: c.parentId ?? null,
+    body: String(c.body).slice(0, 400),
+    author: {
+      id: c.author?.id ?? c.userId,
+      username: c.author?.username ?? 'user',
+      name: c.author?.name ?? 'User',
+      avatarUrl: stripHugeDataUrl(c.author?.avatarUrl),
+    },
+    createdAt: c.createdAt,
+    updatedAt: c.updatedAt,
+  }));
+  let list = compact;
+  let token = signToken({ comments: list }, 60 * 60 * 24 * 90);
+  while (list.length > 1 && encodeURIComponent(token).length > 3500) {
+    list = list.slice(1);
+    token = signToken({ comments: list }, 60 * 60 * 24 * 90);
+  }
+  return makeCookie(COMMENTS_COOKIE, token, 60 * 60 * 24 * 90, isHttpsReq(req));
+}
+
+function computeFollowersCount(u) {
+  let extra = 0;
+  for (const [, set] of store.followsByUser) {
+    if (set.has(u.id)) extra += 1;
+  }
+  return (u.baseFollowers ?? u.followers ?? 0) + extra;
+}
+
+function computeFollowingCount(u) {
+  const set = store.followsByUser.get(u.id);
+  return (u.baseFollowing ?? u.following ?? 0) + (set ? set.size : 0);
+}
+
+function hydrateUserView(u, viewerId) {
+  const followingSet = viewerId ? store.followsByUser.get(viewerId) : null;
+  const isFollowing = Boolean(followingSet?.has(u.id));
+  const { passwordHash: _pw, baseFollowers: _bf, baseFollowing: _bf2, ...safe } = u;
+  return {
+    ...safe,
+    followers: computeFollowersCount(u),
+    following: computeFollowingCount(u),
+    isFollowing,
+    followStatus: isFollowing ? 'following' : 'none',
+    pinsCount: store.projects.filter((p) => p.userId === u.id && (!p.isPrivate || u.id === viewerId)).length,
+    boardsCount: store.collections.filter((b) => b.userId === u.id && (!b.isPrivate || u.id === viewerId)).length,
+  };
+}
+
+function readImageDimensions(buf, mime) {
+  try {
+    if (mime === 'image/png' && buf.length >= 24 && buf.toString('ascii', 1, 4) === 'PNG') {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    }
+    if (mime === 'image/gif' && buf.length >= 10 && buf.toString('ascii', 0, 3) === 'GIF') {
+      return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    }
+    if (mime === 'image/webp' && buf.length >= 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = buf.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ' && buf.length >= 30) {
+        return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+      }
+      if (chunk === 'VP8L' && buf.length >= 25) {
+        const b = buf.readUInt32LE(21);
+        return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
+      }
+      if (chunk === 'VP8X' && buf.length >= 30) {
+        return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+      }
+    }
+    if (mime === 'image/jpeg' || (buf[0] === 0xff && buf[1] === 0xd8)) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) {
+          i += 1;
+          continue;
+        }
+        const marker = buf[i + 1];
+        if (marker === 0xd8 || marker === 0xd9 || marker === 0x00 || (marker >= 0xd0 && marker <= 0xd7)) {
+          i += 2;
+          continue;
+        }
+        const len = buf.readUInt16BE(i + 2);
+        if ((marker >= 0xc0 && marker <= 0xc3) || (marker >= 0xc5 && marker <= 0xc7) || (marker >= 0xc9 && marker <= 0xcb) || (marker >= 0xcd && marker <= 0xcf)) {
+          if (i + 8 < buf.length) {
+            return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+          }
+        }
+        if (len < 2) break;
+        i += 2 + len;
+      }
+    }
+  } catch {
+    // fallback
+  }
+  return { width: 800, height: 1000 };
+}
+
 function publicUserView(u) {
   if (!u) return null;
-  const { passwordHash: _pw, ...safe } = u;
-  return safe;
+  const { passwordHash: _pw, baseFollowers: _bf, baseFollowing: _bf2, ...safe } = u;
+  return {
+    ...safe,
+    followers: computeFollowersCount(u),
+    following: computeFollowingCount(u),
+  };
 }
 
 function sendJson(res, status, payload, extraHeaders = {}) {
@@ -739,6 +888,8 @@ export default async function handler(req, res) {
       requireFollowApproval: Boolean(body.requireFollowApproval),
       followers: 0,
       following: 0,
+      baseFollowers: 0,
+      baseFollowing: 0,
       passwordHash: hashPassword(password),
       createdAt: new Date().toISOString(),
     };
@@ -977,7 +1128,32 @@ export default async function handler(req, res) {
       };
       store.comments.push(comment);
       pin.commentsCount += 1;
-      return ok(res, comment, undefined, 201);
+      return ok(res, comment, undefined, 201, { 'Set-Cookie': buildCommentsCookie(req) });
+    }
+  }
+
+  const commentMatch = pathname.match(/^\/api\/comments\/([^/]+)$/);
+  if (commentMatch) {
+    if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
+    const id = decodeURIComponent(commentMatch[1]);
+    const comment = store.comments.find((c) => c.id === id);
+    if (!comment) return fail(res, 404, 'NOT_FOUND', 'Comment not found');
+    if (comment.userId !== viewer.id && viewer.role !== 'admin') return fail(res, 403, 'FORBIDDEN', 'Forbidden');
+    if (req.method === 'PUT') {
+      const body = await readJsonBody(req);
+      const text = String(body.body || '').trim();
+      if (!text) return fail(res, 400, 'VALIDATION_ERROR', 'Write a comment');
+      comment.body = text;
+      comment.updatedAt = new Date().toISOString();
+      return ok(res, comment, undefined, 200, { 'Set-Cookie': buildCommentsCookie(req) });
+    }
+    if (req.method === 'DELETE') {
+      const before = store.comments.length;
+      store.comments = store.comments.filter((c) => c.id !== id && c.parentId !== id);
+      const removed = before - store.comments.length;
+      const pin = store.projects.find((p) => p.id === comment.projectId);
+      if (pin) pin.commentsCount = Math.max(0, pin.commentsCount - removed);
+      return ok(res, { id }, undefined, 200, { 'Set-Cookie': buildCommentsCookie(req) });
     }
   }
 
@@ -1052,7 +1228,10 @@ export default async function handler(req, res) {
       });
     }
     const profiles = q
-      ? store.users.filter((u) => `${u.name} ${u.username} ${u.bio}`.toLowerCase().includes(q)).slice(0, 6)
+      ? store.users
+          .filter((u) => `${u.name} ${u.username} ${u.bio}`.toLowerCase().includes(q))
+          .slice(0, 6)
+          .map((u) => hydrateUserView(u, viewerId))
       : [];
     const boards = q
       ? store.collections.filter((b) => !b.isPrivate && `${b.name} ${b.description}`.toLowerCase().includes(q)).slice(0, 6)
@@ -1210,7 +1389,38 @@ export default async function handler(req, res) {
   }
 
   if (pathname === '/api/users/recommended' && req.method === 'GET') {
-    return ok(res, store.users.filter((u) => u.id !== viewerId).slice(0, 6));
+    return ok(res, store.users.filter((u) => u.id !== viewerId).slice(0, 6).map((u) => hydrateUserView(u, viewerId)));
+  }
+
+  const followersMatch = pathname.match(/^\/api\/users\/([^/]+)\/followers$/);
+  if (followersMatch && req.method === 'GET') {
+    const uname = decodeURIComponent(followersMatch[1]).toLowerCase();
+    const target = store.users.find((x) => x.username.toLowerCase() === uname);
+    if (!target) return fail(res, 404, 'NOT_FOUND', 'User not found');
+    const explicit = [];
+    for (const [uid, set] of store.followsByUser) {
+      if (set.has(target.id)) {
+        const u = store.userById(uid);
+        if (u) explicit.push(u);
+      }
+    }
+    const seedSample = (target.baseFollowers ?? 0) > 0
+      ? store.users.filter((u) => u.id !== target.id && !explicit.some((x) => x.id === u.id)).slice(0, 4)
+      : [];
+    return ok(res, [...explicit, ...seedSample].map((u) => hydrateUserView(u, viewerId)));
+  }
+
+  const followingMatch = pathname.match(/^\/api\/users\/([^/]+)\/following$/);
+  if (followingMatch && req.method === 'GET') {
+    const uname = decodeURIComponent(followingMatch[1]).toLowerCase();
+    const target = store.users.find((x) => x.username.toLowerCase() === uname);
+    if (!target) return fail(res, 404, 'NOT_FOUND', 'User not found');
+    const set = store.followsByUser.get(target.id);
+    const explicit = set ? [...set].map((id) => store.userById(id)).filter(Boolean) : [];
+    const seedSample = (target.baseFollowing ?? 0) > 0
+      ? store.users.filter((u) => u.id !== target.id && !explicit.some((x) => x.id === u.id)).slice(0, 4)
+      : [];
+    return ok(res, [...explicit, ...seedSample].map((u) => hydrateUserView(u, viewerId)));
   }
 
   const userMatch = pathname.match(/^\/api\/users\/([^/]+)$/);
@@ -1218,15 +1428,7 @@ export default async function handler(req, res) {
     const uname = decodeURIComponent(userMatch[1]).toLowerCase();
     const u = store.users.find((x) => x.username.toLowerCase() === uname);
     if (!u) return fail(res, 404, 'NOT_FOUND', 'User not found');
-    const followingSet = viewerId ? store.followsByUser.get(viewerId) : null;
-    const isFollowing = Boolean(followingSet?.has(u.id));
-    return ok(res, {
-      ...u,
-      isFollowing,
-      followStatus: isFollowing ? 'following' : 'none',
-      pinsCount: store.projects.filter((p) => p.userId === u.id && (!p.isPrivate || u.id === viewerId)).length,
-      boardsCount: store.collections.filter((b) => b.userId === u.id && (!b.isPrivate || u.id === viewerId)).length,
-    });
+    return ok(res, hydrateUserView(u, viewerId));
   }
 
   const followMatch = pathname.match(/^\/api\/users\/([^/]+)\/follow$/);
@@ -1235,25 +1437,31 @@ export default async function handler(req, res) {
     const uname = decodeURIComponent(followMatch[1]).toLowerCase();
     const target = store.users.find((x) => x.username.toLowerCase() === uname);
     if (!target) return fail(res, 404, 'NOT_FOUND', 'User not found');
+    if (target.id === viewer.id) return fail(res, 400, 'BAD_REQUEST', 'You cannot follow yourself');
     let set = store.followsByUser.get(viewer.id);
     if (!set) {
       set = new Set();
       store.followsByUser.set(viewer.id, set);
     }
     if (req.method === 'POST') {
-      if (!set.has(target.id)) {
-        set.add(target.id);
-        target.followers += 1;
-        viewer.following += 1;
-      }
-      return ok(res, { following: true, requested: false, followStatus: 'following', followers: target.followers });
+      set.add(target.id);
+      return ok(
+        res,
+        { following: true, requested: false, followStatus: 'following', followers: computeFollowersCount(target) },
+        undefined,
+        200,
+        { 'Set-Cookie': buildLibraryCookie(req, viewer.id) },
+      );
     }
     if (req.method === 'DELETE') {
-      if (set.delete(target.id)) {
-        target.followers = Math.max(0, target.followers - 1);
-        viewer.following = Math.max(0, viewer.following - 1);
-      }
-      return ok(res, { following: false, requested: false, followStatus: 'none', followers: target.followers });
+      set.delete(target.id);
+      return ok(
+        res,
+        { following: false, requested: false, followStatus: 'none', followers: computeFollowersCount(target) },
+        undefined,
+        200,
+        { 'Set-Cookie': buildLibraryCookie(req, viewer.id) },
+      );
     }
   }
 
@@ -1283,10 +1491,29 @@ export default async function handler(req, res) {
     const file = form.get('image');
     if (!file || typeof file === 'string') return fail(res, 400, 'BAD_REQUEST', 'Attach an image');
     const buf = Buffer.from(await file.arrayBuffer());
-    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : file.type === 'image/gif' ? 'gif' : 'jpg';
+    const contentType = file.type || 'image/jpeg';
+    const { width, height } = readImageDimensions(buf, contentType);
+    const dataUrl = `data:${contentType};base64,${buf.toString('base64')}`;
+    const ext = contentType === 'image/png' ? 'png' : contentType === 'image/webp' ? 'webp' : contentType === 'image/gif' ? 'gif' : 'jpg';
     const key = `${crypto.randomUUID()}.${ext}`;
-    store.uploads.set(key, { buffer: buf, contentType: file.type || 'image/jpeg' });
-    return ok(res, { id: key, url: `/uploads/${key}`, width: 800, height: 1000, size: buf.length, contentType: file.type }, undefined, 201);
+    store.uploads.set(key, { buffer: buf, contentType });
+    return ok(res, { id: key, url: dataUrl, width, height, size: buf.length, contentType }, undefined, 201);
+  }
+
+  if (pathname === '/api/upload/video' && req.method === 'POST') {
+    if (!viewer) return fail(res, 401, 'UNAUTHORIZED', 'Sign in first');
+    const raw = await readRawBody(req);
+    const webReq = new Request('http://localhost/api/upload/video', { method: 'POST', headers: req.headers, body: raw });
+    const form = await webReq.formData();
+    const file = form.get('video');
+    if (!file || typeof file === 'string') return fail(res, 400, 'BAD_REQUEST', 'Attach a video');
+    const buf = Buffer.from(await file.arrayBuffer());
+    const contentType = file.type || 'video/mp4';
+    const duration = Math.max(1, Number(form.get('duration')) || 1);
+    const width = Math.max(1, Number(form.get('width')) || 720);
+    const height = Math.max(1, Number(form.get('height')) || 960);
+    const dataUrl = `data:${contentType};base64,${buf.toString('base64')}`;
+    return ok(res, { url: dataUrl, width, height, duration, size: buf.length, contentType }, undefined, 201);
   }
 
   return fail(res, 404, 'NOT_FOUND', `Route ${req.method} ${pathname} not found`);

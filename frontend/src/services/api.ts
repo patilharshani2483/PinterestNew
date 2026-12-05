@@ -125,17 +125,107 @@ export interface ProjectQuery {
 
 export type SearchType = 'all' | 'images' | 'videos' | 'profiles' | 'boards';
 
+const LOCAL_PINS_KEY = 'pinterest:vercel-local-pins';
+
+function readLocalPins(): Project[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_PINS_KEY);
+    return raw ? (JSON.parse(raw) as Project[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalPins(pins: Project[]) {
+  try {
+    localStorage.setItem(LOCAL_PINS_KEY, JSON.stringify(pins.slice(0, 20)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function saveLocalPin(pin: Project) {
+  if (!pin.image?.url?.startsWith('data:')) return;
+  const list = readLocalPins().filter((p) => p.id !== pin.id);
+  writeLocalPins([pin, ...list]);
+}
+
+function removeLocalPin(id: string) {
+  const list = readLocalPins();
+  if (list.some((p) => p.id === id)) writeLocalPins(list.filter((p) => p.id !== id));
+}
+
+function mergeLocalPins(items: Project[], q: ProjectQuery): Project[] {
+  const local = readLocalPins();
+  if (!local.length) return items;
+  const existing = new Set(items.map((p) => p.id));
+  const extra = local.filter((p) => {
+    if (existing.has(p.id)) return false;
+    if (q.category && p.category !== q.category) return false;
+    if (q.tag && !p.tags.includes(q.tag)) return false;
+    if (q.mediaType && p.mediaType !== q.mediaType) return false;
+    if (q.userId && p.userId !== q.userId) return false;
+    if (q.username && p.creator?.username.toLowerCase() !== q.username.toLowerCase()) return false;
+    if (q.feed === 'following') return false;
+    return true;
+  });
+  return extra.length && (q.page ?? 1) === 1 ? [...extra, ...items] : items;
+}
+
 export const api = {
-  projects: (q: ProjectQuery = {}) => paged<Project>('/projects', { ...q }),
-  project: (id: string) => data<Project>('GET', `/projects/${enc(id)}`),
-  related: (id: string) => data<Project[]>('GET', `/projects/${enc(id)}/related`),
-  createProject: (body: ProjectInput) => data<Project>('POST', '/projects', { body }),
-  updateProject: (id: string, body: Partial<ProjectInput>) => data<Project>('PUT', `/projects/${enc(id)}`, { body }),
-  deleteProject: (id: string) => data<{ id: string }>('DELETE', `/projects/${enc(id)}`),
+  async projects(q: ProjectQuery = {}) {
+    const res = await paged<Project>('/projects', { ...q });
+    return { ...res, items: mergeLocalPins(res.items, q) };
+  },
+  async project(id: string) {
+    try {
+      return await data<Project>('GET', `/projects/${enc(id)}`);
+    } catch (err) {
+      if (err instanceof ApiRequestError && err.status === 404) {
+        const local = readLocalPins().find((p) => p.id === id || p.slug === id);
+        if (local) return local;
+      }
+      throw err;
+    }
+  },
+  async related(id: string) {
+    try {
+      return await data<Project[]>('GET', `/projects/${enc(id)}/related`);
+    } catch (err) {
+      if (err instanceof ApiRequestError && err.status === 404) {
+        const local = readLocalPins().find((p) => p.id === id);
+        if (local) return (await paged<Project>('/projects', { category: local.category, limit: 18 })).items;
+      }
+      throw err;
+    }
+  },
+  async createProject(body: ProjectInput) {
+    const saved = await data<Project>('POST', '/projects', { body });
+    saveLocalPin(saved);
+    return saved;
+  },
+  async updateProject(id: string, body: Partial<ProjectInput>) {
+    const saved = await data<Project>('PUT', `/projects/${enc(id)}`, { body });
+    saveLocalPin(saved);
+    return saved;
+  },
+  async deleteProject(id: string) {
+    removeLocalPin(id);
+    return data<{ id: string }>('DELETE', `/projects/${enc(id)}`);
+  },
   async projectsByIds(ids: string[]) {
     const all: Project[] = [];
     for (let i = 0; i < ids.length; i += 100) {
       all.push(...(await paged<Project>('/projects', { ids: ids.slice(i, i + 100).join(','), limit: 100 })).items);
+    }
+    const found = new Set(all.map((p) => p.id));
+    const missing = ids.filter((id) => !found.has(id));
+    if (missing.length) {
+      const localMap = new Map(readLocalPins().map((p) => [p.id, p]));
+      for (const id of missing) {
+        const p = localMap.get(id);
+        if (p) all.push(p);
+      }
     }
     return all;
   },

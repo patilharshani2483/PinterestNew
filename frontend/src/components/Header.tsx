@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
-import { Bell, Bookmark, Check, ChevronDown, LogOut, Pencil, PlusSquare, User } from 'lucide-react';
+import { Bell, Bookmark, Check, ChevronDown, LogOut, Pencil, PlusSquare } from 'lucide-react';
 import { useOwner } from '@/context/OwnerContext';
 import { useToast } from '@/context/ToastContext';
 import { useUI } from '@/context/UIContext';
@@ -91,12 +91,11 @@ function AccountMenu() {
             <Avatar profile={user ?? undefined} size={52} />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold">{user?.name ?? 'User'}</span>
-              <span className="block truncate text-sm text-muted">@{user?.username ?? 'account'}{isOwner ? ' · Owner' : ''}</span>
+              <span className="block truncate text-sm text-muted">@{user?.username ?? 'account'}{isOwner ? ' · Owner' : ''} · View profile</span>
             </span>
             <Check size={20} />
           </Link>
           <p className="px-2 pt-4 pb-1 text-xs text-muted">Your account</p>
-          <MenuItem icon={<User size={20} />} onClick={run(() => navigate('/profile'))}>Your profile</MenuItem>
           <MenuItem icon={<Bookmark size={20} />} onClick={run(() => navigate('/saved'))}>Saved &amp; Boards</MenuItem>
           <MenuItem icon={<PlusSquare size={20} />} onClick={run(() => navigate('/create'))}>Create Pin</MenuItem>
           <MenuItem icon={<Bell size={20} />} onClick={run(() => navigate('/notifications'))}>Notifications</MenuItem>

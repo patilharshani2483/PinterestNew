@@ -8,8 +8,8 @@ export function domainOf(url: string) {
   }
 }
 
-export const primaryLink = (p: { websiteUrl: string | null; demoUrl: string | null; githubUrl: string | null }) =>
-  p.websiteUrl ?? p.demoUrl ?? p.githubUrl;
+export const primaryLink = (p: { websiteUrl: string | null; demoUrl: string | null; githubUrl?: string | null }) =>
+  p.websiteUrl ?? p.demoUrl ?? null;
 
 export const compactNumber = (n: number) =>
   new Intl.NumberFormat('en', { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
@@ -29,17 +29,17 @@ export const uid = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()
 const MAX_UPLOAD_WIDTH = 1600;
 
 /** Shrinks oversized photos before upload. GIFs are left alone so they keep animating. */
-export async function shrinkImage(file: File): Promise<File> {
+export async function shrinkImage(file: File, maxWidth = MAX_UPLOAD_WIDTH, quality = 0.88): Promise<File> {
   if (file.type === 'image/gif') return file;
   const bitmap = await createImageBitmap(file);
   try {
-    if (bitmap.width <= MAX_UPLOAD_WIDTH) return file;
+    if (bitmap.width <= maxWidth) return file;
     const canvas = document.createElement('canvas');
-    canvas.width = MAX_UPLOAD_WIDTH;
-    canvas.height = Math.round((bitmap.height * MAX_UPLOAD_WIDTH) / bitmap.width);
+    canvas.width = maxWidth;
+    canvas.height = Math.round((bitmap.height * maxWidth) / bitmap.width);
     canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const type = file.type === 'image/png' ? 'image/webp' : file.type;
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.88));
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
     return blob && blob.size < file.size ? new File([blob], file.name, { type: blob.type }) : file;
   } finally {
     bitmap.close();

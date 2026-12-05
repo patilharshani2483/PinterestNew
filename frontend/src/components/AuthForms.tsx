@@ -192,7 +192,7 @@ export function RegisterForm({
   const { register } = useOwner();
   const toast = useToast();
   const [form, setForm] = useState({ email: '', name: '', username: '', password: '', confirmPassword: '' });
-  const [interests, setInterests] = useState<string[]>(['fashion', 'design', 'home-decor']);
+  const [interests, setInterests] = useState<string[]>([]);
   const [requireFollowApproval, setRequireFollowApproval] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);

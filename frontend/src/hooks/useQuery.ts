@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { queryCache } from '@/services/queryCache';
 
 interface State<T> {
@@ -12,11 +12,14 @@ export function useQuery<T>(key: string | null, fetcher: () => Promise<T>) {
   const version = useSyncExternalStore(queryCache.subscribe, queryCache.version);
   const [state, setState] = useState<State<T>>(() => ({ key, data: key ? queryCache.get<T>(key) : undefined }));
   const [attempt, setAttempt] = useState(0);
+  const forceAttemptRef = useRef(0);
 
   useEffect(() => {
     if (key === null) return;
+    const isForcedRetry = attempt !== forceAttemptRef.current;
+    forceAttemptRef.current = attempt;
     const cached = queryCache.get<T>(key);
-    if (cached !== undefined) {
+    if (!isForcedRetry && cached !== undefined) {
       setState({ key, data: cached });
       return;
     }

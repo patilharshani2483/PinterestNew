@@ -38,8 +38,6 @@ interface Draft {
     description: string;
     price: string;
     websiteUrl: string;
-    demoUrl: string;
-    githubUrl: string;
     category: string;
     featured: boolean;
     isPrivate: boolean;
@@ -155,9 +153,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
       title: project?.title ?? '',
       description: project?.description ?? '',
       price: project?.price ?? '',
-      websiteUrl: project?.websiteUrl ?? '',
-      demoUrl: project?.demoUrl ?? '',
-      githubUrl: project?.githubUrl ?? '',
+      websiteUrl: project?.websiteUrl ?? project?.demoUrl ?? '',
       category: project?.category ?? '',
       featured: project?.featured ?? false,
       isPrivate: project?.isPrivate ?? false,
@@ -290,8 +286,8 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
         tags: allTags,
         price: values.price.trim() || null,
         websiteUrl: withScheme(values.websiteUrl),
-        demoUrl: withScheme(values.demoUrl),
-        githubUrl: withScheme(values.githubUrl),
+        demoUrl: null,
+        githubUrl: null,
         featured: values.featured,
         isPrivate: values.isPrivate,
         boardId: !project && values.boardId ? values.boardId : undefined,
@@ -299,6 +295,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
       const saved = project ? await api.updateProject(project.id, body) : await api.createProject(body);
       if (!project) removeLocal(DRAFT_KEY);
       queryCache.invalidate();
+      queryCache.set(`project:${saved.id}`, saved);
       onSaved(saved);
     } catch (error) {
       const fields = error instanceof ApiRequestError ? (error.fields as Errors) : {};
@@ -424,11 +421,7 @@ export function ProjectForm({ project, onSaved, renderActions, stacked }: Props)
           <TextArea label="Description" placeholder="Add a detailed description" rows={4} value={values.description} onChange={set('description')} error={errors.description} maxLength={2000} />
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Price (optional)" placeholder="e.g. ₹1,499 or $49" value={values.price} onChange={set('price')} error={errors.price} maxLength={40} />
-            <TextField label="Link" placeholder="Add a destination link (optional)" inputMode="url" value={values.websiteUrl} onChange={set('websiteUrl')} error={errors.websiteUrl} />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label="Live demo" placeholder="Optional demo URL" inputMode="url" value={values.demoUrl} onChange={set('demoUrl')} error={errors.demoUrl} />
-            <TextField label="GitHub" placeholder="Optional repository URL" inputMode="url" value={values.githubUrl} onChange={set('githubUrl')} error={errors.githubUrl} />
+            <TextField label="Link" placeholder="Add a destination or demo link (optional)" inputMode="url" value={values.websiteUrl} onChange={set('websiteUrl')} error={errors.websiteUrl} />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

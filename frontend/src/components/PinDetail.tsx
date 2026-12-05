@@ -9,13 +9,13 @@ import { useToast } from '@/context/ToastContext';
 import { useUI } from '@/context/UIContext';
 import { useEscape, useQuery } from '@/hooks';
 import { api, mediaUrl } from '@/services/api';
+import { queryCache } from '@/services/queryCache';
 import type { CommentItem, Project } from '@/types';
-import { cn, domainOf, plural, primaryLink, timeAgo } from '@/utils';
+import { cn, domainOf, plural, timeAgo } from '@/utils';
 import { Avatar } from './Avatar';
 import { BoardSelect } from './BoardSelect';
 import { Button, IconButton, buttonClass } from './Button';
 import { FollowButton, type FollowStatus } from './FollowButton';
-import { GithubMark } from './Icons';
 import { Img } from './Img';
 import { MasonryGrid } from './MasonryGrid';
 import { MoreMenu } from './MoreMenu';
@@ -54,7 +54,7 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
     }
   }, [creatorProfile.data]);
 
-  const link = primaryLink(project);
+  const link = project.websiteUrl || project.demoUrl || null;
   const category = categories.data?.find((c) => c.slug === project.category);
   const relatedItems = related.data?.filter((p) => !hidden.includes(p.id));
   const isVideo = project.mediaType === 'video' && Boolean(project.video);
@@ -162,9 +162,9 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                   </div>
                 </div>
 
-                {project.websiteUrl && (
-                  <a href={project.websiteUrl} target="_blank" rel="noreferrer" className="self-start underline underline-offset-2 hover:text-muted">
-                    {domainOf(project.websiteUrl)}
+                {link && (
+                  <a href={link} target="_blank" rel="noreferrer" className="self-start underline underline-offset-2 hover:text-muted">
+                    {domainOf(link)}
                   </a>
                 )}
                 {project.price && (
@@ -175,23 +175,13 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                 <h1 className="mt-3 text-[28px] leading-tight font-bold break-words text-balance">{project.title}</h1>
                 {project.description && <p className="mt-4 break-words whitespace-pre-wrap text-pretty">{project.description}</p>}
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.demoUrl && (
-                    <a href={project.demoUrl} target="_blank" rel="noreferrer" className={buttonClass('red', 'lg')}>
-                      <ExternalLink size={18} /> Live Demo
+                {link && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <a href={link} target="_blank" rel="noreferrer" className={buttonClass('red', 'lg')}>
+                      <ExternalLink size={18} /> Visit website
                     </a>
-                  )}
-                  {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noreferrer" className={buttonClass('dark', 'lg')}>
-                      <GithubMark /> GitHub
-                    </a>
-                  )}
-                  {project.websiteUrl && (
-                    <a href={project.websiteUrl} target="_blank" rel="noreferrer" className={buttonClass('gray', 'lg')}>
-                      Visit website
-                    </a>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {project.tags.length > 0 && (
                   <section className="mt-6">
@@ -235,7 +225,7 @@ export function PinDetail({ project, onBack }: { project: Project; onBack: () =>
                         username={project.creator.username}
                         initialStatus={creatorFollowStatus}
                         size="lg"
-                        idleVariant="gray"
+                        idleVariant="red"
                         onChange={(res) => setFollowersCount(res.followers)}
                       />
                     )}
@@ -291,9 +281,10 @@ function CommentsSection({ projectId, isAdmin }: { projectId: string; isAdmin: b
     if (!clean) return;
     setBusy(true);
     try {
-      await api.addComment(projectId, clean, replyTo?.id ?? null);
+      const created = await api.addComment(projectId, clean, replyTo?.id ?? null);
       setText('');
       setReplyTo(null);
+      queryCache.set(`comments:${projectId}`, [...items, created]);
       commentsQuery.retry();
     } catch (err) {
       toast((err as Error).message);
@@ -306,8 +297,12 @@ function CommentsSection({ projectId, isAdmin }: { projectId: string; isAdmin: b
     const clean = editBody.trim();
     if (!clean) return;
     try {
-      await api.updateComment(id, clean);
+      const updated = await api.updateComment(id, clean);
       setEditingId(null);
+      queryCache.set(
+        `comments:${projectId}`,
+        items.map((c) => (c.id === id ? updated : c)),
+      );
       commentsQuery.retry();
       toast('Comment updated');
     } catch (err) {
@@ -318,6 +313,10 @@ function CommentsSection({ projectId, isAdmin }: { projectId: string; isAdmin: b
   const remove = async (id: string) => {
     try {
       await api.deleteComment(id);
+      queryCache.set(
+        `comments:${projectId}`,
+        items.filter((c) => c.id !== id && c.parentId !== id),
+      );
       commentsQuery.retry();
       toast('Comment deleted');
     } catch (err) {
