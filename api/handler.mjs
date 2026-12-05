@@ -701,7 +701,7 @@ export default async function handler(req, res) {
 
   // --- Auth ---
   if (pathname === '/api/auth/providers' && req.method === 'GET') {
-    return ok(res, { googleClientId: '' });
+    return ok(res, { googleEnabled: false, googleClientId: '' });
   }
 
   if (pathname === '/api/auth/me' && req.method === 'GET') {
@@ -846,6 +846,14 @@ export default async function handler(req, res) {
     const sort = sp.get('sort') || (feed === 'trending' ? 'trending' : feed === 'explore' ? 'explore' : 'for-you');
 
     let items = store.projects.filter((p) => !p.isPrivate || p.userId === viewerId);
+    if (feed === 'following') {
+      const followedIds = viewer ? [...(store.followsByUser.get(viewer.id) ?? [])] : [];
+      items = items.filter((p) => followedIds.includes(p.userId));
+    } else if (feed === 'for-you' && !category && !q && !tag && !userId && !username && viewer?.interests?.length) {
+      const prefSet = new Set(viewer.interests);
+      const matching = items.filter((p) => prefSet.has(p.category));
+      if (matching.length) items = matching;
+    }
     if (category) items = items.filter((p) => p.category === category);
     if (tag) items = items.filter((p) => p.tags.includes(tag));
     if (featured === 'true') items = items.filter((p) => p.featured);
